@@ -2,149 +2,45 @@ import { useState } from "react";
 import { Link } from "react-router";
 import { Navigation } from "../components/Navigation";
 import { Footer } from "../components/Footer";
-const imgImageHotel1 = "/figma-assets/24b94370ae50cf05c8eda404c2045b52c5b68320.png";
-const imgImageHotel2 = "/figma-assets/126d7e43c8c296ca95f6cc5a2e933adaced67080.png";
-const imgImageHotel3 = "/figma-assets/2192c11a429594d69f4c28f4fc3ed22cdc4449b5.png";
-import { 
-  MapPin, Star, ChevronDown, ChevronUp, Search, SlidersHorizontal, 
+import { hotels } from "../data/mockData";
+import {
+  MapPin, Star, ChevronDown, ChevronUp, Search, SlidersHorizontal,
   Wifi, Coffee, Utensils, AirVent, X, TrendingDown, Sparkles
 } from "lucide-react";
 
 interface Hotel {
-  id: number;
+  id: string;
   name: string;
   location: string;
   image: string;
   rating: number;
-  reviews: number;
+  reviewCount: number;
   otaPrice: number;
   directPrice: number;
-  savings: number;
-  badge?: string;
+  savings?: number;
+  urgency?: string;
   amenities: string[];
-  neighborhood: string;
 }
-
-const mockHotels: Hotel[] = [
-  {
-    id: 1,
-    name: "Taksim Central Stay",
-    location: "Taksim, Beyoğlu",
-    image: imgImageHotel1,
-    rating: 4,
-    reviews: 127,
-    otaPrice: 50,
-    directPrice: 38,
-    savings: 12,
-    badge: "Save $12",
-    amenities: ["Nice View", "Free WiFi", "Breakfast"],
-    neighborhood: "Taksim"
-  },
-  {
-    id: 2,
-    name: "Sultanahmet Boutique Hotel",
-    location: "Sultanahmet, Old City",
-    image: imgImageHotel2,
-    rating: 4,
-    reviews: 89,
-    otaPrice: 57,
-    directPrice: 42,
-    savings: 15,
-    badge: "Save $15",
-    amenities: ["Free WiFi", "Breakfast", "Airport Shuttle"],
-    neighborhood: "Sultanahmet"
-  },
-  {
-    id: 3,
-    name: "Kadıköy Harbor View",
-    location: "Kadıköy, Asian Side",
-    image: imgImageHotel3,
-    rating: 5,
-    reviews: 156,
-    otaPrice: 57,
-    directPrice: 45,
-    savings: 12,
-    badge: "Save $12",
-    amenities: ["Nice View", "Free WiFi", "Restaurant"],
-    neighborhood: "Kadıköy"
-  },
-  {
-    id: 4,
-    name: "Taksim Central Stay",
-    location: "Taksim, Beyoğlu",
-    image: imgImageHotel1,
-    rating: 4,
-    reviews: 127,
-    otaPrice: 50,
-    directPrice: 38,
-    savings: 12,
-    badge: "Save $12",
-    amenities: ["Nice View", "Free WiFi", "Breakfast"],
-    neighborhood: "Taksim"
-  },
-  {
-    id: 5,
-    name: "Sultanahmet Boutique Hotel",
-    location: "Sultanahmet, Old City",
-    image: imgImageHotel2,
-    rating: 4,
-    reviews: 89,
-    otaPrice: 57,
-    directPrice: 42,
-    savings: 15,
-    badge: "Save $15",
-    amenities: ["Free WiFi", "Breakfast", "Airport Shuttle"],
-    neighborhood: "Sultanahmet"
-  },
-  {
-    id: 6,
-    name: "Kadıköy Harbor View",
-    location: "Kadıköy, Asian Side",
-    image: imgImageHotel3,
-    rating: 5,
-    reviews: 156,
-    otaPrice: 57,
-    directPrice: 45,
-    savings: 12,
-    badge: "Save $12",
-    amenities: ["Nice View", "Free WiFi", "Restaurant"],
-    neighborhood: "Kadıköy"
-  },
-  {
-    id: 7,
-    name: "Kadıköy Harbor View",
-    location: "Kadıköy, Asian Side",
-    image: imgImageHotel3,
-    rating: 5,
-    reviews: 156,
-    otaPrice: 57,
-    directPrice: 45,
-    savings: 12,
-    badge: "Save $12",
-    amenities: ["Nice View", "Free WiFi", "Restaurant"],
-    neighborhood: "Kadıköy"
-  }
-];
 
 export function ListingPageNew() {
   const [priceRange, setPriceRange] = useState<[number, number]>([0, 200]);
   const [selectedStars, setSelectedStars] = useState<number[]>([]);
   const [selectedAmenities, setSelectedAmenities] = useState<string[]>([]);
-  const [selectedNeighborhoods, setSelectedNeighborhoods] = useState<string[]>([]);
+  const [selectedCities, setSelectedCities] = useState<string[]>([]);
   const [sortBy, setSortBy] = useState<string>("recommended");
-  const [searchTerm, setSearchTerm] = useState("Istanbul, Turkey");
+  const [searchTerm, setSearchTerm] = useState("Turkey");
   const [showFilters, setShowFilters] = useState(true);
 
   // Filter hotels
-  const filteredHotels = mockHotels.filter((hotel) => {
+  const filteredHotels = hotels.filter((hotel) => {
     const matchesPrice = hotel.directPrice >= priceRange[0] && hotel.directPrice <= priceRange[1];
     const matchesStars = selectedStars.length === 0 || selectedStars.includes(hotel.rating);
-    const matchesAmenities = selectedAmenities.length === 0 || 
-      selectedAmenities.every(amenity => hotel.amenities.some(a => a.includes(amenity)));
-    const matchesNeighborhood = selectedNeighborhoods.length === 0 || 
-      selectedNeighborhoods.includes(hotel.neighborhood);
+    const matchesAmenities = selectedAmenities.length === 0 ||
+      selectedAmenities.every(amenity => hotel.amenities.some(a => a.toLowerCase().includes(amenity.toLowerCase())));
+    const matchesCity = selectedCities.length === 0 ||
+      selectedCities.some(city => hotel.location.toLowerCase().includes(city.toLowerCase()));
 
-    return matchesPrice && matchesStars && matchesAmenities && matchesNeighborhood;
+    return matchesPrice && matchesStars && matchesAmenities && matchesCity;
   });
 
   // Sort hotels
@@ -174,7 +70,7 @@ export function ListingPageNew() {
   };
 
   const toggleNeighborhood = (neighborhood: string) => {
-    setSelectedNeighborhoods(prev =>
+    setSelectedCities(prev =>
       prev.includes(neighborhood) ? prev.filter(n => n !== neighborhood) : [...prev, neighborhood]
     );
   };
@@ -183,11 +79,11 @@ export function ListingPageNew() {
     setPriceRange([0, 200]);
     setSelectedStars([]);
     setSelectedAmenities([]);
-    setSelectedNeighborhoods([]);
+    setSelectedCities([]);
   };
 
   const hasActiveFilters = selectedStars.length > 0 || selectedAmenities.length > 0 || 
-    selectedNeighborhoods.length > 0 || priceRange[0] > 0 || priceRange[1] < 200;
+    selectedCities.length > 0 || priceRange[0] > 0 || priceRange[1] < 200;
 
   return (
     <div className="bg-[#fafafa] min-h-screen">
@@ -199,7 +95,7 @@ export function ListingPageNew() {
           <div className="flex items-start justify-between">
             <div>
               <h1 className="font-['Poppins:Bold',sans-serif] text-[40px] leading-[48px] text-[#3b3b3b] mb-2">
-                Hotels in Istanbul
+                Hotels in Turkey
               </h1>
               <p className="font-['Inter:Regular',sans-serif] text-[16px] text-[#8c8c8c]">
                 {filteredHotels.length} properties found
@@ -214,7 +110,7 @@ export function ListingPageNew() {
                   type="text"
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
-                  placeholder="Istanbul, Turkey"
+                  placeholder="Turkey"
                   className="w-full pl-12 pr-4 py-3 border border-[#eaeaea] rounded-lg font-['Inter:Regular',sans-serif] text-[16px] focus:outline-none focus:border-[#1abc9c] focus:ring-2 focus:ring-[#1abc9c]/20 transition-all bg-white"
                 />
               </div>
@@ -334,29 +230,35 @@ export function ListingPageNew() {
               </div>
             </div>
 
-            {/* Neighborhoods Filter */}
+            {/* Countries Filter */}
             <div className="bg-white rounded-xl p-6 border border-[#eaeaea]">
               <div className="flex items-center justify-between mb-4">
                 <h3 className="font-['Inter:Bold',sans-serif] text-[13px] text-[#3b3b3b] uppercase tracking-wide">
-                  Neighborhoods
+                  Countries
                 </h3>
                 <ChevronUp className="w-4 h-4 text-[#8c8c8c]" />
               </div>
 
-              <div className="space-y-3">
-                {["Sultanahmet", "Taksim", "Beyoğlu", "Kadıköy", "Beşiktaş", "Fatih"].map((neighborhood) => (
-                  <label key={neighborhood} className="flex items-center gap-3 cursor-pointer group hover:bg-[#fafafa] p-2 -ml-2 rounded-lg transition-all">
-                    <input
-                      type="checkbox"
-                      checked={selectedNeighborhoods.includes(neighborhood)}
-                      onChange={() => toggleNeighborhood(neighborhood)}
-                      className="w-5 h-5 accent-[#1abc9c] cursor-pointer rounded border-2 border-[#1abc9c]/30 bg-white checked:bg-[#1abc9c] checked:border-[#1abc9c] focus:ring-2 focus:ring-[#1abc9c]/20 transition-all"
-                    />
-                    <span className="font-['Inter:Regular',sans-serif] text-[14px] text-[#3b3b3b] group-hover:text-[#1abc9c] transition-colors">
-                      {neighborhood}
-                    </span>
-                  </label>
-                ))}
+              <div className="space-y-4">
+                {/* Turkey */}
+                <div>
+                  <div className="font-['Inter:SemiBold',sans-serif] text-[14px] text-[#3b3b3b] mb-2">
+                    Turkey
+                  </div>
+                  <div className="ml-4 space-y-2">
+                    <label className="flex items-center gap-3 cursor-pointer group hover:bg-[#fafafa] p-2 -ml-2 rounded-lg transition-all">
+                      <input
+                        type="checkbox"
+                        checked={selectedCities.includes("Istanbul")}
+                        onChange={() => toggleNeighborhood("Istanbul")}
+                        className="w-5 h-5 accent-[#1abc9c] cursor-pointer rounded border-2 border-[#1abc9c]/30 bg-white checked:bg-[#1abc9c] checked:border-[#1abc9c] focus:ring-2 focus:ring-[#1abc9c]/20 transition-all"
+                      />
+                      <span className="font-['Inter:Regular',sans-serif] text-[14px] text-[#3b3b3b] group-hover:text-[#1abc9c] transition-colors">
+                        Istanbul
+                      </span>
+                    </label>
+                  </div>
+                </div>
               </div>
             </div>
 
@@ -412,7 +314,7 @@ export function ListingPageNew() {
 // Hotel Card Component
 function HotelCard({ hotel }: { hotel: Hotel }) {
   const fullStars = Math.floor(hotel.rating);
-  const savingsPercent = Math.round((hotel.savings / hotel.otaPrice) * 100);
+  const savingsPercent = hotel.savings ? Math.round((hotel.savings / hotel.otaPrice) * 100) : 0;
 
   return (
     <div className="bg-white rounded-xl overflow-hidden border border-[#eaeaea] hover:shadow-2xl hover:-translate-y-2 transition-all duration-500 group">
@@ -428,10 +330,10 @@ function HotelCard({ hotel }: { hotel: Hotel }) {
         <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
         
         {/* Save Badge - Top Right */}
-        {hotel.badge && (
+        {hotel.urgency && (
           <div className="absolute top-3 right-3 bg-[#10b981] text-white px-3 py-1.5 rounded-lg shadow-lg font-['Inter:Bold',sans-serif] text-[12px] flex items-center gap-1">
             <TrendingDown className="w-3.5 h-3.5" />
-            {hotel.badge}
+            {hotel.urgency}
           </div>
         )}
       </div>
@@ -466,7 +368,7 @@ function HotelCard({ hotel }: { hotel: Hotel }) {
             ))}
           </div>
           <span className="font-['Inter:Regular',sans-serif] text-[13px] text-[#8c8c8c]">
-            ({hotel.reviews})
+            ({hotel.reviewCount})
           </span>
         </div>
 

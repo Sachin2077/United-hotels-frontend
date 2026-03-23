@@ -321,6 +321,36 @@ export function BookingStep3() {
                 </div>
 
                 <div className="space-y-3 mb-6">
+                  {/* Net Banking Option */}
+                  <label className={`flex items-center gap-4 p-5 border-2 rounded-xl cursor-pointer transition-all ${
+                    paymentMethod === 'netbanking' 
+                      ? 'border-[#1abc9c] bg-[#1abc9c]/5' 
+                      : 'border-[#eaeaea] hover:border-[#1abc9c]/30'
+                  }`}>
+                    <input
+                      type="radio"
+                      name="payment"
+                      value="netbanking"
+                      checked={paymentMethod === 'netbanking'}
+                      onChange={(e) => setPaymentMethod(e.target.value)}
+                      className="w-5 h-5 accent-[#1abc9c]"
+                    />
+                    <div className="w-10 h-10 bg-[#1abc9c]/10 rounded-lg flex items-center justify-center">
+                      <Building2 className="w-5 h-5 text-[#1abc9c]" />
+                    </div>
+                    <div className="flex-1">
+                      <div className="font-['Inter:SemiBold',sans-serif] text-[15px] text-[#3b3b3b]">
+                        Net Banking
+                      </div>
+                      <div className="font-['Inter:Regular',sans-serif] text-[13px] text-[#8c8c8c]">
+                        Pay through your bank account
+                      </div>
+                    </div>
+                    {paymentMethod === 'netbanking' && (
+                      <CheckCircle2 className="w-5 h-5 text-[#1abc9c]" />
+                    )}
+                  </label>
+
                   {/* Credit Card Option */}
                   <label className={`flex items-center gap-4 p-5 border-2 rounded-xl cursor-pointer transition-all ${
                     paymentMethod === 'card' 
@@ -340,7 +370,7 @@ export function BookingStep3() {
                     </div>
                     <div className="flex-1">
                       <div className="font-['Inter:SemiBold',sans-serif] text-[15px] text-[#3b3b3b]">
-                        Credit / Debit Card
+                        Credit Card
                       </div>
                       <div className="font-['Inter:Regular',sans-serif] text-[13px] text-[#8c8c8c]">
                         Visa, Mastercard, American Express
@@ -351,32 +381,32 @@ export function BookingStep3() {
                     )}
                   </label>
 
-                  {/* Pay at Hotel Option */}
+                  {/* Debit Card Option */}
                   <label className={`flex items-center gap-4 p-5 border-2 rounded-xl cursor-pointer transition-all ${
-                    paymentMethod === 'hotel' 
+                    paymentMethod === 'debit' 
                       ? 'border-[#1abc9c] bg-[#1abc9c]/5' 
                       : 'border-[#eaeaea] hover:border-[#1abc9c]/30'
                   }`}>
                     <input
                       type="radio"
                       name="payment"
-                      value="hotel"
-                      checked={paymentMethod === 'hotel'}
+                      value="debit"
+                      checked={paymentMethod === 'debit'}
                       onChange={(e) => setPaymentMethod(e.target.value)}
                       className="w-5 h-5 accent-[#1abc9c]"
                     />
                     <div className="w-10 h-10 bg-[#1abc9c]/10 rounded-lg flex items-center justify-center">
-                      <Building2 className="w-5 h-5 text-[#1abc9c]" />
+                      <CreditCard className="w-5 h-5 text-[#1abc9c]" />
                     </div>
                     <div className="flex-1">
                       <div className="font-['Inter:SemiBold',sans-serif] text-[15px] text-[#3b3b3b]">
-                        Pay at Hotel
+                        Debit Card
                       </div>
                       <div className="font-['Inter:Regular',sans-serif] text-[13px] text-[#8c8c8c]">
-                        Pay when you check-in
+                        All major debit cards accepted
                       </div>
                     </div>
-                    {paymentMethod === 'hotel' && (
+                    {paymentMethod === 'debit' && (
                       <CheckCircle2 className="w-5 h-5 text-[#1abc9c]" />
                     )}
                   </label>

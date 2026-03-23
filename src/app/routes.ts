@@ -26,12 +26,12 @@ export const router = createBrowserRouter([
     Component: HotelDetailPageNew,
   },
   {
-    path: '/booking/step1',
-    Component: BookingStep1,
-  },
-  {
     path: '/auth',
     Component: AuthPage,
+  },
+  {
+    path: '/booking/step1',
+    Component: BookingStep1,
   },
   {
     path: '/booking/step2',

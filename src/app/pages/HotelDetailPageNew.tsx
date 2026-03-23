@@ -3,15 +3,43 @@ import { Link, useNavigate, useParams } from "react-router";
 import { Navigation } from "../components/Navigation";
 import { Footer } from "../components/Footer";
 import { useBooking } from "../context/BookingContext";
-const imgImageSultanahmetBoutiqueHotel = "/figma-assets/126d7e43c8c296ca95f6cc5a2e933adaced67080.png";
-const imgImageStandardDoubleRoom = "/figma-assets/7e02ef53fba6bfed58a27b4d1bb05e80049a2e42.png";
-const imgImageDeluxeRoomWithCityView = "/figma-assets/21fb56b8a548cacf25317bd5e15acdb4e2f63841.png";
-import { 
-  MapPin, Star, Wifi, Snowflake, Coffee, Plane, Check, 
-  Clock, ChevronLeft, ChevronRight, Calendar, Users, 
-  DollarSign, Shield, TrendingDown, Eye, Sparkles, 
+import { hotels } from "../data/mockData";
+import {
+  MapPin, Star, Wifi, Snowflake, Coffee, Plane, Check,
+  Clock, ChevronLeft, ChevronRight, Calendar, Users,
+  DollarSign, Shield, TrendingDown, Eye, Sparkles,
   Maximize2, Bed, User2
 } from "lucide-react";
+
+function getAmenityIcon(amenity: string) {
+  switch (amenity) {
+    case "Free WiFi":
+      return <Wifi className="w-5 h-5" />;
+    case "Breakfast":
+      return <Coffee className="w-5 h-5" />;
+    case "Airport Shuttle":
+      return <Plane className="w-5 h-5" />;
+    case "AC":
+      return <Snowflake className="w-5 h-5" />;
+    default:
+      return <Check className="w-5 h-5" />;
+  }
+}
+
+function getAmenityDescription(amenity: string) {
+  switch (amenity) {
+    case "Free WiFi":
+      return "High-speed internet";
+    case "Breakfast":
+      return "Daily breakfast included";
+    case "Airport Shuttle":
+      return "Paid airport transfer";
+    case "AC":
+      return "Air conditioning";
+    default:
+      return "Available";
+  }
+}
 
 interface Room {
   id: string;
@@ -31,86 +59,87 @@ export function HotelDetailPageNew() {
   const { id } = useParams();
   const navigate = useNavigate();
   const { setHotel, setRoom, setDates, setGuests } = useBooking();
-  
+
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [checkIn, setCheckIn] = useState("10 March 2026");
   const [checkOut, setCheckOut] = useState("19 March 2026");
   const [guests, setGuestsState] = useState(2);
   const [selectedRoomId, setSelectedRoomId] = useState<string | null>(null);
 
-  // Hotel Data
-  const hotel = {
-    id: "1",
-    name: "Sultanahmet Boutique Hotel",
-    location: "Sultanahmet, Old City",
-    rating: 4.6,
-    reviews: 127,
-    description: "Located in the heart of historic Istanbul, just steps from Hagia Sophia and Blue Mosque. Our boutique hotel offers comfortable rooms with modern amenities in a traditional setting.",
-    images: [
-      imgImageSultanahmetBoutiqueHotel,
-      imgImageStandardDoubleRoom,
-      imgImageDeluxeRoomWithCityView
-    ],
-    amenities: [
-      { icon: <Wifi className="w-5 h-5" />, name: "Free WiFi", description: "High-speed internet" },
-      { icon: <Snowflake className="w-5 h-5" />, name: "Air Conditioning", description: "All rooms" },
-      { icon: <Coffee className="w-5 h-5" />, name: "Breakfast", description: "Turkish buffet" },
-      { icon: <Plane className="w-5 h-5" />, name: "Airport Shuttle", description: "Paid service" }
-    ],
+  // Find hotel from mockData
+  const hotel = hotels.find(h => h.id === id);
+
+  if (!hotel) {
+    return (
+      <div className="bg-[#fafafa] min-h-screen">
+        <Navigation />
+        <main className="max-w-[1840px] mx-auto px-10 py-10">
+          <div className="text-center">
+            <h1 className="text-2xl font-bold text-gray-800 mb-4">Hotel Not Found</h1>
+            <p className="text-gray-600 mb-6">The hotel you're looking for doesn't exist.</p>
+            <Link to="/listing" className="bg-[#1abc9c] text-white px-6 py-3 rounded-lg hover:bg-[#16a085] transition-colors">
+              Back to Listings
+            </Link>
+          </div>
+        </main>
+        <Footer />
+      </div>
+    );
+  }
+
+  // Transform hotel data for component use
+  const hotelData = {
+    id: hotel.id,
+    name: hotel.name,
+    location: hotel.location,
+    rating: hotel.rating,
+    reviews: hotel.reviewCount,
+    description: hotel.description,
+    images: [hotel.image, ...hotel.rooms.map(room => room.image)],
+    amenities: hotel.amenities.map(amenity => ({
+      icon: getAmenityIcon(amenity),
+      name: amenity,
+      description: getAmenityDescription(amenity)
+    })),
     highlights: [
-      "5 min walk to Blue Mosque",
-      "Family-run property",
-      "Rooftop terrace views",
-      "24/7 reception"
+      "Prime location",
+      "Best price guarantee",
+      "Free cancellation",
+      "24/7 support"
     ]
   };
 
-  const rooms: Room[] = [
-    {
-      id: "room-1",
-      name: "Standard Double Room",
-      image: imgImageStandardDoubleRoom,
-      size: 18,
-      beds: "1 Queen bed",
-      maxGuests: 2,
-      price: 42,
-      otaPrice: 57,
-      amenities: ["Free WiFi", "TV", "Private Bathroom", "AC", "Mini Fridge"],
-      cancellation: "Free cancellation until 24 hours before check-in",
-      availability: 3
-    },
-    {
-      id: "room-2",
-      name: "Deluxe Room with City View",
-      image: imgImageDeluxeRoomWithCityView,
-      size: 27,
-      beds: "1 King bed",
-      maxGuests: 2,
-      price: 58,
-      otaPrice: 75,
-      amenities: ["Free WiFi", "TV", "City View", "Mini Bar", "AC", "Balcony"],
-      cancellation: "Free cancellation until 48 hours before check-in",
-      availability: 2
-    }
-  ];
+  const rooms = hotel.rooms.map(room => ({
+    id: room.id,
+    name: room.name,
+    image: room.image,
+    size: parseInt(room.size.replace(' m²', '')),
+    beds: room.bedType,
+    maxGuests: room.capacity,
+    price: room.directPrice,
+    otaPrice: room.otaPrice,
+    amenities: room.amenities,
+    cancellation: "Free cancellation until 24 hours before check-in",
+    availability: 3
+  }));
 
   const handleRoomSelect = (room: Room) => {
     setSelectedRoomId(room.id);
-    
+
     // Update booking context
     setHotel({
-      id: hotel.id,
-      name: hotel.name,
-      location: hotel.location,
-      image: hotel.images[0]
+      id: hotelData.id,
+      name: hotelData.name,
+      location: hotelData.location,
+      image: hotelData.images[0]
     });
-    
+
     setRoom({
       id: room.id,
       name: room.name,
       price: room.price
     });
-    
+
     // Parse dates and set in context
     setDates("2026-03-10", "2026-03-19");
     setGuests(guests);
@@ -123,17 +152,17 @@ export function HotelDetailPageNew() {
   };
 
   const nextImage = () => {
-    setCurrentImageIndex((prev) => (prev + 1) % hotel.images.length);
+    setCurrentImageIndex((prev) => (prev + 1) % hotelData.images.length);
   };
 
   const prevImage = () => {
-    setCurrentImageIndex((prev) => (prev - 1 + hotel.images.length) % hotel.images.length);
+    setCurrentImageIndex((prev) => (prev - 1 + hotelData.images.length) % hotelData.images.length);
   };
 
   const nights = 3; // Calculated from check-in/check-out
   const selectedRoom = rooms.find(r => r.id === selectedRoomId);
-  const fullStars = Math.floor(hotel.rating);
-  const hasHalfStar = hotel.rating % 1 >= 0.5;
+  const fullStars = Math.floor(hotelData.rating);
+  const hasHalfStar = hotelData.rating % 1 >= 0.5;
 
   return (
     <div className="bg-[#fafafa] min-h-screen">
@@ -152,7 +181,7 @@ export function HotelDetailPageNew() {
             </Link>
             <ChevronRight className="w-4 h-4 text-[#8c8c8c]" />
             <span className="text-[#3b3b3b] font-['Inter:Medium',sans-serif]">
-              {hotel.name}
+              {hotelData.name}
             </span>
           </div>
         </div>
@@ -165,8 +194,8 @@ export function HotelDetailPageNew() {
               {/* Main Large Image */}
               <div className="col-span-1 row-span-2 relative rounded-2xl overflow-hidden group">
                 <img 
-                  src={hotel.images[0]}
-                  alt={hotel.name}
+                  src={hotelData.images[0]}
+                  alt={hotelData.name}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                 />
                 <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-all duration-300" />
@@ -175,8 +204,8 @@ export function HotelDetailPageNew() {
               {/* Two Smaller Images */}
               <div className="relative rounded-2xl overflow-hidden group">
                 <img 
-                  src={hotel.images[1]}
-                  alt={`${hotel.name} - Room`}
+                  src={hotelData.images[1]}
+                  alt={`${hotelData.name} - Room`}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                 />
                 <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-all duration-300" />
@@ -184,8 +213,8 @@ export function HotelDetailPageNew() {
 
               <div className="relative rounded-2xl overflow-hidden group">
                 <img 
-                  src={hotel.images[2]}
-                  alt={`${hotel.name} - View`}
+                  src={hotelData.images[2]}
+                  alt={`${hotelData.name} - View`}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                 />
                 <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-all duration-300" />
@@ -231,10 +260,10 @@ export function HotelDetailPageNew() {
                         ))}
                       </div>
                       <span className="font-['Inter:Bold',sans-serif] text-[15px] text-[#3b3b3b]">
-                        {hotel.rating}
+                        {hotelData.rating}
                       </span>
                       <span className="font-['Inter:Regular',sans-serif] text-[14px] text-[#8c8c8c]">
-                        ({hotel.reviews} reviews)
+                        ({hotelData.reviews} reviews)
                       </span>
                     </div>
                   </div>
