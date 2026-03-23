@@ -132,8 +132,8 @@ export function BlogPage() {
     {
       image: "https://images.unsplash.com/photo-1719147145383-9cbd4b382525?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxpc3RhbmJ1bCUyMHRyYXZlbCUyMGd1aWRlJTIwYmx1ZSUyMG1vc3F1ZXxlbnwxfHx8fDE3NzI3MDM2MDR8MA&ixlib=rb-4.1.0&q=80&w=1080",
       category: "Travel Tips",
-      title: "Where to Stay in Istanbul: Complete Neighborhood Guide",
-      excerpt: "Discover the best areas to stay in Istanbul based on your travel style, from historic Sultanahmet to vibrant Beyoğlu.",
+      title: "Where to Stay in Turkey: Complete Neighborhood Guide",
+      excerpt: "Discover the best areas to stay in Turkey based on your travel style, from historic Sultanahmet to vibrant Beyoğlu.",
       date: "Feb 28, 2025",
       readTime: "8 min read",
       slug: "where-to-stay-istanbul-guide"
@@ -141,8 +141,8 @@ export function BlogPage() {
     {
       image: "https://images.unsplash.com/photo-1668858865404-1d38f27d4217?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxpc3RhbmJ1bCUyMG5laWdoYm9yaG9vZCUyMHN0cmVldCUyMHZpZXd8ZW58MXx8fHwxNzcyNzAzNjA1fDA&ixlib=rb-4.1.0&q=80&w=1080",
       category: "Budget Travel",
-      title: "Cheapest Neighborhoods in Istanbul for Budget Travelers",
-      excerpt: "Save money without sacrificing quality. Our guide to Istanbul's most affordable yet authentic neighborhoods.",
+      title: "Cheapest Neighborhoods in Turkey for Budget Travelers",
+      excerpt: "Save money without sacrificing quality. Our guide to Turkey's most affordable yet authentic neighborhoods.",
       date: "Feb 25, 2025",
       readTime: "6 min read",
       slug: "cheapest-neighborhoods-istanbul"
@@ -150,8 +150,8 @@ export function BlogPage() {
     {
       image: "https://images.unsplash.com/photo-1651468326487-212eda71a61b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxpc3RhbmJ1bCUyMGJvc3Bob3J1cyUyMHN1bnNldHxlbnwxfHx8fDE3NzI2MTc4NDh8MA&ixlib=rb-4.1.0&q=80&w=1080",
       category: "Travel Tips",
-      title: "Best Time to Visit Istanbul: Month-by-Month Guide",
-      excerpt: "Plan your Istanbul trip with our comprehensive weather, events, and pricing guide throughout the year.",
+      title: "Best Time to Visit Turkey: Month-by-Month Guide",
+      excerpt: "Plan your Turkey trip with our comprehensive weather, events, and pricing guide throughout the year.",
       date: "Feb 22, 2025",
       readTime: "10 min read",
       slug: "best-time-visit-istanbul"
@@ -159,7 +159,7 @@ export function BlogPage() {
     {
       image: "https://images.unsplash.com/photo-1589900586776-53db57559c73?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxpc3RhbmJ1bCUyMGJhemFhciUyMG1hcmtldHxlbnwxfHx8fDE3NzI3MDM2MDZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
       category: "Culture",
-      title: "Exploring Istanbul's Grand Bazaar: Insider Shopping Guide",
+      title: "Exploring Turkey's Grand Bazaar: Insider Shopping Guide",
       excerpt: "Navigate one of the world's oldest markets like a local with our expert tips and hidden gem recommendations.",
       date: "Feb 20, 2025",
       readTime: "7 min read",
@@ -168,8 +168,8 @@ export function BlogPage() {
     {
       image: "https://images.unsplash.com/photo-1772550863378-dfa7bf415278?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxpc3RhbmJ1bCUyMGZvb2QlMjB0dXJraXNoJTIwY3Vpc2luZXxlbnwxfHx8fDE3NzI3MDM2MDZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
       category: "Food & Dining",
-      title: "Turkish Breakfast Guide: Best Places for Kahvaltı in Istanbul",
-      excerpt: "Experience authentic Turkish breakfast culture at the best local spots across Istanbul.",
+      title: "Turkish Breakfast Guide: Best Places for Kahvaltı in Turkey",
+      excerpt: "Experience authentic Turkish breakfast culture at the best local spots across Turkey.",
       date: "Feb 18, 2025",
       readTime: "5 min read",
       slug: "turkish-breakfast-guide"
@@ -177,8 +177,8 @@ export function BlogPage() {
     {
       image: "https://images.unsplash.com/photo-1696711068208-f8c902832e65?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxpc3RhbmJ1bCUyMGdhbGF0YSUyMHRvd2VyfGVufDF8fHx8MTc3MjcwMzYwNnww&ixlib=rb-4.1.0&q=80&w=1080",
       category: "Neighborhoods",
-      title: "Galata & Karaköy: Istanbul's Hippest Neighborhood Guide",
-      excerpt: "Discover trendy cafes, art galleries, and historic landmarks in Istanbul's most creative district.",
+      title: "Galata & Karaköy: Turkey's Hippest Neighborhood Guide",
+      excerpt: "Discover trendy cafes, art galleries, and historic landmarks in Turkey's most creative district.",
       date: "Feb 15, 2025",
       readTime: "9 min read",
       slug: "galata-karakoy-guide"
@@ -198,10 +198,10 @@ export function BlogPage() {
         <div className="max-w-[1840px] mx-auto px-10">
           <div className="max-w-[800px] mx-auto text-center">
             <h1 className="font-['Poppins:Bold',sans-serif] text-[56px] leading-[68px] text-[#3b3b3b] mb-6">
-              Istanbul Travel Guides
+              Turkey Travel Guides
             </h1>
             <p className="font-['Inter:Regular',sans-serif] text-[20px] text-[#6b7280] leading-[32px] mb-10">
-              Expert insights, local tips, and comprehensive guides to help you experience Istanbul like a local
+              Expert insights, local tips, and comprehensive guides to help you experience Turkey like a local
             </p>
 
             {/* Search Bar */}
@@ -262,7 +262,7 @@ export function BlogPage() {
       <section className="py-20 bg-white">
         <div className="max-w-[800px] mx-auto px-10 text-center">
           <h2 className="font-['Poppins:Bold',sans-serif] text-[40px] leading-[52px] text-[#3b3b3b] mb-4">
-            Get Istanbul Travel Tips
+            Get Turkey Travel Tips
           </h2>
           <p className="font-['Inter:Regular',sans-serif] text-[18px] text-[#6b7280] mb-8">
             Subscribe to our newsletter for insider tips, hotel deals, and local recommendations

@@ -67,7 +67,7 @@ export function SEOContentSection() {
     {
       icon: <Eye className="w-6 h-6" />,
       title: "Local Expertise",
-      description: "Our Istanbul-based team personally visits every property to ensure quality standards"
+      description: "Our Turkey-based team personally visits every property to ensure quality standards"
     },
     {
       icon: <TrendingDown className="w-6 h-6" />,
@@ -109,10 +109,10 @@ export function SEOContentSection() {
       <div className="max-w-[1440px] mx-auto px-10 relative">
         {/* Main Heading Section */}
         <div className="max-w-[920px] mx-auto text-center mb-20 animate-in fade-in slide-in-from-bottom-4 duration-700">
-          <h2 className="font-['Poppins:Bold',sans-serif] text-[52px] leading-[68px] text-[#3b3b3b] mb-8">United Hotels in Istanbul —<br />Affordable Stays in Prime Locations</h2>
+          <h2 className="font-['Poppins:Bold',sans-serif] text-[52px] leading-[68px] text-[#3b3b3b] mb-8">United Hotels in Turkey —<br />Affordable Stays in Prime Locations</h2>
           
           <p className="font-['Inter:Regular',sans-serif] text-[20px] leading-[36px] text-[#4b5563] max-w-[800px] mx-auto">
-            Finding quality <span className="text-[#1abc9c] font-['Inter:SemiBold',sans-serif] border-b-2 border-[#1abc9c]/30">accommodation in Istanbul</span> doesn't mean compromising on comfort or location. At United Hotels, we've personally inspected and selected the best affordable hotels across Istanbul's most popular neighborhoods.
+            Finding quality <span className="text-[#1abc9c] font-['Inter:SemiBold',sans-serif] border-b-2 border-[#1abc9c]/30">accommodation in Turkey</span> doesn't mean compromising on comfort or location. At United Hotels, we've personally inspected and selected the best affordable hotels across Turkey's most popular neighborhoods.
           </p>
         </div>
 
@@ -173,7 +173,7 @@ export function SEOContentSection() {
                     Perfect for Every Traveler
                   </h3>
                   <p className="font-['Inter:Regular',sans-serif] text-[17px] leading-[30px] text-[#4b5563]">
-                    Whether you're planning a weekend getaway or extended cultural exploration, our curated selection puts you in Istanbul's best neighborhoods without breaking the bank.
+                    Whether you're planning a weekend getaway or extended cultural exploration, our curated selection puts you in Turkey's best neighborhoods without breaking the bank.
                   </p>
                 </div>
               </div>

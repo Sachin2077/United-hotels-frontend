@@ -5,12 +5,12 @@ import { Footer } from "../components/Footer";
 import { ValuePropositionSection } from "../components/ValuePropositionSection";
 import { FeaturedHotelsSection } from "../components/FeaturedHotelsSection";
 import { QualityAssuranceSection } from "../components/QualityAssuranceSection";
-import { DestinationsSection } from "../components/DestinationsSection";
+import { CountriesSection } from "../components/DestinationsSection";
 import { SEOContentSection } from "../components/SEOContentSection";
 import svgPaths from "../../imports/svg-nkrjt6kvoj";
 const imgRectangle10 = "/figma-assets/2e73560823491cb7aae2b44b94830399bada8384.png";
-import { 
-  MapPin, Calendar, Users, Search, Check, 
+import {
+  MapPin, Calendar, Users, Search, Check,
   ChevronDown
 } from "lucide-react";
 
@@ -18,7 +18,7 @@ import {
 function HeroSection() {
   const navigate = useNavigate();
   const [searchData, setSearchData] = useState({
-    destination: 'Istanbul, Turkey',
+    destination: 'Turkey',
     checkIn: '',
     checkOut: '',
     guests: ''
@@ -31,13 +31,13 @@ function HeroSection() {
   };
 
   return (
-    <div className="relative h-[827px] overflow-hidden">
+    <div id="home" className="relative h-[827px] overflow-hidden">
       {/* Background Image */}
       <div className="absolute inset-0">
-        <img 
-          alt="Istanbul cityscape with mosques and Bosphorus" 
-          className="absolute h-full w-full object-cover" 
-          src={imgRectangle10} 
+        <img
+          alt="Turkey cityscape with mosques and Bosphorus"
+          className="absolute h-full w-full object-cover"
+          src={imgRectangle10}
         />
         <div className="absolute inset-0 bg-black/16" />
       </div>
@@ -49,7 +49,7 @@ function HeroSection() {
           <div className="text-center max-w-[1057px]">
             <h1 className="font-['Poppins:Bold',sans-serif] text-[64px] leading-[72px] text-[#fafafa] mb-6 animate-in fade-in slide-in-from-bottom-4 duration-700">Stay Smart. Stay United.</h1>
             <p className="font-['Inter:Regular',sans-serif] text-[20px] leading-[28.8px] text-[#fafafa] max-w-[737px] mx-auto animate-in fade-in slide-in-from-bottom-4 duration-700 delay-100">
-              Handpicked affordable hotels in the best neighborhoods of Istanbul. Verified. Transparent. Local support.
+              Handpicked affordable hotels in the best neighborhoods of Turkey. Verified. Transparent. Local support.
             </p>
           </div>
         </div>
@@ -57,7 +57,7 @@ function HeroSection() {
         {/* Search Form Card - Positioned at Bottom */}
         <div className="px-10 pb-20">
           <div className="max-w-[1840px] mx-auto">
-            <form 
+            <form
               onSubmit={handleSearch}
               className="bg-white rounded-xl shadow-[0px_4px_16px_0px_rgba(0,0,0,0.1)] border border-[#1abc9c] p-10 animate-in fade-in slide-in-from-bottom-4 duration-700 delay-200"
             >
@@ -124,7 +124,7 @@ function HeroSection() {
                   </label>
                   <div className="relative">
                     <Users className="absolute left-3 top-1/2 -translate-y-1/2 w-[18px] h-[18px] text-[#8c8c8c] pointer-events-none" />
-                    <select 
+                    <select
                       id="guests"
                       value={searchData.guests}
                       onChange={(e) => setSearchData({...searchData, guests: e.target.value})}
@@ -140,7 +140,7 @@ function HeroSection() {
                 </div>
 
                 {/* Search Button */}
-                <button 
+                <button
                   type="submit"
                   className="bg-[#1abc9c] text-white px-8 h-[50px] rounded-lg hover:bg-[#16a085] transition-all hover:shadow-lg font-['Inter:SemiBold',sans-serif] text-[16px] flex items-center justify-center gap-2 shrink-0"
                 >
@@ -158,12 +158,16 @@ function HeroSection() {
 
 // Trust Building Section
 function TrustBuildingSection() {
-  return <QualityAssuranceSection />;
+  return (
+    <div id="quality-promise">
+      <QualityAssuranceSection />
+    </div>
+  );
 }
 
-// Destination Discovery Section
-function DestinationDiscoverySection() {
-  return <DestinationsSection />;
+// Countries Section (replaces Destinations)
+function CountriesDiscoverySection() {
+  return <CountriesSection />;
 }
 
 // FAQ Section
@@ -172,21 +176,21 @@ function FAQSection() {
 
   const faqs = [
     {
-      question: "What is the average price of hotels in Istanbul?",
-      answer: "Our hotels in Istanbul range from $32 to $75 per night, with most properties averaging around $45-50 per night. Prices vary by neighborhood and season."
+      question: "What is the average price of hotels in Turkey?",
+      answer: "Our hotels in Turkey range from $32 to $75 per night, with most properties averaging around $45-50 per night. Prices vary by neighborhood and season."
     },
     {
-      question: "Are hotels in Istanbul safe?",
+      question: "Are hotels in Turkey safe?",
       answer: "Yes, all hotels on our platform are personally inspected by our local team. We verify security measures, location safety, and guest reviews before listing any property."
     },
     {
-      question: "When is the best time to visit Istanbul?",
+      question: "When is the best time to visit Turkey?",
       answer: "April-May and September-October offer the best weather and moderate prices. Winter (November-March) offers the lowest rates but cooler weather."
     }
   ];
 
   return (
-    <section className="py-24 bg-[#fafafa]">
+    <section id="faqs" className="py-24 bg-[#fafafa]">
       <div className="max-w-[744px] mx-auto px-10">
         {/* Header */}
         <div className="text-center mb-16">
@@ -194,14 +198,14 @@ function FAQSection() {
             Frequently Asked Questions
           </h2>
           <p className="font-['Inter:Regular',sans-serif] text-[18px] text-[#6b7280]">
-            Everything you need to know about hotels in Istanbul
+            Everything you need to know about hotels in Turkey
           </p>
         </div>
 
         {/* FAQ Items */}
         <div className="space-y-4">
           {faqs.map((faq, index) => (
-            <div 
+            <div
               key={index}
               className="bg-white border border-[#eaeaea] rounded-xl overflow-hidden"
             >
@@ -212,7 +216,7 @@ function FAQSection() {
                 <span className="font-['Poppins:SemiBold',sans-serif] text-[16px] text-[#3b3b3b]">
                   {faq.question}
                 </span>
-                <ChevronDown 
+                <ChevronDown
                   className={`w-5 h-5 text-[#1abc9c] transition-transform ${
                     openIndex === index ? 'rotate-180' : ''
                   }`}
@@ -236,7 +240,7 @@ function FAQSection() {
 // CTA Section
 function CTASection() {
   return (
-    <section className="relative py-32 bg-[#1abc9c] overflow-hidden">
+    <section id="cta" className="relative py-32 bg-[#1abc9c] overflow-hidden">
       {/* Background Effects */}
       <div className="absolute inset-0 opacity-10">
         <div className="absolute top-0 right-0 w-96 h-96 bg-white rounded-full blur-3xl" />
@@ -245,7 +249,7 @@ function CTASection() {
 
       <div className="relative max-w-[920px] mx-auto px-10 text-center">
         <h2 className="font-['Poppins:Bold',sans-serif] text-[56px] leading-[68px] text-white mb-6">
-          Ready to Book Your Istanbul Stay?
+          Ready to Book Your Turkey Stay?
         </h2>
         <p className="font-['Inter:Regular',sans-serif] text-[22px] text-white/95 mb-10">
           Join thousands of travelers who chose direct booking and saved money
@@ -253,7 +257,7 @@ function CTASection() {
 
         <Link to="/listing" className="bg-white text-[#1abc9c] px-10 py-5 rounded-xl hover:shadow-2xl transition-all font-['Inter:Bold',sans-serif] text-[18px] inline-flex items-center gap-3">
           <Search className="w-6 h-6" />
-          Find Hotels in Istanbul Now
+          Find Hotels in Turkey Now
         </Link>
 
         {/* Trust Indicators */}
@@ -285,7 +289,7 @@ export default function HomePage() {
       <ValuePropositionSection />
       <FeaturedHotelsSection />
       <TrustBuildingSection />
-      <DestinationDiscoverySection />
+      <CountriesDiscoverySection />
       <SEOContentSection />
       <FAQSection />
       <CTASection />

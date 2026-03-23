@@ -249,7 +249,7 @@ export function FeaturedHotelsSection() {
   ];
 
   return (
-    <section className="py-24 bg-white relative overflow-hidden">
+    <section id="best-value-picks" className="py-24 bg-white relative overflow-hidden">
       {/* Background Decorations */}
       <div className="absolute top-0 left-0 w-[500px] h-[500px] bg-[#1abc9c]/3 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2" />
       <div className="absolute bottom-0 right-0 w-[400px] h-[400px] bg-[#1abc9c]/3 rounded-full blur-3xl translate-x-1/3 translate-y-1/3" />
@@ -263,10 +263,10 @@ export function FeaturedHotelsSection() {
             Best Value Picks
           </div>
 
-          <h2 className="font-['Poppins:Bold',sans-serif] text-[52px] leading-[64px] text-[#3b3b3b] mb-4">Featured United Hotels in Istanbul</h2>
+          <h2 className="font-['Poppins:Bold',sans-serif] text-[52px] leading-[64px] text-[#3b3b3b] mb-4">Featured United Hotels in Turkey</h2>
           
           <p className="font-['Inter:Regular',sans-serif] text-[20px] leading-[32px] text-[#6b7280] max-w-[680px] mx-auto">
-            Handpicked stays offering exceptional value in Istanbul's best neighborhoods
+            Handpicked stays offering exceptional value in Turkey's best neighborhoods
           </p>
 
           {/* Decorative Line */}
@@ -290,7 +290,7 @@ export function FeaturedHotelsSection() {
             to="/listing"
             className="group inline-flex items-center gap-3 border-2 border-[#1abc9c] text-[#1abc9c] px-10 py-4 rounded-xl hover:bg-[#1abc9c] hover:text-white transition-all duration-300 font-['Inter:Bold',sans-serif] text-[16px] shadow-md hover:shadow-xl"
           >
-            View All Hotels in Istanbul
+            View All Hotels in Turkey
             <ChevronRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
           </Link>
 

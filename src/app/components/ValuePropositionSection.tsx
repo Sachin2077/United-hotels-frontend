@@ -94,7 +94,7 @@ export function ValuePropositionSection() {
   ];
 
   return (
-    <section className="bg-white py-24 relative overflow-hidden">
+    <section id="why-choose-us" className="bg-white py-24 relative overflow-hidden">
       {/* Background decorative elements */}
       <div className="absolute top-0 left-0 w-96 h-96 bg-[#1abc9c]/5 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2" />
       <div className="absolute bottom-0 right-0 w-96 h-96 bg-[#1abc9c]/5 rounded-full blur-3xl translate-x-1/2 translate-y-1/2" />
@@ -113,7 +113,7 @@ export function ValuePropositionSection() {
             Not Another OTA.
           </h2>
           
-          <p className="font-['Inter:Regular',sans-serif] text-[22px] leading-[34px] text-[#6b7280] max-w-[680px] mx-auto">We specialize exclusively stays in Istanbul. Here's how we're different.</p>
+          <p className="font-['Inter:Regular',sans-serif] text-[22px] leading-[34px] text-[#6b7280] max-w-[680px] mx-auto">We specialize exclusively in stays across Turkey. Here's how we're different.</p>
 
           {/* Decorative underline */}
           <div className="flex items-center justify-center gap-2 mt-6">

@@ -11,7 +11,7 @@ export const hotels = [
     urgency: 'Only 2 rooms left',
     amenities: ['Free WiFi', 'Breakfast', 'Airport Shuttle', 'AC'],
     image: 'https://images.unsplash.com/photo-1641851962761-43d3c1a34360?w=800',
-    description: 'Located in the heart of historic Istanbul, just steps from Hagia Sophia and Blue Mosque. Our boutique hotel offers comfortable rooms with modern amenities in a traditional setting.',
+    description: 'Located in the heart of historic Turkey, just steps from Hagia Sophia and Blue Mosque. Our boutique hotel offers comfortable rooms with modern amenities in a traditional setting.',
     rooms: [
       {
         id: 'r1',
@@ -50,7 +50,7 @@ export const hotels = [
     urgency: 'Booked 12 times this week',
     amenities: ['Free WiFi', 'Central Location', 'Modern Rooms', 'Elevator'],
     image: 'https://images.unsplash.com/photo-1648766378129-11c3d8d0da05?w=800',
-    description: 'Modern hotel in the vibrant Taksim district. Perfect for exploring Istanbul\'s nightlife and shopping scene on Istiklal Street.',
+    description: 'Modern hotel in the vibrant Taksim district. Perfect for exploring Turkey\'s nightlife and shopping scene on Istiklal Street.',
     rooms: [
       {
         id: 'r3',
@@ -77,7 +77,7 @@ export const hotels = [
     savings: 12,
     amenities: ['Sea View', 'Free WiFi', 'Restaurant', 'Terrace'],
     image: 'https://images.unsplash.com/photo-1758448511255-ac2a24a135d7?w=800',
-    description: 'Experience authentic Istanbul on the Asian side with stunning Bosphorus views. Close to cafes, markets, and the ferry terminal.',
+    description: 'Experience authentic Turkey on the Asian side with stunning Bosphorus views. Close to cafes, markets, and the ferry terminal.',
     rooms: [
       {
         id: 'r4',
