@@ -8,8 +8,8 @@ import { QualityAssuranceSection } from "../components/QualityAssuranceSection";
 import { CountriesSection } from "../components/CountriesSection";
 import { SEOContentSection } from "../components/SEOContentSection";
 import svgPaths from "../../imports/svg-nkrjt6kvoj";
-const imgRectangle10 =
-  "/figma-assets/2e73560823491cb7aae2b44b94830399bada8384.png";
+import { heroImage, featuredImages } from "../data/siteConfig";
+const imgRectangle10 = heroImage;
 import {
   MapPin,
   Calendar,

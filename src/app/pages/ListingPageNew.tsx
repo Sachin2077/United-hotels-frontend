@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { Link } from "react-router";
 import { Navigation } from "../components/Navigation";
 import { Footer } from "../components/Footer";
@@ -12,6 +12,8 @@ interface Hotel {
   id: string;
   name: string;
   location: string;
+  district?: string;
+  address?: string;
   image: string;
   rating: number;
   reviewCount: number;
@@ -20,30 +22,104 @@ interface Hotel {
   savings?: number;
   urgency?: string;
   amenities: string[];
+  country?: string;
+  state?: string;
+  city?: string;
+  rooms?: any[]; // room data from mockData
 }
 
 export function ListingPageNew() {
   const [priceRange, setPriceRange] = useState<[number, number]>([0, 200]);
   const [selectedStars, setSelectedStars] = useState<number[]>([]);
   const [selectedAmenities, setSelectedAmenities] = useState<string[]>([]);
-  const [selectedCities, setSelectedCities] = useState<string[]>([]);
+  const [selectedCountry, setSelectedCountry] = useState<string>("Turkey");
+  const [selectedState, setSelectedState] = useState<string>("");
+  const [selectedCity, setSelectedCity] = useState<string>("");
   const [sortBy, setSortBy] = useState<string>("recommended");
-  const [searchTerm, setSearchTerm] = useState("Turkey");
+  const [searchTerm, setSearchTerm] = useState<string>("");
   const [showFilters, setShowFilters] = useState(true);
+  const [showAllHotels, setShowAllHotels] = useState(false);
+  const listingGridRef = useRef<HTMLDivElement | null>(null);
 
-  // Filter hotels
-  const filteredHotels = hotels.filter((hotel) => {
+  const hotelList = useMemo(() =>
+    hotels.map((hotel) => {
+      const parts = hotel.location ? hotel.location.split(",").map((s) => s.trim()) : [];
+      const city = parts[0] || "";
+      const state = parts[1] || "";
+      const country = hotel.country || "Turkey";
+
+      const directPrices = hotel.rooms.map((room) => room.directPrice);
+      const otaPrices = hotel.rooms.map((room) => room.otaPrice);
+      const directPrice = directPrices.length ? Math.min(...directPrices) : 0;
+      const otaPrice = otaPrices.length ? Math.min(...otaPrices) : 0;
+
+      const savings = otaPrice && directPrice ? Math.max(0, otaPrice - directPrice) : 0;
+
+      return {
+        ...hotel,
+        directPrice,
+        otaPrice,
+        savings,
+        urgency: directPrice > 0 && directPrice < 80 ? "Limited time deal" : hotel.urgency,
+        country,
+        state,
+        city,
+      };
+    }),
+  [hotels]);
+
+  const countries = useMemo(
+    () => [...new Set(hotelList.map((hotel) => hotel.country).filter(Boolean as any))],
+    [hotelList],
+  );
+
+  const states = useMemo(
+    () =>
+      [...new Set(hotelList.filter((hotel) => hotel.country === selectedCountry).map((hotel) => hotel.state).filter(Boolean as any))],
+    [hotelList, selectedCountry],
+  );
+
+  const cities = useMemo(
+    () =>
+      [...new Set(
+        hotelList
+          .filter((hotel) => hotel.country === selectedCountry && (!selectedState || hotel.state === selectedState))
+          .map((hotel) => hotel.city)
+          .filter(Boolean as any),
+      )],
+    [hotelList, selectedCountry, selectedState],
+  );
+
+  const filteredHotels = hotelList.filter((hotel) => {
     const matchesPrice = hotel.directPrice >= priceRange[0] && hotel.directPrice <= priceRange[1];
     const matchesStars = selectedStars.length === 0 || selectedStars.includes(hotel.rating);
-    const matchesAmenities = selectedAmenities.length === 0 ||
-      selectedAmenities.every(amenity => hotel.amenities.some(a => a.toLowerCase().includes(amenity.toLowerCase())));
-    const matchesCity = selectedCities.length === 0 ||
-      selectedCities.some(city => hotel.location.toLowerCase().includes(city.toLowerCase()));
+    const matchesAmenities =
+      selectedAmenities.length === 0 ||
+      selectedAmenities.every((amenity) =>
+        hotel.amenities.some((a) => a.toLowerCase().includes(amenity.toLowerCase())),
+      );
+    const matchesCountry = !selectedCountry || hotel.country === selectedCountry;
+    const matchesState = !selectedState || hotel.state === selectedState;
+    const matchesCity = !selectedCity || hotel.city === selectedCity;
+    const query = searchTerm.trim().toLowerCase();
+    const matchesQuery =
+      !query ||
+      hotel.name?.toLowerCase().includes(query) ||
+      hotel.location?.toLowerCase().includes(query) ||
+      hotel.district?.toLowerCase().includes(query) ||
+      hotel.address?.toLowerCase().includes(query);
 
-    return matchesPrice && matchesStars && matchesAmenities && matchesCity;
+    return (
+      matchesPrice &&
+      matchesStars &&
+      matchesAmenities &&
+      matchesCountry &&
+      matchesState &&
+      matchesCity &&
+      matchesQuery
+    );
   });
 
-  // Sort hotels
   const sortedHotels = [...filteredHotels].sort((a, b) => {
     switch (sortBy) {
       case "price-low":
@@ -57,6 +133,17 @@ export function ListingPageNew() {
     }
   });
 
+  const visibleHotels = showAllHotels ? sortedHotels : sortedHotels.slice(0, 10);
+
+  const hasActiveFilters =
+    selectedStars.length > 0 ||
+    selectedAmenities.length > 0 ||
+    selectedCity.length > 0 ||
+    selectedState.length > 0 ||
+    (selectedCountry && selectedCountry !== "") ||
+    priceRange[0] > 0 ||
+    priceRange[1] < 200;
+
   const toggleStar = (star: number) => {
     setSelectedStars(prev => 
       prev.includes(star) ? prev.filter(s => s !== star) : [...prev, star]
@@ -64,14 +151,8 @@ export function ListingPageNew() {
   };
 
   const toggleAmenity = (amenity: string) => {
-    setSelectedAmenities(prev =>
-      prev.includes(amenity) ? prev.filter(a => a !== amenity) : [...prev, amenity]
-    );
-  };
-
-  const toggleNeighborhood = (neighborhood: string) => {
-    setSelectedCities(prev =>
-      prev.includes(neighborhood) ? prev.filter(n => n !== neighborhood) : [...prev, neighborhood]
+    setSelectedAmenities((prev) =>
+      prev.includes(amenity) ? prev.filter((a) => a !== amenity) : [...prev, amenity]
     );
   };
 
@@ -79,11 +160,18 @@ export function ListingPageNew() {
     setPriceRange([0, 200]);
     setSelectedStars([]);
     setSelectedAmenities([]);
-    setSelectedCities([]);
+    setSelectedCountry("Turkey");
+    setSelectedState("");
+    setSelectedCity("");
+    setShowAllHotels(false);
   };
 
-  const hasActiveFilters = selectedStars.length > 0 || selectedAmenities.length > 0 || 
-    selectedCities.length > 0 || priceRange[0] > 0 || priceRange[1] < 200;
+  const handleSeeAll = () => {
+    setShowAllHotels(true);
+    setTimeout(() => {
+      listingGridRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 100);
+  };
 
   return (
     <div className="bg-[#fafafa] min-h-screen">
@@ -110,7 +198,7 @@ export function ListingPageNew() {
                   type="text"
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
-                  placeholder="Turkey"
+                  placeholder="Search by hotel, neighborhood, or city"
                   className="w-full pl-12 pr-4 py-3 border border-[#eaeaea] rounded-lg font-['Inter:Regular',sans-serif] text-[16px] focus:outline-none focus:border-[#1abc9c] focus:ring-2 focus:ring-[#1abc9c]/20 transition-all bg-white"
                 />
               </div>
@@ -230,34 +318,76 @@ export function ListingPageNew() {
               </div>
             </div>
 
-            {/* Countries Filter */}
+            {/* Location Filters (Country / State / City) */}
             <div className="bg-white rounded-xl p-6 border border-[#eaeaea]">
               <div className="flex items-center justify-between mb-4">
                 <h3 className="font-['Inter:Bold',sans-serif] text-[13px] text-[#3b3b3b] uppercase tracking-wide">
-                  Countries
+                  Location
                 </h3>
                 <ChevronUp className="w-4 h-4 text-[#8c8c8c]" />
               </div>
 
               <div className="space-y-4">
-                {/* Turkey */}
                 <div>
-                  <div className="font-['Inter:SemiBold',sans-serif] text-[14px] text-[#3b3b3b] mb-2">
-                    Turkey
-                  </div>
-                  <div className="ml-4 space-y-2">
-                    <label className="flex items-center gap-3 cursor-pointer group hover:bg-[#fafafa] p-2 -ml-2 rounded-lg transition-all">
-                      <input
-                        type="checkbox"
-                        checked={selectedCities.includes("Istanbul")}
-                        onChange={() => toggleNeighborhood("Istanbul")}
-                        className="w-5 h-5 accent-[#1abc9c] cursor-pointer rounded border-2 border-[#1abc9c]/30 bg-white checked:bg-[#1abc9c] checked:border-[#1abc9c] focus:ring-2 focus:ring-[#1abc9c]/20 transition-all"
-                      />
-                      <span className="font-['Inter:Regular',sans-serif] text-[14px] text-[#3b3b3b] group-hover:text-[#1abc9c] transition-colors">
-                        Istanbul
-                      </span>
-                    </label>
-                  </div>
+                  <label className="font-['Inter:Medium',sans-serif] text-[12px] text-[#6b7280] uppercase tracking-wider mb-2 inline-block">
+                    Country
+                  </label>
+                  <select
+                    value={selectedCountry}
+                    onChange={(e) => {
+                      setSelectedCountry(e.target.value);
+                      setSelectedState("");
+                      setSelectedCity("");
+                    }}
+                    className="w-full px-3 py-2 rounded-lg border border-[#e5e7eb] text-[14px]"
+                  >
+                    {countries.map((country) => (
+                      <option key={country} value={country}>
+                        {country}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div>
+                  <label className="font-['Inter:Medium',sans-serif] text-[12px] text-[#6b7280] uppercase tracking-wider mb-2 inline-block">
+                    State
+                  </label>
+                  <select
+                    value={selectedState}
+                    onChange={(e) => {
+                      setSelectedState(e.target.value);
+                      setSelectedCity("");
+                    }}
+                    className="w-full px-3 py-2 rounded-lg border border-[#e5e7eb] text-[14px]"
+                    disabled={!states.length}
+                  >
+                    <option value="">All States</option>
+                    {states.map((state) => (
+                      <option key={state} value={state}>
+                        {state}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div>
+                  <label className="font-['Inter:Medium',sans-serif] text-[12px] text-[#6b7280] uppercase tracking-wider mb-2 inline-block">
+                    City / Place
+                  </label>
+                  <select
+                    value={selectedCity}
+                    onChange={(e) => setSelectedCity(e.target.value)}
+                    className="w-full px-3 py-2 rounded-lg border border-[#e5e7eb] text-[14px]"
+                    disabled={!cities.length}
+                  >
+                    <option value="">All Cities</option>
+                    {cities.map((city) => (
+                      <option key={city} value={city}>
+                        {city}
+                      </option>
+                    ))}
+                  </select>
                 </div>
               </div>
             </div>
@@ -296,11 +426,24 @@ export function ListingPageNew() {
                 </div>
               </div>
             ) : (
-              <div className="grid grid-cols-3 gap-6">
-                {sortedHotels.map((hotel, index) => (
-                  <HotelCard key={`${hotel.id}-${index}`} hotel={hotel} />
-                ))}
-              </div>
+              <>
+                <div ref={listingGridRef} className="grid grid-cols-3 gap-6">
+                  {visibleHotels.map((hotel, index) => (
+                    <HotelCard key={`${hotel.id}-${index}`} hotel={hotel} />
+                  ))}
+                </div>
+
+                {!showAllHotels && sortedHotels.length > 10 && (
+                  <div className="mt-6 text-center">
+                    <button
+                      onClick={handleSeeAll}
+                      className="px-8 py-3 bg-[#1abc9c] text-white rounded-xl hover:bg-[#16a085] transition-all"
+                    >
+                      See All ({sortedHotels.length})
+                    </button>
+                  </div>
+                )}
+              </>
             )}
           </div>
         </div>

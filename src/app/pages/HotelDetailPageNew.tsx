@@ -4,6 +4,7 @@ import { Navigation } from "../components/Navigation";
 import { Footer } from "../components/Footer";
 import { useBooking } from "../context/BookingContext";
 import { hotels } from "../data/mockData";
+import { placeholderImage } from "../data/siteConfig";
 import {
   MapPin, Star, Wifi, Snowflake, Coffee, Plane, Check,
   Clock, ChevronLeft, ChevronRight, Calendar, Users,
@@ -88,6 +89,7 @@ export function HotelDetailPageNew() {
   }
 
   // Transform hotel data for component use
+  const hotelImages = [hotel.image, ...(hotel.rooms?.map((room) => room.image) ?? [])].filter(Boolean);
   const hotelData = {
     id: hotel.id,
     name: hotel.name,
@@ -95,32 +97,32 @@ export function HotelDetailPageNew() {
     rating: hotel.rating,
     reviews: hotel.reviewCount,
     description: hotel.description,
-    images: [hotel.image, ...hotel.rooms.map(room => room.image)],
-    amenities: hotel.amenities.map(amenity => ({
+    images: hotelImages.length ? hotelImages : [placeholderImage],
+    amenities: (hotel.amenities ?? []).map((amenity) => ({
       icon: getAmenityIcon(amenity),
       name: amenity,
-      description: getAmenityDescription(amenity)
+      description: getAmenityDescription(amenity),
     })),
     highlights: [
       "Prime location",
       "Best price guarantee",
       "Free cancellation",
-      "24/7 support"
-    ]
+      "24/7 support",
+    ],
   };
 
-  const rooms = hotel.rooms.map(room => ({
+  const rooms = (hotel.rooms ?? []).map((room) => ({
     id: room.id,
     name: room.name,
-    image: room.image,
-    size: parseInt(room.size.replace(' m²', '')),
+    image: room.image || placeholderImage,
+    size: parseInt(room.size.replace(" m²", "")) || 0,
     beds: room.bedType,
-    maxGuests: room.capacity,
+    maxGuests: room.maxGuests,
     price: room.directPrice,
     otaPrice: room.otaPrice,
-    amenities: room.amenities,
-    cancellation: "Free cancellation until 24 hours before check-in",
-    availability: 3
+    amenities: room.amenities ?? [],
+    cancellation: room.cancellationPolicy || "Free cancellation until 24 hours before check-in",
+    availability: room.available || 0,
   }));
 
   const handleRoomSelect = (room: Room) => {
@@ -194,8 +196,9 @@ export function HotelDetailPageNew() {
               {/* Main Large Image */}
               <div className="col-span-1 row-span-2 relative rounded-2xl overflow-hidden group">
                 <img 
-                  src={hotelData.images[0]}
+                  src={hotelData.images[0] || placeholderImage}
                   alt={hotelData.name}
+                  onError={(e) => { e.currentTarget.src = placeholderImage; }}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                 />
                 <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-all duration-300" />
@@ -204,8 +207,9 @@ export function HotelDetailPageNew() {
               {/* Two Smaller Images */}
               <div className="relative rounded-2xl overflow-hidden group">
                 <img 
-                  src={hotelData.images[1]}
+                  src={hotelData.images[1] || placeholderImage}
                   alt={`${hotelData.name} - Room`}
+                  onError={(e) => { e.currentTarget.src = placeholderImage; }}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                 />
                 <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-all duration-300" />
@@ -213,8 +217,9 @@ export function HotelDetailPageNew() {
 
               <div className="relative rounded-2xl overflow-hidden group">
                 <img 
-                  src={hotelData.images[2]}
+                  src={hotelData.images[2] || placeholderImage}
                   alt={`${hotelData.name} - View`}
+                  onError={(e) => { e.currentTarget.src = placeholderImage; }}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                 />
                 <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-all duration-300" />
@@ -289,7 +294,7 @@ export function HotelDetailPageNew() {
 
               {/* Highlights */}
               <div className="mt-6 grid grid-cols-2 gap-3">
-                {hotel.highlights.map((highlight, index) => (
+                {hotelData.highlights.map((highlight, index) => (
                   <div key={index} className="flex items-center gap-2">
                     <div className="w-6 h-6 bg-[#1abc9c]/10 rounded-full flex items-center justify-center flex-shrink-0">
                       <Check className="w-3.5 h-3.5 text-[#1abc9c]" />
@@ -308,7 +313,7 @@ export function HotelDetailPageNew() {
                 Hotel Amenities
               </h2>
               <div className="grid grid-cols-2 gap-4">
-                {hotel.amenities.map((amenity, index) => (
+                {(hotelData.amenities ?? []).map((amenity, index) => (
                   <div key={index} className="flex items-start gap-4 p-4 bg-[#fafafa] rounded-xl border border-[#eaeaea] hover:border-[#1abc9c] hover:bg-white transition-all group">
                     <div className="bg-[#1abc9c]/10 p-2.5 rounded-lg text-[#1abc9c] group-hover:bg-[#1abc9c] group-hover:text-white transition-colors">
                       {amenity.icon}
@@ -354,6 +359,7 @@ export function HotelDetailPageNew() {
                           <img
                             src={room.image}
                             alt={room.name}
+                            onError={(e) => { e.currentTarget.src = placeholderImage; }}
                             className="w-full h-full object-cover group-hover/img:scale-110 transition-transform duration-700"
                           />
                           
@@ -401,7 +407,7 @@ export function HotelDetailPageNew() {
 
                                 {/* Amenities Grid */}
                                 <div className="grid grid-cols-2 gap-2 mb-4">
-                                  {room.amenities.slice(0, 6).map((amenity, index) => (
+                                  {(room.amenities ?? []).slice(0, 6).map((amenity, index) => (
                                     <div key={index} className="flex items-center gap-2">
                                       <Check className="w-3.5 h-3.5 text-[#1abc9c]" />
                                       <span className="font-['Inter:Regular',sans-serif] text-[13px] text-[#3b3b3b]">

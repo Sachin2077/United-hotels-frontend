@@ -11,8 +11,15 @@ import { BlogPage } from './pages/BlogPage';
 import { BlogArticlePage } from './pages/BlogArticlePage';
 import { SupportPage } from './pages/SupportPage';
 import { AuthPage } from './pages/AuthPage';
+import { AdminLoginPage } from './pages/admin/AdminLoginPage';
+import { AdminDashboardPage } from './pages/admin/AdminDashboardPage';
+import { AdminBookingsPage } from './pages/admin/AdminBookingsPage';
+import { AdminHotelsPage } from './pages/admin/AdminHotelsPage';
+import { AdminAnalyticsPage } from './pages/admin/AdminAnalyticsPage';
+import { AdminSettingsPage } from './pages/admin/AdminSettingsPage';
 
 export const router = createBrowserRouter([
+  // User-facing routes
   {
     path: '/',
     Component: HomePage,
@@ -60,5 +67,30 @@ export const router = createBrowserRouter([
   {
     path: '/support',
     Component: SupportPage,
+  },
+  // Admin routes
+  {
+    path: '/admin/login',
+    Component: AdminLoginPage,
+  },
+  {
+    path: '/admin',
+    Component: AdminDashboardPage,
+  },
+  {
+    path: '/admin/bookings',
+    Component: AdminBookingsPage,
+  },
+  {
+    path: '/admin/hotels',
+    Component: AdminHotelsPage,
+  },
+  {
+    path: '/admin/analytics',
+    Component: AdminAnalyticsPage,
+  },
+  {
+    path: '/admin/settings',
+    Component: AdminSettingsPage,
   },
 ]);

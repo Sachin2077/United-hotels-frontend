@@ -453,6 +453,19 @@ export function AuthPage() {
               ← Back to Booking
             </Link>
           </div>
+
+          {/* Staff Portal Link */}
+          <div className="mt-6 pt-6 border-t border-[#eaeaea] text-center">
+            <p className="font-['Inter:Regular',sans-serif] text-[13px] text-[#8c8c8c]">
+              Are you a hotel partner?{' '}
+              <Link
+                to="/admin/login"
+                className="font-['Inter:Medium',sans-serif] text-[#1abc9c] hover:text-[#16a085] transition-colors"
+              >
+                Staff Portal
+              </Link>
+            </p>
+          </div>
         </div>
       </div>
 
