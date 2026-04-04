@@ -14,93 +14,25 @@ export function AuthPage() {
     confirmPassword: ""
   });
 
-  const [errors, setErrors] = useState<Record<string, string>>({});
-
-  const validateEmail = (email: string) => {
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    return emailRegex.test(email);
-  };
-
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
-    setErrors({});
-
-    if (!formData.email.trim()) {
-      setErrors({ email: 'Email is required' });
-      return;
-    }
-
-    if (!validateEmail(formData.email)) {
-      setErrors({ email: 'Please enter a valid email address' });
-      return;
-    }
-
-    if (!formData.password.trim()) {
-      setErrors({ password: 'Password is required' });
-      return;
-    }
-
-    // Simulate login validation
-    if (formData.email === 'demo@unitedhotels.com' && formData.password === 'demo123') {
-      alert("Login successful!");
-      navigate("/booking/step2");
-    } else {
-      setErrors({ general: 'Invalid email or password' });
-    }
+    // Simulate login
+    alert("Login successful!");
+    navigate("/booking/step2");
   };
 
   const handleRegister = (e: React.FormEvent) => {
     e.preventDefault();
-    setErrors({});
-
-    if (!formData.name.trim()) {
-      setErrors({ name: 'Full name is required' });
-      return;
-    }
-
-    if (!formData.email.trim()) {
-      setErrors({ email: 'Email is required' });
-      return;
-    }
-
-    if (!validateEmail(formData.email)) {
-      setErrors({ email: 'Please enter a valid email address' });
-      return;
-    }
-
-    if (!formData.password.trim()) {
-      setErrors({ password: 'Password is required' });
-      return;
-    }
-
-    if (formData.password.length < 6) {
-      setErrors({ password: 'Password must be at least 6 characters' });
-      return;
-    }
-
     if (formData.password !== formData.confirmPassword) {
-      setErrors({ confirmPassword: 'Passwords do not match' });
+      alert("Passwords don't match!");
       return;
     }
-
     // Simulate registration
     alert("Registration successful!");
     navigate("/booking/step2");
   };
 
   const handleGuestContinue = () => {
-    setErrors({});
-
-    if (!formData.email.trim()) {
-      setErrors({ email: 'Email is required for confirmation' });
-      return;
-    }
-
-    if (!validateEmail(formData.email)) {
-      setErrors({ email: 'Please enter a valid email address' });
-      return;
-    }
-
     navigate("/booking/step2");
   };
 
@@ -171,12 +103,6 @@ export function AuthPage() {
           {/* Login Form */}
           {activeTab === "login" && (
             <form onSubmit={handleLogin} className="space-y-5">
-              {errors.general && (
-                <div className="bg-[#fef2f2] border border-[#fecaca] text-[#dc2626] px-4 py-3 rounded-xl font-['Inter:Regular',sans-serif] text-[14px]">
-                  {errors.general}
-                </div>
-              )}
-
               {/* Email */}
               <div>
                 <label className="block font-['Inter:Medium',sans-serif] text-[15px] text-[#3b3b3b] mb-2">
@@ -189,15 +115,10 @@ export function AuthPage() {
                     required
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    className={`w-full pl-12 pr-4 py-3.5 border ${errors.email ? 'border-[#ef4444]' : 'border-[#eaeaea]'} rounded-xl font-['Inter:Regular',sans-serif] text-[16px] focus:outline-none focus:border-[#1abc9c] focus:ring-2 focus:ring-[#1abc9c]/20 transition-all`}
+                    className="w-full pl-12 pr-4 py-3.5 border border-[#eaeaea] rounded-xl font-['Inter:Regular',sans-serif] text-[16px] focus:outline-none focus:border-[#1abc9c] focus:ring-2 focus:ring-[#1abc9c]/20 transition-all"
                     placeholder="you@example.com"
                   />
                 </div>
-                {errors.email && (
-                  <p className="mt-1.5 text-[#ef4444] text-[13px] font-['Inter:Regular',sans-serif]">
-                    {errors.email}
-                  </p>
-                )}
               </div>
 
               {/* Password */}
@@ -212,7 +133,7 @@ export function AuthPage() {
                     required
                     value={formData.password}
                     onChange={(e) => setFormData({ ...formData, password: e.target.value })}
-                    className={`w-full pl-12 pr-12 py-3.5 border ${errors.password ? 'border-[#ef4444]' : 'border-[#eaeaea]'} rounded-xl font-['Inter:Regular',sans-serif] text-[16px] focus:outline-none focus:border-[#1abc9c] focus:ring-2 focus:ring-[#1abc9c]/20 transition-all`}
+                    className="w-full pl-12 pr-12 py-3.5 border border-[#eaeaea] rounded-xl font-['Inter:Regular',sans-serif] text-[16px] focus:outline-none focus:border-[#1abc9c] focus:ring-2 focus:ring-[#1abc9c]/20 transition-all"
                     placeholder="••••••••"
                   />
                   <button
@@ -223,11 +144,6 @@ export function AuthPage() {
                     {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
                   </button>
                 </div>
-                {errors.password && (
-                  <p className="mt-1.5 text-[#ef4444] text-[13px] font-['Inter:Regular',sans-serif]">
-                    {errors.password}
-                  </p>
-                )}
               </div>
 
               {/* Forgot Password */}
@@ -254,12 +170,6 @@ export function AuthPage() {
           {/* Register Form */}
           {activeTab === "register" && (
             <form onSubmit={handleRegister} className="space-y-5">
-              {errors.general && (
-                <div className="bg-[#fef2f2] border border-[#fecaca] text-[#dc2626] px-4 py-3 rounded-xl font-['Inter:Regular',sans-serif] text-[14px]">
-                  {errors.general}
-                </div>
-              )}
-
               {/* Name */}
               <div>
                 <label className="block font-['Inter:Medium',sans-serif] text-[15px] text-[#3b3b3b] mb-2">
@@ -272,15 +182,10 @@ export function AuthPage() {
                     required
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    className={`w-full pl-12 pr-4 py-3.5 border ${errors.name ? 'border-[#ef4444]' : 'border-[#eaeaea]'} rounded-xl font-['Inter:Regular',sans-serif] text-[16px] focus:outline-none focus:border-[#1abc9c] focus:ring-2 focus:ring-[#1abc9c]/20 transition-all`}
+                    className="w-full pl-12 pr-4 py-3.5 border border-[#eaeaea] rounded-xl font-['Inter:Regular',sans-serif] text-[16px] focus:outline-none focus:border-[#1abc9c] focus:ring-2 focus:ring-[#1abc9c]/20 transition-all"
                     placeholder="John Doe"
                   />
                 </div>
-                {errors.name && (
-                  <p className="mt-1.5 text-[#ef4444] text-[13px] font-['Inter:Regular',sans-serif]">
-                    {errors.name}
-                  </p>
-                )}
               </div>
 
               {/* Email */}
@@ -295,15 +200,10 @@ export function AuthPage() {
                     required
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    className={`w-full pl-12 pr-4 py-3.5 border ${errors.email ? 'border-[#ef4444]' : 'border-[#eaeaea]'} rounded-xl font-['Inter:Regular',sans-serif] text-[16px] focus:outline-none focus:border-[#1abc9c] focus:ring-2 focus:ring-[#1abc9c]/20 transition-all`}
+                    className="w-full pl-12 pr-4 py-3.5 border border-[#eaeaea] rounded-xl font-['Inter:Regular',sans-serif] text-[16px] focus:outline-none focus:border-[#1abc9c] focus:ring-2 focus:ring-[#1abc9c]/20 transition-all"
                     placeholder="you@example.com"
                   />
                 </div>
-                {errors.email && (
-                  <p className="mt-1.5 text-[#ef4444] text-[13px] font-['Inter:Regular',sans-serif]">
-                    {errors.email}
-                  </p>
-                )}
               </div>
 
               {/* Password */}
@@ -318,7 +218,7 @@ export function AuthPage() {
                     required
                     value={formData.password}
                     onChange={(e) => setFormData({ ...formData, password: e.target.value })}
-                    className={`w-full pl-12 pr-12 py-3.5 border ${errors.password ? 'border-[#ef4444]' : 'border-[#eaeaea]'} rounded-xl font-['Inter:Regular',sans-serif] text-[16px] focus:outline-none focus:border-[#1abc9c] focus:ring-2 focus:ring-[#1abc9c]/20 transition-all`}
+                    className="w-full pl-12 pr-12 py-3.5 border border-[#eaeaea] rounded-xl font-['Inter:Regular',sans-serif] text-[16px] focus:outline-none focus:border-[#1abc9c] focus:ring-2 focus:ring-[#1abc9c]/20 transition-all"
                     placeholder="••••••••"
                   />
                   <button
@@ -329,11 +229,6 @@ export function AuthPage() {
                     {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
                   </button>
                 </div>
-                {errors.password && (
-                  <p className="mt-1.5 text-[#ef4444] text-[13px] font-['Inter:Regular',sans-serif]">
-                    {errors.password}
-                  </p>
-                )}
               </div>
 
               {/* Confirm Password */}
@@ -348,15 +243,10 @@ export function AuthPage() {
                     required
                     value={formData.confirmPassword}
                     onChange={(e) => setFormData({ ...formData, confirmPassword: e.target.value })}
-                    className={`w-full pl-12 pr-12 py-3.5 border ${errors.confirmPassword ? 'border-[#ef4444]' : 'border-[#eaeaea]'} rounded-xl font-['Inter:Regular',sans-serif] text-[16px] focus:outline-none focus:border-[#1abc9c] focus:ring-2 focus:ring-[#1abc9c]/20 transition-all`}
+                    className="w-full pl-12 pr-12 py-3.5 border border-[#eaeaea] rounded-xl font-['Inter:Regular',sans-serif] text-[16px] focus:outline-none focus:border-[#1abc9c] focus:ring-2 focus:ring-[#1abc9c]/20 transition-all"
                     placeholder="••••••••"
                   />
                 </div>
-                {errors.confirmPassword && (
-                  <p className="mt-1.5 text-[#ef4444] text-[13px] font-['Inter:Regular',sans-serif]">
-                    {errors.confirmPassword}
-                  </p>
-                )}
               </div>
 
               {/* Submit Button */}
@@ -416,15 +306,10 @@ export function AuthPage() {
                     required
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    className={`w-full pl-12 pr-4 py-3.5 border ${errors.email ? 'border-[#ef4444]' : 'border-[#eaeaea]'} rounded-xl font-['Inter:Regular',sans-serif] text-[16px] focus:outline-none focus:border-[#1abc9c] focus:ring-2 focus:ring-[#1abc9c]/20 transition-all`}
+                    className="w-full pl-12 pr-4 py-3.5 border border-[#eaeaea] rounded-xl font-['Inter:Regular',sans-serif] text-[16px] focus:outline-none focus:border-[#1abc9c] focus:ring-2 focus:ring-[#1abc9c]/20 transition-all"
                     placeholder="you@example.com"
                   />
                 </div>
-                {errors.email && (
-                  <p className="mt-1.5 text-[#ef4444] text-[13px] font-['Inter:Regular',sans-serif]">
-                    {errors.email}
-                  </p>
-                )}
               </div>
 
               <button

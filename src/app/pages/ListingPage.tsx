@@ -45,26 +45,28 @@ export function ListingPage() {
     }));
   };
 
+  const activeFilterCount = selectedRating.length + selectedAmenities.length + (priceRange[1] < 200 ? 1 : 0);
+
   const FilterPanel = () => (
-    <div className="bg-white rounded-[16px] border border-[#e5e7eb] overflow-hidden shadow-[0_1px_3px_rgba(0,0,0,0.04)]">
+    <div className="bg-white rounded-2xl border border-[#e5e7eb] overflow-hidden shadow-sm">
       {/* Price Range Section */}
       <div className="border-b border-[#e5e7eb]">
         <button
           onClick={() => toggleSection('price')}
-          className="w-full flex items-center justify-between p-[20px] hover:bg-[#fafafa] transition-colors"
+          className="w-full flex items-center justify-between p-4 md:p-5 hover:bg-[#fafafa] transition-colors"
         >
-          <h3 className="font-['Poppins'] font-semibold text-[15px] text-[#3b3b3b] uppercase tracking-wide">
+          <h3 className="font-['Poppins:SemiBold',sans-serif] text-[14px] md:text-[15px] text-[#3b3b3b] uppercase tracking-wide">
             Price Range
           </h3>
           <ChevronDown 
-            className={`w-[20px] h-[20px] text-[#6b7280] transition-transform duration-300 ${expandedSections.price ? 'rotate-180' : ''}`}
+            className={`w-5 h-5 text-[#6b7280] transition-transform duration-300 ${expandedSections.price ? 'rotate-180' : ''}`}
           />
         </button>
         
         <div 
           className={`overflow-hidden transition-all duration-300 ${expandedSections.price ? 'max-h-[200px] opacity-100' : 'max-h-0 opacity-0'}`}
         >
-          <div className="px-[20px] pb-[24px] space-y-[16px]">
+          <div className="px-4 md:px-5 pb-6 space-y-4">
             <div className="relative">
               <input
                 type="range"
@@ -72,20 +74,20 @@ export function ListingPage() {
                 max="200"
                 value={priceRange[1]}
                 onChange={(e) => setPriceRange([0, parseInt(e.target.value)])}
-                className="w-full h-[6px] bg-[#eaeaea] rounded-full appearance-none cursor-pointer [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-[20px] [&::-webkit-slider-thumb]:h-[20px] [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-[#1ABC9C] [&::-webkit-slider-thumb]:cursor-pointer [&::-webkit-slider-thumb]:shadow-[0_2px_8px_rgba(26,188,156,0.3)] [&::-moz-range-thumb]:w-[20px] [&::-moz-range-thumb]:h-[20px] [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:bg-[#1ABC9C] [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:cursor-pointer [&::-moz-range-thumb]:shadow-[0_2px_8px_rgba(26,188,156,0.3)]"
+                className="w-full h-1.5 bg-[#eaeaea] rounded-full appearance-none cursor-pointer [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-5 [&::-webkit-slider-thumb]:h-5 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-[#1abc9c] [&::-webkit-slider-thumb]:cursor-pointer [&::-webkit-slider-thumb]:shadow-lg [&::-moz-range-thumb]:w-5 [&::-moz-range-thumb]:h-5 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:bg-[#1abc9c] [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:cursor-pointer [&::-moz-range-thumb]:shadow-lg"
                 style={{
-                  background: `linear-gradient(to right, #1ABC9C 0%, #1ABC9C ${(priceRange[1] / 200) * 100}%, #eaeaea ${(priceRange[1] / 200) * 100}%, #eaeaea 100%)`
+                  background: `linear-gradient(to right, #1abc9c 0%, #1abc9c ${(priceRange[1] / 200) * 100}%, #eaeaea ${(priceRange[1] / 200) * 100}%, #eaeaea 100%)`
                 }}
               />
             </div>
             <div className="flex items-center justify-between">
-              <div className="bg-[#fafafa] px-[12px] py-[6px] rounded-[8px] border border-[#e5e7eb]">
-                <span className="font-['Inter'] text-[14px] text-[#6b7280] font-medium">
+              <div className="bg-[#fafafa] px-3 py-1.5 rounded-lg border border-[#e5e7eb]">
+                <span className="font-['Inter:Medium',sans-serif] text-[13px] md:text-[14px] text-[#6b7280]">
                   $0
                 </span>
               </div>
-              <div className="bg-[#f0fdf4] px-[12px] py-[6px] rounded-[8px] border border-[#1ABC9C]/20">
-                <span className="font-['Inter'] text-[14px] text-[#1ABC9C] font-semibold">
+              <div className="bg-[#f0fdf4] px-3 py-1.5 rounded-lg border border-[#1abc9c]/20">
+                <span className="font-['Inter:SemiBold',sans-serif] text-[13px] md:text-[14px] text-[#1abc9c]">
                   ${priceRange[1]}+
                 </span>
               </div>
@@ -98,24 +100,24 @@ export function ListingPage() {
       <div className="border-b border-[#e5e7eb]">
         <button
           onClick={() => toggleSection('rating')}
-          className="w-full flex items-center justify-between p-[20px] hover:bg-[#fafafa] transition-colors"
+          className="w-full flex items-center justify-between p-4 md:p-5 hover:bg-[#fafafa] transition-colors"
         >
-          <h3 className="font-['Poppins'] font-semibold text-[15px] text-[#3b3b3b] uppercase tracking-wide">
+          <h3 className="font-['Poppins:SemiBold',sans-serif] text-[14px] md:text-[15px] text-[#3b3b3b] uppercase tracking-wide">
             Star Rating
           </h3>
           <ChevronDown 
-            className={`w-[20px] h-[20px] text-[#6b7280] transition-transform duration-300 ${expandedSections.rating ? 'rotate-180' : ''}`}
+            className={`w-5 h-5 text-[#6b7280] transition-transform duration-300 ${expandedSections.rating ? 'rotate-180' : ''}`}
           />
         </button>
         
         <div 
           className={`overflow-hidden transition-all duration-300 ${expandedSections.rating ? 'max-h-[300px] opacity-100' : 'max-h-0 opacity-0'}`}
         >
-          <div className="px-[20px] pb-[24px] space-y-[12px]">
+          <div className="px-4 md:px-5 pb-6 space-y-3">
             {[5, 4, 3].map((rating) => (
               <label 
                 key={rating} 
-                className="flex items-center gap-[12px] cursor-pointer group"
+                className="flex items-center gap-3 cursor-pointer group min-h-[44px]"
               >
                 <div className="relative">
                   <input
@@ -124,9 +126,9 @@ export function ListingPage() {
                     onChange={() => toggleRating(rating)}
                     className="peer sr-only"
                   />
-                  <div className="w-[20px] h-[20px] rounded-[6px] border-2 border-[#e5e7eb] peer-checked:border-[#1ABC9C] peer-checked:bg-[#1ABC9C] transition-all duration-200 flex items-center justify-center group-hover:border-[#1ABC9C]/50">
+                  <div className="w-5 h-5 rounded-md border-2 border-[#e5e7eb] peer-checked:border-[#1abc9c] peer-checked:bg-[#1abc9c] transition-all duration-200 flex items-center justify-center group-hover:border-[#1abc9c]/50">
                     <svg 
-                      className="w-[12px] h-[12px] text-white opacity-0 peer-checked:opacity-100 transition-opacity" 
+                      className="w-3 h-3 text-white opacity-0 peer-checked:opacity-100 transition-opacity" 
                       fill="none" 
                       viewBox="0 0 24 24" 
                       stroke="currentColor" 
@@ -136,12 +138,12 @@ export function ListingPage() {
                     </svg>
                   </div>
                 </div>
-                <span className="font-['Inter'] text-[15px] text-[#3b3b3b] group-hover:text-[#1ABC9C] transition-colors">
+                <span className="font-['Inter:Regular',sans-serif] text-[14px] md:text-[15px] text-[#3b3b3b] group-hover:text-[#1abc9c] transition-colors">
                   {rating} {rating === 1 ? 'Star' : 'Stars'}
                 </span>
-                <div className="flex items-center ml-auto">
+                <div className="flex items-center ml-auto gap-0.5">
                   {[...Array(rating)].map((_, i) => (
-                    <svg key={i} className="w-[14px] h-[14px] text-[#FFA500] fill-current" viewBox="0 0 24 24">
+                    <svg key={i} className="w-3.5 h-3.5 text-[#FFA500] fill-current" viewBox="0 0 24 24">
                       <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
                     </svg>
                   ))}
@@ -156,37 +158,37 @@ export function ListingPage() {
       <div className="border-b border-[#e5e7eb]">
         <button
           onClick={() => toggleSection('amenities')}
-          className="w-full flex items-center justify-between p-[20px] hover:bg-[#fafafa] transition-colors"
+          className="w-full flex items-center justify-between p-4 md:p-5 hover:bg-[#fafafa] transition-colors"
         >
-          <div className="flex items-center gap-[8px]">
-            <h3 className="font-['Poppins'] font-semibold text-[15px] text-[#3b3b3b] uppercase tracking-wide">
+          <div className="flex items-center gap-2">
+            <h3 className="font-['Poppins:SemiBold',sans-serif] text-[14px] md:text-[15px] text-[#3b3b3b] uppercase tracking-wide">
               Amenities
             </h3>
             {selectedAmenities.length > 0 && (
-              <span className="bg-[#1ABC9C] text-white text-[11px] font-semibold px-[6px] py-[2px] rounded-full min-w-[20px] text-center">
+              <span className="bg-[#1abc9c] text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full min-w-[18px] text-center">
                 {selectedAmenities.length}
               </span>
             )}
           </div>
           <ChevronDown 
-            className={`w-[20px] h-[20px] text-[#6b7280] transition-transform duration-300 ${expandedSections.amenities ? 'rotate-180' : ''}`}
+            className={`w-5 h-5 text-[#6b7280] transition-transform duration-300 ${expandedSections.amenities ? 'rotate-180' : ''}`}
           />
         </button>
         
         <div 
           className={`overflow-hidden transition-all duration-300 ${expandedSections.amenities ? 'max-h-[400px] opacity-100' : 'max-h-0 opacity-0'}`}
         >
-          <div className="px-[20px] pb-[24px]">
-            <div className="flex flex-wrap gap-[8px]">
+          <div className="px-4 md:px-5 pb-6">
+            <div className="flex flex-wrap gap-2">
               {amenitiesList.map((amenity) => (
                 <button
                   key={amenity}
                   onClick={() => toggleAmenity(amenity)}
                   className={`
-                    px-[14px] py-[8px] rounded-[8px] border-2 transition-all font-['Inter'] text-[14px] font-medium
+                    px-3 py-2 rounded-lg border-2 transition-all font-['Inter:Medium',sans-serif] text-[13px] md:text-[14px] min-h-[44px] md:min-h-0
                     ${selectedAmenities.includes(amenity) 
-                      ? 'bg-[#1ABC9C] border-[#1ABC9C] text-white' 
-                      : 'bg-white border-[#e5e7eb] text-[#3b3b3b] hover:border-[#1ABC9C] hover:text-[#1ABC9C]'
+                      ? 'bg-[#1abc9c] border-[#1abc9c] text-white shadow-sm' 
+                      : 'bg-white border-[#e5e7eb] text-[#3b3b3b] hover:border-[#1abc9c] hover:text-[#1abc9c]'
                     }
                   `}
                 >
@@ -202,25 +204,25 @@ export function ListingPage() {
       <div className="border-b border-[#e5e7eb]">
         <button
           onClick={() => toggleSection('neighborhoods')}
-          className="w-full flex items-center justify-between p-[20px] hover:bg-[#fafafa] transition-colors"
+          className="w-full flex items-center justify-between p-4 md:p-5 hover:bg-[#fafafa] transition-colors"
         >
-          <h3 className="font-['Poppins'] font-semibold text-[15px] text-[#3b3b3b] uppercase tracking-wide">
+          <h3 className="font-['Poppins:SemiBold',sans-serif] text-[14px] md:text-[15px] text-[#3b3b3b] uppercase tracking-wide">
             Neighborhoods
           </h3>
           <ChevronDown 
-            className={`w-[20px] h-[20px] text-[#6b7280] transition-transform duration-300 ${expandedSections.neighborhoods ? 'rotate-180' : ''}`}
+            className={`w-5 h-5 text-[#6b7280] transition-transform duration-300 ${expandedSections.neighborhoods ? 'rotate-180' : ''}`}
           />
         </button>
         
         <div 
           className={`overflow-hidden transition-all duration-300 ${expandedSections.neighborhoods ? 'max-h-[300px] opacity-100' : 'max-h-0 opacity-0'}`}
         >
-          <div className="px-[20px] pb-[24px]">
-            <div className="flex flex-wrap gap-[8px]">
+          <div className="px-4 md:px-5 pb-6">
+            <div className="flex flex-wrap gap-2">
               {neighborhoodsList.map((neighborhood) => (
                 <button
                   key={neighborhood}
-                  className="px-[14px] py-[8px] rounded-[8px] border-2 border-[#e5e7eb] bg-white text-[#3b3b3b] hover:border-[#1ABC9C] hover:text-[#1ABC9C] transition-all font-['Inter'] text-[14px] font-medium"
+                  className="px-3 py-2 rounded-lg border-2 border-[#e5e7eb] bg-white text-[#3b3b3b] hover:border-[#1abc9c] hover:text-[#1abc9c] transition-all font-['Inter:Medium',sans-serif] text-[13px] md:text-[14px] min-h-[44px] md:min-h-0"
                 >
                   {neighborhood}
                 </button>
@@ -231,11 +233,11 @@ export function ListingPage() {
       </div>
 
       {/* Active Filters Count & Clear All */}
-      <div className="p-[20px]">
-        {(selectedRating.length > 0 || selectedAmenities.length > 0 || priceRange[1] < 200) && (
-          <div className="bg-[#f0fdf4] border border-[#1ABC9C]/20 rounded-[10px] p-[12px] mb-[16px]">
-            <p className="font-['Inter'] text-[13px] text-[#1ABC9C] text-center font-medium">
-              {selectedRating.length + selectedAmenities.length + (priceRange[1] < 200 ? 1 : 0)} filter{selectedRating.length + selectedAmenities.length + (priceRange[1] < 200 ? 1 : 0) !== 1 ? 's' : ''} active
+      <div className="p-4 md:p-5">
+        {activeFilterCount > 0 && (
+          <div className="bg-[#f0fdf4] border border-[#1abc9c]/20 rounded-xl p-3 mb-4">
+            <p className="font-['Inter:Medium',sans-serif] text-[13px] text-[#1abc9c] text-center">
+              {activeFilterCount} filter{activeFilterCount !== 1 ? 's' : ''} active
             </p>
           </div>
         )}
@@ -248,7 +250,7 @@ export function ListingPage() {
             setSelectedRating([]);
             setSelectedAmenities([]);
           }}
-          className="border-[#e5e7eb] hover:border-[#1ABC9C] hover:bg-[#f0fdf4] transition-all"
+          className="border-[#e5e7eb] hover:border-[#1abc9c] hover:bg-[#f0fdf4] transition-all min-h-[44px]"
         >
           Clear All Filters
         </Button>
@@ -260,20 +262,20 @@ export function ListingPage() {
     <div className="min-h-screen bg-[#fafafa]">
       {/* Header */}
       <header className="bg-white border-b border-[rgba(0,0,0,0.1)] sticky top-0 z-50">
-        <div className="max-w-[1400px] mx-auto px-[16px] md:px-[32px]">
-          <div className="flex items-center justify-between h-[64px]">
-            <a href="/" className="font-['Poppins'] font-bold text-[20px] text-[#1ABC9C]">
+        <div className="max-w-[1400px] mx-auto px-4 md:px-8">
+          <div className="flex items-center justify-between h-[56px] md:h-[64px]">
+            <a href="/" className="font-['Poppins:Bold',sans-serif] text-[18px] md:text-[20px] text-[#1abc9c]">
               United Hotels
             </a>
             
-            <nav className="hidden md:flex items-center gap-[32px]">
-              <a href="/#hotels" className="font-['Inter'] text-[14px] text-[#3b3b3b] hover:text-[#1ABC9C]">
+            <nav className="hidden md:flex items-center gap-8">
+              <a href="/#hotels" className="font-['Inter:Regular',sans-serif] text-[14px] text-[#3b3b3b] hover:text-[#1abc9c]">
                 Hotels
               </a>
-              <a href="/#neighborhoods" className="font-['Inter'] text-[14px] text-[#3b3b3b] hover:text-[#1ABC9C]">
+              <a href="/#neighborhoods" className="font-['Inter:Regular',sans-serif] text-[14px] text-[#3b3b3b] hover:text-[#1abc9c]">
                 Neighborhoods
               </a>
-              <a href="/portal" className="font-['Inter'] text-[14px] text-[#3b3b3b] hover:text-[#1ABC9C]">
+              <a href="/portal" className="font-['Inter:Regular',sans-serif] text-[14px] text-[#3b3b3b] hover:text-[#1abc9c]">
                 My Bookings
               </a>
             </nav>
@@ -281,136 +283,111 @@ export function ListingPage() {
         </div>
       </header>
 
-      {/* Search Bar */}
-      <div className="bg-white border-b border-[rgba(0,0,0,0.1)] sticky top-[64px] z-40">
-        <div className="max-w-[1400px] mx-auto px-[16px] md:px-[32px] py-[16px]">
-          <div className="flex items-center gap-[12px]">
+      {/* Sticky Filter/Search Bar - Mobile Priority */}
+      <div className="bg-white border-b border-[#e5e7eb] sticky top-[56px] md:top-[64px] z-40 shadow-sm">
+        <div className="max-w-[1400px] mx-auto px-4 md:px-8 py-3 md:py-4">
+          <div className="flex items-center gap-2 md:gap-3">
+            {/* Search Input */}
             <div className="relative flex-1">
-              <Search className="absolute left-[12px] top-1/2 -translate-y-1/2 w-[18px] h-[18px] text-[#8c8c8c]" />
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#8c8c8c]" />
               <input
                 type="text"
                 placeholder="Istanbul, Turkey"
-                className="w-full pl-[40px] pr-[16px] py-[12px] border border-[#eaeaea] rounded-[8px] font-['Inter'] text-[16px]"
+                className="w-full pl-10 pr-3 py-2.5 md:py-3 border border-[#e5e7eb] rounded-xl font-['Inter:Regular',sans-serif] text-[14px] md:text-[15px] focus:outline-none focus:border-[#1abc9c] transition-colors"
               />
             </div>
+            
+            {/* Filters Button - Prominent on Mobile */}
             <button
               onClick={() => setShowFilters(!showFilters)}
-              className="md:hidden bg-white border border-[#eaeaea] px-[16px] py-[12px] rounded-[8px] min-h-[44px]"
+              className="relative flex items-center gap-2 bg-white border-2 border-[#e5e7eb] hover:border-[#1abc9c] px-4 py-2.5 md:py-3 rounded-xl transition-colors min-w-[100px] md:min-w-[120px]"
             >
-              <SlidersHorizontal className="w-[20px] h-[20px] text-[#3b3b3b]" />
+              <SlidersHorizontal className="w-4 h-4 text-[#3b3b3b]" />
+              <span className="font-['Inter:SemiBold',sans-serif] text-[14px] text-[#3b3b3b]">Filters</span>
+              {activeFilterCount > 0 && (
+                <div className="absolute -top-1.5 -right-1.5 bg-[#1abc9c] text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full min-w-[20px] text-center shadow-lg">
+                  {activeFilterCount}
+                </div>
+              )}
             </button>
           </div>
+          
+          {/* Active Filter Chips - Mobile friendly */}
+          {activeFilterCount > 0 && (
+            <div className="flex items-center gap-2 mt-3 overflow-x-auto pb-1 scrollbar-hide">
+              <span className="font-['Inter:Medium',sans-serif] text-[11px] text-[#6b7280] flex-shrink-0">
+                Active:
+              </span>
+              
+              {priceRange[1] < 200 && (
+                <button
+                  onClick={() => setPriceRange([0, 200])}
+                  className="flex items-center gap-1.5 bg-[#1abc9c] text-white px-2.5 py-1 rounded-full font-['Inter:Medium',sans-serif] text-[11px] hover:bg-[#16a085] transition-colors flex-shrink-0"
+                >
+                  <span>Up to ${priceRange[1]}</span>
+                  <X className="w-3 h-3" />
+                </button>
+              )}
+              
+              {selectedRating.map(rating => (
+                <button
+                  key={rating}
+                  onClick={() => toggleRating(rating)}
+                  className="flex items-center gap-1.5 bg-[#1abc9c] text-white px-2.5 py-1 rounded-full font-['Inter:Medium',sans-serif] text-[11px] hover:bg-[#16a085] transition-colors flex-shrink-0"
+                >
+                  <span>{rating}★</span>
+                  <X className="w-3 h-3" />
+                </button>
+              ))}
+
+              {selectedAmenities.map(amenity => (
+                <button
+                  key={amenity}
+                  onClick={() => toggleAmenity(amenity)}
+                  className="flex items-center gap-1.5 bg-[#1abc9c] text-white px-2.5 py-1 rounded-full font-['Inter:Medium',sans-serif] text-[11px] hover:bg-[#16a085] transition-colors flex-shrink-0"
+                >
+                  <span>{amenity}</span>
+                  <X className="w-3 h-3" />
+                </button>
+              ))}
+            </div>
+          )}
         </div>
       </div>
 
       {/* Main Content */}
-      <div className="max-w-[1400px] mx-auto px-[16px] md:px-[32px] py-[32px]">
-        {/* Breadcrumbs */}
-        <div className="flex items-center gap-[8px] mb-[24px] text-[14px]">
-          <a href="/" className="font-['Inter'] text-[#8c8c8c] hover:text-[#1ABC9C] transition-colors">
-            Home
-          </a>
-          <span className="text-[#d1d5db]">/</span>
-          <a href="/#hotels" className="font-['Inter'] text-[#8c8c8c] hover:text-[#1ABC9C] transition-colors">
-            Hotels
-          </a>
-          <span className="text-[#d1d5db]">/</span>
-          <span className="font-['Inter'] text-[#3b3b3b] font-medium">
-            Istanbul
-          </span>
-        </div>
-
-        <div className="md:grid md:grid-cols-12 md:gap-[32px]">
-          {/* Results - Left Side (8 columns) */}
+      <div className="max-w-[1400px] mx-auto px-4 md:px-8 py-4 md:py-6">
+        <div className="md:grid md:grid-cols-12 md:gap-8">
+          {/* Hotel Listings - PRIMARY FOCUS */}
           <div className="md:col-span-8">
-            {/* Header with Title and Sort */}
-            <div className="mb-[24px]">
-              <div className="flex items-start justify-between mb-[16px]">
-                <div>
-                  <h1 className="font-['Poppins'] font-bold text-[32px] text-[#3b3b3b] mb-[8px]">
-                    Budget Hotels in Istanbul
-                  </h1>
-                  <p className="font-['Inter'] text-[15px] text-[#8c8c8c]">
-                    {hotels.length} properties available • Direct booking rates
-                  </p>
-                </div>
-              </div>
-
-              {/* Active Filters Chips */}
-              {(selectedRating.length > 0 || selectedAmenities.length > 0 || priceRange[1] < 200) && (
-                <div className="flex flex-wrap items-center gap-[8px] mb-[16px] pb-[16px] border-b border-[#e5e7eb]">
-                  <span className="font-['Inter'] text-[13px] text-[#6b7280] font-medium">
-                    Active filters:
-                  </span>
-                  
-                  {priceRange[1] < 200 && (
-                    <button
-                      onClick={() => setPriceRange([0, 200])}
-                      className="flex items-center gap-[6px] bg-[#f0fdf4] border border-[#1ABC9C]/30 text-[#1ABC9C] px-[10px] py-[4px] rounded-[6px] font-['Inter'] text-[13px] font-medium hover:bg-[#1ABC9C] hover:text-white transition-all"
-                    >
-                      Up to ${priceRange[1]}
-                      <X className="w-[14px] h-[14px]" />
-                    </button>
-                  )}
-                  
-                  {selectedRating.map(rating => (
-                    <button
-                      key={rating}
-                      onClick={() => toggleRating(rating)}
-                      className="flex items-center gap-[6px] bg-[#f0fdf4] border border-[#1ABC9C]/30 text-[#1ABC9C] px-[10px] py-[4px] rounded-[6px] font-['Inter'] text-[13px] font-medium hover:bg-[#1ABC9C] hover:text-white transition-all"
-                    >
-                      {rating} Stars
-                      <X className="w-[14px] h-[14px]" />
-                    </button>
-                  ))}
-
-                  {selectedAmenities.map(amenity => (
-                    <button
-                      key={amenity}
-                      onClick={() => toggleAmenity(amenity)}
-                      className="flex items-center gap-[6px] bg-[#f0fdf4] border border-[#1ABC9C]/30 text-[#1ABC9C] px-[10px] py-[4px] rounded-[6px] font-['Inter'] text-[13px] font-medium hover:bg-[#1ABC9C] hover:text-white transition-all"
-                    >
-                      {amenity}
-                      <X className="w-[14px] h-[14px]" />
-                    </button>
-                  ))}
-
-                  <button
-                    onClick={() => {
-                      setPriceRange([0, 200]);
-                      setSelectedRating([]);
-                      setSelectedAmenities([]);
-                    }}
-                    className="font-['Inter'] text-[13px] text-[#8c8c8c] hover:text-[#EF4444] underline transition-colors ml-[4px]"
-                  >
-                    Clear all
-                  </button>
-                </div>
-              )}
-
-              {/* Sort Dropdown */}
-              <div className="flex items-center justify-between">
-                <p className="font-['Inter'] text-[14px] text-[#6b7280]">
-                  Showing <span className="font-semibold text-[#3b3b3b]">{hotels.length}</span> results
+            {/* Results Header - Compact on mobile */}
+            <div className="flex items-center justify-between mb-4">
+              <div>
+                <h1 className="font-['Poppins:Bold',sans-serif] text-[18px] md:text-[28px] text-[#3b3b3b] mb-1">
+                  Istanbul Hotels
+                </h1>
+                <p className="font-['Inter:Regular',sans-serif] text-[12px] md:text-[14px] text-[#8c8c8c]">
+                  {hotels.length} properties
                 </p>
-                <div className="relative">
-                  <ArrowUpDown className="absolute left-[12px] top-1/2 -translate-y-1/2 w-[16px] h-[16px] text-[#6b7280]" />
-                  <select
-                    value={sortBy}
-                    onChange={(e) => setSortBy(e.target.value)}
-                    className="pl-[36px] pr-[36px] py-[10px] border border-[#e5e7eb] rounded-[10px] font-['Inter'] text-[14px] bg-white hover:border-[#1ABC9C] transition-colors cursor-pointer appearance-none bg-[url('data:image/svg+xml;charset=UTF-8,%3csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2724%27 height=%2724%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%236b7280%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3e%3cpolyline points=%276 9 12 15 18 9%27%3e%3c/polyline%3e%3c/svg%3e')] bg-[length:20px] bg-[right_8px_center] bg-no-repeat"
-                  >
-                    <option value="recommended">Recommended</option>
-                    <option value="price-low">Price: Low to High</option>
-                    <option value="price-high">Price: High to Low</option>
-                    <option value="rating">Best Rating</option>
-                  </select>
-                </div>
+              </div>
+              
+              {/* Sort - Mobile dropdown */}
+              <div className="relative">
+                <select
+                  value={sortBy}
+                  onChange={(e) => setSortBy(e.target.value)}
+                  className="pl-3 pr-8 py-2 border border-[#e5e7eb] rounded-lg font-['Inter:Medium',sans-serif] text-[12px] md:text-[13px] bg-white hover:border-[#1abc9c] transition-colors cursor-pointer appearance-none bg-[url('data:image/svg+xml;charset=UTF-8,%3csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2716%27 height=%2716%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%236b7280%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3e%3cpolyline points=%276 9 12 15 18 9%27%3e%3c/polyline%3e%3c/svg%3e')] bg-[length:16px] bg-[right_6px_center] bg-no-repeat"
+                >
+                  <option value="recommended">Recommended</option>
+                  <option value="price-low">Price: Low to High</option>
+                  <option value="price-high">Price: High to Low</option>
+                  <option value="rating">Best Rating</option>
+                </select>
               </div>
             </div>
 
-            {/* Grid Layout for Vertical Cards */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-[20px]">
+            {/* 2-COLUMN GRID ON MOBILE - Airbnb style */}
+            <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-5">
               {hotels.map((hotel) => (
                 <ListingHotelCard
                   key={hotel.id}
@@ -419,47 +396,63 @@ export function ListingPage() {
               ))}
             </div>
 
-            {/* Load More / Pagination Hint */}
-            <div className="mt-[40px] text-center">
-              <div className="inline-flex items-center gap-[12px] bg-white border border-[#e5e7eb] px-[24px] py-[16px] rounded-[12px] shadow-sm">
-                <div className="flex items-center gap-[8px]">
-                  <div className="w-[6px] h-[6px] bg-[#1ABC9C] rounded-full"></div>
-                  <p className="font-['Inter'] text-[14px] text-[#6b7280]">
-                    You've viewed all <span className="font-semibold text-[#3b3b3b]">{hotels.length}</span> hotels
-                  </p>
-                </div>
+            {/* Load More Indicator */}
+            <div className="mt-8 text-center">
+              <div className="inline-flex items-center gap-2 bg-white border border-[#e5e7eb] px-5 py-3 rounded-xl shadow-sm">
+                <div className="w-1.5 h-1.5 bg-[#1abc9c] rounded-full"></div>
+                <p className="font-['Inter:Regular',sans-serif] text-[13px] text-[#6b7280]">
+                  All <span className="font-semibold text-[#3b3b3b]">{hotels.length}</span> properties shown
+                </p>
               </div>
             </div>
           </div>
 
-          {/* Desktop Filters - Right Side (4 columns) */}
+          {/* Desktop Filters - Sidebar (Hidden on mobile) */}
           <aside className="hidden md:block md:col-span-4">
-            <div className="sticky top-[144px]">
+            <div className="sticky top-[96px]">
               <FilterPanel />
             </div>
           </aside>
         </div>
       </div>
 
-      {/* Mobile Filter Modal */}
+      {/* Mobile Filter Modal - Bottom Sheet */}
       {showFilters && (
-        <div className="md:hidden fixed inset-0 bg-black/50 z-50" onClick={() => setShowFilters(false)}>
+        <div 
+          className="md:hidden fixed inset-0 bg-black/60 z-50 animate-in fade-in duration-200" 
+          onClick={() => setShowFilters(false)}
+        >
           <div 
-            className="absolute bottom-0 left-0 right-0 bg-white rounded-t-[24px] p-[24px] max-h-[80vh] overflow-y-auto"
+            className="absolute bottom-0 left-0 right-0 bg-white rounded-t-3xl max-h-[85vh] overflow-hidden animate-in slide-in-from-bottom duration-300"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between mb-[24px]">
-              <h2 className="font-['Poppins'] font-bold text-[20px] text-[#3b3b3b]">
+            {/* Modal Header */}
+            <div className="sticky top-0 bg-white border-b border-[#e5e7eb] px-5 py-4 flex items-center justify-between z-10">
+              <h2 className="font-['Poppins:Bold',sans-serif] text-[18px] text-[#3b3b3b]">
                 Filters
               </h2>
-              <button onClick={() => setShowFilters(false)} className="p-[8px]">
-                <X className="w-[24px] h-[24px] text-[#3b3b3b]" />
+              <button 
+                onClick={() => setShowFilters(false)} 
+                className="p-2 hover:bg-[#f9fafb] rounded-full transition-colors"
+              >
+                <X className="w-5 h-5 text-[#3b3b3b]" />
               </button>
             </div>
-            <FilterPanel />
-            <div className="mt-[24px]">
-              <Button variant="primary" fullWidth onClick={() => setShowFilters(false)}>
-                Show {hotels.length} Results
+            
+            {/* Modal Content - Scrollable */}
+            <div className="overflow-y-auto max-h-[calc(85vh-140px)] px-5 py-4">
+              <FilterPanel />
+            </div>
+            
+            {/* Modal Footer - Sticky */}
+            <div className="sticky bottom-0 bg-white border-t border-[#e5e7eb] px-5 py-4">
+              <Button 
+                variant="primary" 
+                fullWidth 
+                onClick={() => setShowFilters(false)}
+                className="min-h-[48px] font-['Inter:Bold',sans-serif] text-[15px]"
+              >
+                Show {hotels.length} Properties
               </Button>
             </div>
           </div>

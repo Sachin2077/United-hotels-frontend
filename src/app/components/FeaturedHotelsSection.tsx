@@ -1,7 +1,7 @@
 import { Link } from "react-router";
-const imgImageHotel = "/figma-assets/24b94370ae50cf05c8eda404c2045b52c5b68320.png";
-const imgImageHotel1 = "/figma-assets/126d7e43c8c296ca95f6cc5a2e933adaced67080.png";
-const imgImageHotel2 = "/figma-assets/2192c11a429594d69f4c28f4fc3ed22cdc4449b5.png";
+import imgImageHotel from "figma:asset/24b94370ae50cf05c8eda404c2045b52c5b68320.png";
+import imgImageHotel1 from "figma:asset/126d7e43c8c296ca95f6cc5a2e933adaced67080.png";
+import imgImageHotel2 from "figma:asset/2192c11a429594d69f4c28f4fc3ed22cdc4449b5.png";
 import { MapPin, Star, Clock, Check, TrendingDown, ChevronRight, Sparkles } from "lucide-react";
 
 interface Hotel {
@@ -206,129 +206,87 @@ export function FeaturedHotelsSection() {
   const hotels: Hotel[] = [
     {
       id: 1,
-      name: "Sultanahmet Boutique Hotel",
-      location: "Sultanahmet, Asian Side",
+      name: "Grand Palace Hotel",
+      location: "Sultanahmet",
       image: imgImageHotel,
-      rating: 4,
-      reviews: 127,
-      otaPrice: 57,
-      directPrice: 42,
-      savings: 15,
-      urgencyMessage: "Only 2 rooms left",
+      rating: 4.8,
+      reviews: 324,
+      otaPrice: 145,
+      directPrice: 118,
+      savings: 27,
+      urgencyMessage: "Only 2 rooms left at this price",
       urgencyType: 'limited',
-      badge: "Save $15"
+      badge: "Best Seller"
     },
     {
       id: 2,
-      name: "Taksim Central Stay",
-      location: "Taksim, Beyoğlu",
+      name: "Bosphorus View Hotel",
+      location: "Beşiktaş",
       image: imgImageHotel1,
-      rating: 4,
-      reviews: 89,
-      otaPrice: 50,
-      directPrice: 38,
-      savings: 12,
-      urgencyMessage: "Booked 12 times this week",
-      urgencyType: 'popular',
-      badge: "Save $12"
+      rating: 4.7,
+      reviews: 218,
+      otaPrice: 189,
+      directPrice: 156,
+      savings: 33,
+      urgencyMessage: "Free cancellation until 48h before",
+      urgencyType: 'flexible',
+      badge: "Top Rated"
     },
     {
       id: 3,
-      name: "Kadıköy Harbor View",
-      location: "Kadıköy, Asian Side",
+      name: "Sultanahmet Inn",
+      location: "Old City",
       image: imgImageHotel2,
-      rating: 5,
-      reviews: 156,
-      otaPrice: 57,
-      directPrice: 45,
-      savings: 12,
-      urgencyMessage: "Free cancellation",
-      urgencyType: 'flexible',
-      badge: "Save $12"
+      rating: 4.9,
+      reviews: 412,
+      otaPrice: 98,
+      directPrice: 82,
+      savings: 16,
+      urgencyMessage: "Booked 12 times in the last 24 hours",
+      urgencyType: 'popular'
     }
   ];
 
   return (
-    <section className="py-24 bg-white relative overflow-hidden">
-      {/* Background Decorations */}
-      <div className="absolute top-0 left-0 w-[500px] h-[500px] bg-[#1abc9c]/3 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2" />
-      <div className="absolute bottom-0 right-0 w-[400px] h-[400px] bg-[#1abc9c]/3 rounded-full blur-3xl translate-x-1/3 translate-y-1/3" />
+    <section className="bg-gradient-to-b from-[#fafafa] to-white py-12 md:py-24 relative overflow-hidden">
+      {/* Decorative background */}
+      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#1abc9c]/5 rounded-full blur-3xl" />
       
-      <div className="max-w-[1840px] mx-auto px-10 relative">
-        {/* Section Header */}
-        <div className="text-center mb-16 animate-in fade-in slide-in-from-bottom-4 duration-700">
-          {/* Label Badge */}
-          <div className="inline-flex items-center gap-2 px-4 py-2 bg-[#1abc9c]/10 text-[#1abc9c] rounded-full font-['Inter:SemiBold',sans-serif] text-[13px] tracking-wide uppercase mb-6">
-            <Sparkles className="w-4 h-4" />
-            Best Value Picks
+      <div className="max-w-[1840px] mx-auto px-4 md:px-10 relative">
+        {/* Header */}
+        <div className="text-center mb-10 md:mb-20 animate-in fade-in slide-in-from-bottom-4 duration-700">
+          <div className="inline-block mb-3 md:mb-4">
+            <span className="inline-flex items-center gap-2 px-3 py-1.5 md:px-4 md:py-2 bg-[#1abc9c]/10 text-[#1abc9c] rounded-full font-['Inter:SemiBold',sans-serif] text-[12px] md:text-[14px] tracking-wide uppercase">
+              <Star className="w-3 h-3 md:w-4 md:h-4 fill-[#1abc9c]" />
+              Featured Hotels
+            </span>
           </div>
-
-          <h2 className="font-['Poppins:Bold',sans-serif] text-[52px] leading-[64px] text-[#3b3b3b] mb-4">Featured United Hotels in Istanbul</h2>
           
-          <p className="font-['Inter:Regular',sans-serif] text-[20px] leading-[32px] text-[#6b7280] max-w-[680px] mx-auto">
-            Handpicked stays offering exceptional value in Istanbul's best neighborhoods
+          <h2 className="font-['Poppins:Bold',sans-serif] text-[32px] md:text-[56px] leading-[40px] md:leading-[68px] text-[#3b3b3b] mb-4 md:mb-6 px-4">
+            Istanbul's Best-Kept Secrets
+          </h2>
+          
+          <p className="font-['Inter:Regular',sans-serif] text-[16px] md:text-[22px] leading-[26px] md:leading-[34px] text-[#6b7280] max-w-[680px] mx-auto px-4">
+            Personally selected hotels combining authentic charm with modern comfort
           </p>
-
-          {/* Decorative Line */}
-          <div className="flex items-center justify-center gap-2 mt-6">
-            <div className="w-16 h-1 bg-gradient-to-r from-transparent to-[#1abc9c] rounded-full" />
-            <div className="w-2 h-2 bg-[#1abc9c] rounded-full" />
-            <div className="w-16 h-1 bg-gradient-to-l from-transparent to-[#1abc9c] rounded-full" />
-          </div>
         </div>
 
-        {/* Hotel Cards Grid */}
-        <div className="grid grid-cols-3 gap-8 mb-12 animate-in fade-in slide-in-from-bottom-8 duration-700 delay-200">
+        {/* Hotels Grid - Mobile: 1 col, Desktop: 3 cols */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 mb-10 md:mb-16">
           {hotels.map((hotel, index) => (
             <HotelCard key={hotel.id} hotel={hotel} index={index} />
           ))}
         </div>
 
         {/* View All Button */}
-        <div className="text-center animate-in fade-in slide-in-from-bottom-4 duration-700 delay-400">
+        <div className="text-center animate-in fade-in duration-700 delay-300">
           <Link 
             to="/listing"
-            className="group inline-flex items-center gap-3 border-2 border-[#1abc9c] text-[#1abc9c] px-10 py-4 rounded-xl hover:bg-[#1abc9c] hover:text-white transition-all duration-300 font-['Inter:Bold',sans-serif] text-[16px] shadow-md hover:shadow-xl"
+            className="inline-flex items-center gap-3 bg-white border-2 border-[#1abc9c] text-[#1abc9c] px-6 md:px-8 py-3 md:py-4 rounded-xl hover:bg-[#1abc9c] hover:text-white transition-all hover:shadow-xl font-['Inter:SemiBold',sans-serif] text-[15px] md:text-[16px] group"
           >
-            View All Hotels in Istanbul
+            Explore All Hotels
             <ChevronRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
           </Link>
-
-          {/* Trust Indicator */}
-          <p className="font-['Inter:Regular',sans-serif] text-[14px] text-[#8c8c8c] mt-6">
-            <span className="font-['Inter:SemiBold',sans-serif] text-[#1abc9c]">50+ verified hotels</span> • All prices include taxes • No booking fees
-          </p>
-        </div>
-
-        {/* Bottom Trust Bar */}
-        <div className="mt-16 grid grid-cols-4 gap-6 animate-in fade-in duration-700 delay-500">
-          {[
-            { icon: <Check className="w-5 h-5" />, text: "Best Price Guarantee", gradient: "from-[#1abc9c] to-[#16a085]" },
-            { icon: <Check className="w-5 h-5" />, text: "Free Cancellation", gradient: "from-[#1abc9c] to-[#16a085]" },
-            { icon: <Check className="w-5 h-5" />, text: "24/7 Local Support", gradient: "from-[#1abc9c] to-[#16a085]" },
-            { icon: <Check className="w-5 h-5" />, text: "Instant Confirmation", gradient: "from-[#1abc9c] to-[#16a085]" }
-          ].map((item, index) => (
-            <div 
-              key={index}
-              className="relative flex items-center gap-4 bg-gradient-to-br from-white to-[#fafafa] rounded-2xl p-6 border-2 border-[#eaeaea] hover:border-[#1abc9c] hover:shadow-2xl hover:-translate-y-2 transition-all duration-500 group overflow-hidden"
-            >
-              {/* Background shimmer effect */}
-              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/50 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
-              
-              {/* Icon with gradient background */}
-              <div className={`relative z-10 bg-gradient-to-br ${item.gradient} p-3.5 rounded-xl text-white shadow-lg group-hover:scale-110 group-hover:rotate-6 transition-all duration-300`}>
-                {item.icon}
-              </div>
-              
-              {/* Text */}
-              <span className="relative z-10 font-['Inter:Bold',sans-serif] text-[15px] text-[#3b3b3b] group-hover:text-[#1abc9c] transition-colors duration-300">
-                {item.text}
-              </span>
-              
-              {/* Corner accent */}
-              <div className="absolute top-0 right-0 w-20 h-20 bg-gradient-to-br from-[#1abc9c]/5 to-transparent rounded-bl-full opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-            </div>
-          ))}
         </div>
       </div>
     </section>

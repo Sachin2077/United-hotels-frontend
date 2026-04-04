@@ -137,10 +137,10 @@ export function CountriesSection() {
         </div>
 
         {/* Bottom Info Bar */}
-        <div className="bg-gradient-to-r from-[#1abc9c]/5 via-[#1abc9c]/10 to-[#1abc9c]/5 rounded-2xl p-8 mt-12 animate-in fade-in slide-in-from-bottom-4 duration-700 delay-400">
-          <div className="flex items-center justify-between">
+        <div className="bg-gradient-to-r from-[#1abc9c]/5 via-[#1abc9c]/10 to-[#1abc9c]/5 rounded-2xl p-6 sm:p-8 mt-12 animate-in fade-in slide-in-from-bottom-4 duration-700 delay-400">
+          <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 lg:gap-0">
             {/* Left Side */}
-            <div className="flex items-center gap-4">
+            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
               <div className="bg-[#1abc9c]/10 p-4 rounded-xl">
                 <MapPin className="w-6 h-6 text-[#1abc9c]" />
               </div>

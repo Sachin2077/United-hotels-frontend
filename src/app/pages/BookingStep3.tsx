@@ -7,6 +7,7 @@ import {
 } from 'lucide-react';
 import { useBooking } from '../context/BookingContext';
 import svgPaths from '../../imports/svg-nnzqmx1xjq';
+import { Navigation } from '../components/Navigation';
 
 export function BookingStep3() {
   const navigate = useNavigate();
@@ -76,9 +77,14 @@ export function BookingStep3() {
 
   return (
     <div className="min-h-screen bg-[#fafafa]">
-      {/* Header */}
-      <header className="bg-white border-b border-[#eaeaea] sticky top-0 z-50">
-        <div className="max-w-[1840px] mx-auto px-10">
+      {/* Mobile Navigation */}
+      <div className="md:hidden">
+        <Navigation />
+      </div>
+
+      {/* Desktop Header */}
+      <header className="hidden md:block bg-white border-b border-[#eaeaea] sticky top-0 z-50">
+        <div className="max-w-[1840px] mx-auto px-4 md:px-10">
           <div className="flex items-center justify-between h-18">
             {/* Logo */}
             <Link to="/" className="flex items-center gap-2">
@@ -123,8 +129,8 @@ export function BookingStep3() {
 
       {/* Progress Stepper */}
       <div className="bg-white border-b border-[#eaeaea]">
-        <div className="max-w-[1840px] mx-auto px-10 py-8">
-          <div className="flex items-center justify-center gap-8">
+        <div className="max-w-[1840px] mx-auto px-4 md:px-10 py-8">
+          <div className="flex items-center justify-center gap-4 md:gap-8">
             {/* Step 1 - Completed */}
             <div className="flex items-center gap-4">
               <div className="flex items-center gap-3">
@@ -179,7 +185,7 @@ export function BookingStep3() {
         </div>
       </div>
 
-      <main className="max-w-[1840px] mx-auto px-10 py-10">
+      <main className="max-w-[1840px] mx-auto px-4 md:px-10 py-10">
         {/* Back Button */}
         <Link 
           to="/booking/step2"
@@ -189,7 +195,7 @@ export function BookingStep3() {
           Back to Guest Details
         </Link>
 
-        <div className="grid grid-cols-[1fr_460px] gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-[1fr_460px] gap-8">
           {/* Left Column */}
           <div>
             <h1 className="font-['Poppins:Bold',sans-serif] text-[36px] leading-[44px] text-[#3b3b3b] mb-2">
@@ -321,36 +327,6 @@ export function BookingStep3() {
                 </div>
 
                 <div className="space-y-3 mb-6">
-                  {/* Net Banking Option */}
-                  <label className={`flex items-center gap-4 p-5 border-2 rounded-xl cursor-pointer transition-all ${
-                    paymentMethod === 'netbanking' 
-                      ? 'border-[#1abc9c] bg-[#1abc9c]/5' 
-                      : 'border-[#eaeaea] hover:border-[#1abc9c]/30'
-                  }`}>
-                    <input
-                      type="radio"
-                      name="payment"
-                      value="netbanking"
-                      checked={paymentMethod === 'netbanking'}
-                      onChange={(e) => setPaymentMethod(e.target.value)}
-                      className="w-5 h-5 accent-[#1abc9c]"
-                    />
-                    <div className="w-10 h-10 bg-[#1abc9c]/10 rounded-lg flex items-center justify-center">
-                      <Building2 className="w-5 h-5 text-[#1abc9c]" />
-                    </div>
-                    <div className="flex-1">
-                      <div className="font-['Inter:SemiBold',sans-serif] text-[15px] text-[#3b3b3b]">
-                        Net Banking
-                      </div>
-                      <div className="font-['Inter:Regular',sans-serif] text-[13px] text-[#8c8c8c]">
-                        Pay through your bank account
-                      </div>
-                    </div>
-                    {paymentMethod === 'netbanking' && (
-                      <CheckCircle2 className="w-5 h-5 text-[#1abc9c]" />
-                    )}
-                  </label>
-
                   {/* Credit Card Option */}
                   <label className={`flex items-center gap-4 p-5 border-2 rounded-xl cursor-pointer transition-all ${
                     paymentMethod === 'card' 
@@ -370,7 +346,7 @@ export function BookingStep3() {
                     </div>
                     <div className="flex-1">
                       <div className="font-['Inter:SemiBold',sans-serif] text-[15px] text-[#3b3b3b]">
-                        Credit Card
+                        Credit / Debit Card
                       </div>
                       <div className="font-['Inter:Regular',sans-serif] text-[13px] text-[#8c8c8c]">
                         Visa, Mastercard, American Express
@@ -381,32 +357,32 @@ export function BookingStep3() {
                     )}
                   </label>
 
-                  {/* Debit Card Option */}
+                  {/* Pay at Hotel Option */}
                   <label className={`flex items-center gap-4 p-5 border-2 rounded-xl cursor-pointer transition-all ${
-                    paymentMethod === 'debit' 
+                    paymentMethod === 'hotel' 
                       ? 'border-[#1abc9c] bg-[#1abc9c]/5' 
                       : 'border-[#eaeaea] hover:border-[#1abc9c]/30'
                   }`}>
                     <input
                       type="radio"
                       name="payment"
-                      value="debit"
-                      checked={paymentMethod === 'debit'}
+                      value="hotel"
+                      checked={paymentMethod === 'hotel'}
                       onChange={(e) => setPaymentMethod(e.target.value)}
                       className="w-5 h-5 accent-[#1abc9c]"
                     />
                     <div className="w-10 h-10 bg-[#1abc9c]/10 rounded-lg flex items-center justify-center">
-                      <CreditCard className="w-5 h-5 text-[#1abc9c]" />
+                      <Building2 className="w-5 h-5 text-[#1abc9c]" />
                     </div>
                     <div className="flex-1">
                       <div className="font-['Inter:SemiBold',sans-serif] text-[15px] text-[#3b3b3b]">
-                        Debit Card
+                        Pay at Hotel
                       </div>
                       <div className="font-['Inter:Regular',sans-serif] text-[13px] text-[#8c8c8c]">
-                        All major debit cards accepted
+                        Pay when you check-in
                       </div>
                     </div>
-                    {paymentMethod === 'debit' && (
+                    {paymentMethod === 'hotel' && (
                       <CheckCircle2 className="w-5 h-5 text-[#1abc9c]" />
                     )}
                   </label>
@@ -455,7 +431,7 @@ export function BookingStep3() {
                       />
                     </div>
 
-                    <div className="grid grid-cols-2 gap-6">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                       <div>
                         <label className="font-['Inter:Medium',sans-serif] text-[14px] text-[#3b3b3b] mb-2 block">
                           Expiry Date
@@ -528,7 +504,7 @@ export function BookingStep3() {
 
           {/* Right Column - Sticky Summary */}
           <div>
-            <div className="sticky top-24">
+            <div className="lg:sticky lg:top-24">
               {/* Price Summary Card */}
               <div className="bg-white rounded-2xl border-2 border-[#1abc9c] p-8 mb-6 shadow-xl">
                 <h3 className="font-['Poppins:Bold',sans-serif] text-[24px] text-[#3b3b3b] mb-6">

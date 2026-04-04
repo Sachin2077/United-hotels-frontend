@@ -3,10 +3,11 @@ import { Link, useNavigate } from 'react-router';
 import { 
   Mail, Phone, User, ChevronLeft, Calendar, Clock, 
   Users, Shield, CheckCircle2, AlertCircle, Info,
-  MapPin, Bed, TrendingDown, MessageSquare
+  MapPin, Bed, TrendingDown, MessageSquare, ChevronRight
 } from 'lucide-react';
 import { useBooking } from '../context/BookingContext';
 import svgPaths from '../../imports/svg-nnzqmx1xjq';
+import { Navigation } from '../components/Navigation';
 
 export function BookingStep2() {
   const navigate = useNavigate();
@@ -92,14 +93,19 @@ export function BookingStep2() {
   };
 
   return (
-    <div className="min-h-screen bg-[#fafafa]">
-      {/* Header */}
-      <header className="bg-white border-b border-[#eaeaea] sticky top-0 z-50">
-        <div className="max-w-[1840px] mx-auto px-10">
-          <div className="flex items-center justify-between h-18">
+    <div className="min-h-screen bg-[#fafafa] pb-0 md:pb-0">
+      {/* Mobile Navigation */}
+      <div className="md:hidden">
+        <Navigation />
+      </div>
+
+      {/* Desktop Header */}
+      <header className="hidden md:block bg-white border-b border-[#eaeaea] sticky top-0 z-50">
+        <div className="max-w-[1840px] mx-auto px-4 md:px-10">
+          <div className="flex items-center justify-between h-16 md:h-18">
             {/* Logo */}
             <Link to="/" className="flex items-center gap-2">
-              <div className="h-[26px] w-[28px]">
+              <div className="h-[22px] w-[24px] md:h-[26px] md:w-[28px]">
                 <svg className="block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 28 26">
                   <mask fill="white" id="path-1-inside-1_20_512">
                     <path d={svgPaths.p32095b00} />
@@ -107,13 +113,13 @@ export function BookingStep2() {
                   <path d={svgPaths.p32095b00} fill="#1ABC9C" mask="url(#path-1-inside-1_20_512)" stroke="#1ABC9C" strokeWidth="0.4" />
                 </svg>
               </div>
-              <span className="font-['Poppins:SemiBold',sans-serif] text-[20px] text-[#1abc9c]">
+              <span className="font-['Poppins:SemiBold',sans-serif] text-[16px] md:text-[20px] text-[#1abc9c]">
                 United Hotels
               </span>
             </Link>
 
-            {/* Navigation Links */}
-            <div className="flex items-center gap-8">
+            {/* Navigation Links - Hidden on mobile */}
+            <div className="hidden md:flex items-center gap-8">
               <Link to="/listing" className="text-[#3b3b3b] hover:text-[#1abc9c] transition-colors font-['Inter:Medium',sans-serif] text-[15px]">
                 Hotels
               </Link>
@@ -140,8 +146,8 @@ export function BookingStep2() {
 
       {/* Progress Stepper */}
       <div className="bg-white border-b border-[#eaeaea]">
-        <div className="max-w-[1840px] mx-auto px-10 py-8">
-          <div className="flex items-center justify-center gap-8">
+        <div className="max-w-[1840px] mx-auto px-4 md:px-10 py-8">
+          <div className="flex items-center justify-center gap-4 md:gap-8">
             {/* Step 1 - Completed */}
             <div className="flex items-center gap-4">
               <div className="flex items-center gap-3">
@@ -196,7 +202,7 @@ export function BookingStep2() {
         </div>
       </div>
 
-      <main className="max-w-[1840px] mx-auto px-10 py-10">
+      <main className="max-w-[1840px] mx-auto px-4 md:px-10 py-10">
         {/* Back Button */}
         <Link 
           to="/booking/step1"
@@ -206,7 +212,7 @@ export function BookingStep2() {
           Back to Room Selection
         </Link>
 
-        <div className="grid grid-cols-[1fr_460px] gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-[1fr_460px] gap-8">
           {/* Left Column */}
           <div>
             <h1 className="font-['Poppins:Bold',sans-serif] text-[36px] leading-[44px] text-[#3b3b3b] mb-2">
@@ -228,7 +234,7 @@ export function BookingStep2() {
                   </h3>
                 </div>
 
-                <div className="grid grid-cols-2 gap-6 mb-6">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-6">
                   <div>
                     <label className="font-['Inter:Medium',sans-serif] text-[14px] text-[#3b3b3b] mb-2 block">
                       First Name *
@@ -411,7 +417,7 @@ export function BookingStep2() {
 
           {/* Right Column - Sticky Summary */}
           <div>
-            <div className="sticky top-24">
+            <div className="lg:sticky lg:top-24">
               {/* Booking Summary Card */}
               <div className="bg-white rounded-2xl border-2 border-[#1abc9c] p-8 mb-6 shadow-xl">
                 <h3 className="font-['Poppins:Bold',sans-serif] text-[24px] text-[#3b3b3b] mb-6">

@@ -14,7 +14,7 @@ function ValueCard({ icon, title, description, delay = 0 }: ValueCardProps) {
       style={{ animationDelay: `${delay}ms` }}
     >
       {/* Gradient overlay on hover */}
-      <div className="absolute inset-0 bg-gradient-to-br from-[#1abc9c]/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
+      <div className="absolute inset-0 bg-gradient-to-br from-[#1abc9c]/10 via-[#1abc9c]/5 to-transparent opacity-50 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none px-[20px] py-[0px]" />
       
       {/* Icon Container */}
       <div className="relative mb-6">
@@ -94,37 +94,39 @@ export function ValuePropositionSection() {
   ];
 
   return (
-    <section className="bg-white py-24 relative overflow-hidden">
+    <section className="bg-white py-12 md:py-24 relative overflow-hidden">
       {/* Background decorative elements */}
       <div className="absolute top-0 left-0 w-96 h-96 bg-[#1abc9c]/5 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2" />
       <div className="absolute bottom-0 right-0 w-96 h-96 bg-[#1abc9c]/5 rounded-full blur-3xl translate-x-1/2 translate-y-1/2" />
       
-      <div className="max-w-[1840px] mx-auto px-10 relative">
+      <div className="max-w-[1840px] mx-auto px-4 md:px-10 relative">
         {/* Header */}
-        <div className="text-center mb-20 animate-in fade-in slide-in-from-bottom-4 duration-700">
-          <div className="inline-block mb-4">
-            <span className="inline-flex items-center gap-2 px-4 py-2 bg-[#1abc9c]/10 text-[#1abc9c] rounded-full font-['Inter:SemiBold',sans-serif] text-[14px] tracking-wide uppercase">
+        <div className="text-center mb-10 md:mb-20 animate-in fade-in slide-in-from-bottom-4 duration-700">
+          <div className="inline-block mb-3 md:mb-4">
+            <span className="inline-flex items-center gap-2 px-3 py-1.5 md:px-4 md:py-2 bg-[#1abc9c]/10 text-[#1abc9c] rounded-full font-['Inter:SemiBold',sans-serif] text-[12px] md:text-[14px] tracking-wide uppercase">
               <span className="w-2 h-2 bg-[#1abc9c] rounded-full animate-pulse" />
               Why Choose Us
             </span>
           </div>
           
-          <h2 className="font-['Poppins:Bold',sans-serif] text-[56px] leading-[68px] text-[#3b3b3b] mb-6 bg-clip-text">
+          <h2 className="font-['Poppins:Bold',sans-serif] text-[32px] md:text-[56px] leading-[40px] md:leading-[68px] text-[#3b3b3b] mb-4 md:mb-6 bg-clip-text px-4">
             Not Another OTA.
           </h2>
           
-          <p className="font-['Inter:Regular',sans-serif] text-[22px] leading-[34px] text-[#6b7280] max-w-[680px] mx-auto">We specialize exclusively stays in Istanbul. Here's how we're different.</p>
+          <p className="font-['Inter:Regular',sans-serif] text-[16px] md:text-[22px] leading-[26px] md:leading-[34px] text-[#6b7280] max-w-[680px] mx-auto px-4">
+            We specialize exclusively stays in Istanbul. Here's how we're different.
+          </p>
 
           {/* Decorative underline */}
-          <div className="flex items-center justify-center gap-2 mt-6">
+          <div className="flex items-center justify-center gap-2 mt-4 md:mt-6">
             <div className="w-12 h-1 bg-[#1abc9c] rounded-full" />
             <div className="w-3 h-1 bg-[#1abc9c]/50 rounded-full" />
             <div className="w-1.5 h-1 bg-[#1abc9c]/30 rounded-full" />
           </div>
         </div>
 
-        {/* Value Cards Grid */}
-        <div className="grid grid-cols-5 gap-8 animate-in fade-in slide-in-from-bottom-8 duration-700 delay-200">
+        {/* Value Cards Grid - Mobile: 1 col, Tablet: 2 cols, Desktop: 5 cols */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4 md:gap-8 animate-in fade-in slide-in-from-bottom-8 duration-700 delay-200">
           {values.map((value, index) => (
             <ValueCard
               key={index}
@@ -136,30 +138,30 @@ export function ValuePropositionSection() {
           ))}
         </div>
 
-        {/* Bottom Stats Bar */}
-        <div className="mt-20 bg-gradient-to-r from-[#1abc9c]/5 via-[#1abc9c]/10 to-[#1abc9c]/5 rounded-2xl p-8 animate-in fade-in slide-in-from-bottom-4 duration-700 delay-400">
-          <div className="grid grid-cols-3 gap-8 text-center">
+        {/* Bottom Stats Bar - Mobile: Stacked, Desktop: Row */}
+        <div className="mt-10 md:mt-20 bg-gradient-to-r from-[#1abc9c]/5 via-[#1abc9c]/10 to-[#1abc9c]/5 rounded-2xl p-6 md:p-8 animate-in fade-in slide-in-from-bottom-4 duration-700 delay-400">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 text-center">
             <div className="group">
-              <div className="font-['Poppins:Bold',sans-serif] text-[42px] text-[#1abc9c] mb-2 group-hover:scale-110 transition-transform inline-block">
+              <div className="font-['Poppins:Bold',sans-serif] text-[36px] md:text-[42px] text-[#1abc9c] mb-2 group-hover:scale-110 transition-transform inline-block">
                 1,200+
               </div>
-              <div className="font-['Inter:Medium',sans-serif] text-[15px] text-[#6b7280]">
+              <div className="font-['Inter:Medium',sans-serif] text-[14px] md:text-[15px] text-[#6b7280]">
                 Happy Guests
               </div>
             </div>
-            <div className="group border-x border-[#eaeaea]">
-              <div className="font-['Poppins:Bold',sans-serif] text-[42px] text-[#1abc9c] mb-2 group-hover:scale-110 transition-transform inline-block">
+            <div className="group md:border-x border-[#eaeaea] py-4 md:py-0">
+              <div className="font-['Poppins:Bold',sans-serif] text-[36px] md:text-[42px] text-[#1abc9c] mb-2 group-hover:scale-110 transition-transform inline-block">
                 50+
               </div>
-              <div className="font-['Inter:Medium',sans-serif] text-[15px] text-[#6b7280]">
+              <div className="font-['Inter:Medium',sans-serif] text-[14px] md:text-[15px] text-[#6b7280]">
                 Partner Hotels
               </div>
             </div>
             <div className="group">
-              <div className="font-['Poppins:Bold',sans-serif] text-[42px] text-[#1abc9c] mb-2 group-hover:scale-110 transition-transform inline-block">
+              <div className="font-['Poppins:Bold',sans-serif] text-[36px] md:text-[42px] text-[#1abc9c] mb-2 group-hover:scale-110 transition-transform inline-block">
                 4.8★
               </div>
-              <div className="font-['Inter:Medium',sans-serif] text-[15px] text-[#6b7280]">
+              <div className="font-['Inter:Medium',sans-serif] text-[14px] md:text-[15px] text-[#6b7280]">
                 Average Rating
               </div>
             </div>
@@ -167,8 +169,8 @@ export function ValuePropositionSection() {
         </div>
 
         {/* Trust Badge */}
-        <div className="mt-16 text-center animate-in fade-in duration-700 delay-500">
-          <p className="font-['Inter:Regular',sans-serif] text-[15px] text-[#8c8c8c] mb-4">
+        <div className="mt-8 md:mt-16 text-center animate-in fade-in duration-700 delay-500">
+          <p className="font-['Inter:Regular',sans-serif] text-[14px] md:text-[15px] text-[#8c8c8c] mb-4">
             Trusted by travelers from over 40 countries
           </p>
           

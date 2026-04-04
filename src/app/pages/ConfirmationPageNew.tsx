@@ -2,7 +2,7 @@ import { Link } from "react-router";
 import { Navigation } from "../components/Navigation";
 import { Footer } from "../components/Footer";
 import { useBooking } from "../context/BookingContext";
-const imgImageHotel = "/figma-assets/126d7e43c8c296ca95f6cc5a2e933adaced67080.png";
+import imgImageHotel from "figma:asset/126d7e43c8c296ca95f6cc5a2e933adaced67080.png";
 import { 
   Check, Calendar, User, Phone, Mail, MapPin, Download, 
   CalendarPlus, Clock, ChevronRight 

@@ -3,10 +3,11 @@ import { useEffect } from 'react';
 import { 
   Calendar, Users, Check, ChevronLeft, MapPin, Bed, 
   Maximize2, Clock, Shield, AlertCircle, Star, Wifi,
-  Coffee, TrendingDown, Info, CheckCircle2
+  Coffee, TrendingDown, Info, CheckCircle2, ChevronRight
 } from 'lucide-react';
 import { useBooking } from '../context/BookingContext';
 import svgPaths from '../../imports/svg-nnzqmx1xjq';
+import { Navigation } from '../components/Navigation';
 
 export function BookingStep1() {
   const navigate = useNavigate();
@@ -46,14 +47,19 @@ export function BookingStep1() {
   };
 
   return (
-    <div className="min-h-screen bg-[#fafafa]">
-      {/* Header */}
-      <header className="bg-white border-b border-[#eaeaea] sticky top-0 z-50">
-        <div className="max-w-[1840px] mx-auto px-10">
-          <div className="flex items-center justify-between h-18">
+    <div className="min-h-screen bg-[#fafafa] pb-0 md:pb-0">
+      {/* Mobile Navigation */}
+      <div className="md:hidden">
+        <Navigation />
+      </div>
+
+      {/* Desktop Header */}
+      <header className="hidden md:block bg-white border-b border-[#eaeaea] sticky top-0 z-50">
+        <div className="max-w-[1840px] mx-auto px-4 md:px-10">
+          <div className="flex items-center justify-between h-16 md:h-18">
             {/* Logo */}
             <Link to="/" className="flex items-center gap-2">
-              <div className="h-[26px] w-[28px]">
+              <div className="h-[22px] w-[24px] md:h-[26px] md:w-[28px]">
                 <svg className="block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 28 26">
                   <mask fill="white" id="path-1-inside-1_20_512">
                     <path d={svgPaths.p32095b00} />
@@ -61,13 +67,13 @@ export function BookingStep1() {
                   <path d={svgPaths.p32095b00} fill="#1ABC9C" mask="url(#path-1-inside-1_20_512)" stroke="#1ABC9C" strokeWidth="0.4" />
                 </svg>
               </div>
-              <span className="font-['Poppins:SemiBold',sans-serif] text-[20px] text-[#1abc9c]">
+              <span className="font-['Poppins:SemiBold',sans-serif] text-[16px] md:text-[20px] text-[#1abc9c]">
                 United Hotels
               </span>
             </Link>
 
-            {/* Navigation Links */}
-            <div className="flex items-center gap-8">
+            {/* Navigation Links - Hidden on mobile */}
+            <div className="hidden md:flex items-center gap-8">
               <Link to="/listing" className="text-[#3b3b3b] hover:text-[#1abc9c] transition-colors font-['Inter:Medium',sans-serif] text-[15px]">
                 Hotels
               </Link>
@@ -79,8 +85,8 @@ export function BookingStep1() {
               </Link>
             </div>
 
-            {/* Support */}
-            <div className="flex items-center gap-4">
+            {/* Support - Hidden on mobile */}
+            <div className="hidden md:flex items-center gap-4">
               <span className="font-['Inter:Regular',sans-serif] text-[14px] text-[#8c8c8c]">
                 Need help?
               </span>
@@ -92,8 +98,8 @@ export function BookingStep1() {
         </div>
       </header>
 
-      {/* Progress Stepper */}
-      <div className="bg-white border-b border-[#eaeaea]">
+      {/* Progress Stepper - Hidden on mobile, simplified */}
+      <div className="hidden md:block bg-white border-b border-[#eaeaea]">
         <div className="max-w-[1840px] mx-auto px-10 py-8">
           <div className="flex items-center justify-center gap-8">
             {/* Step 1 - Active */}
@@ -150,20 +156,20 @@ export function BookingStep1() {
         </div>
       </div>
 
-      <main className="max-w-[1840px] mx-auto px-10 py-10">
+      <main className="max-w-[1840px] mx-auto px-4 md:px-10 py-4 md:py-10 pb-32 md:pb-10">
         {/* Back Button */}
         <Link 
           to={`/hotel/${booking.hotel.id}`}
-          className="inline-flex items-center gap-2 text-[#1abc9c] hover:text-[#16a085] transition-colors font-['Inter:SemiBold',sans-serif] text-[15px] mb-6"
+          className="inline-flex items-center gap-2 text-[#1abc9c] hover:text-[#16a085] transition-colors font-['Inter:SemiBold',sans-serif] text-[14px] md:text-[15px] mb-4 md:mb-6"
         >
-          <ChevronLeft className="w-5 h-5" />
+          <ChevronLeft className="w-4 h-4 md:w-5 md:h-5" />
           Go Back
         </Link>
 
-        <div className="grid grid-cols-[1fr_460px] gap-8">
-          {/* Left Column */}
+        <div className="flex flex-col md:grid md:grid-cols-[1fr_460px] gap-6 md:gap-8">
+          {/* Main Content */}
           <div>
-            <h1 className="font-['Poppins:Bold',sans-serif] text-[36px] leading-[44px] text-[#3b3b3b] mb-8">
+            <h1 className="font-['Poppins:Bold',sans-serif] text-[24px] md:text-[36px] leading-[32px] md:leading-[44px] text-[#3b3b3b] mb-6 md:mb-8">
               Confirm Your Selection
             </h1>
 
@@ -374,8 +380,8 @@ export function BookingStep1() {
             </div>
           </div>
 
-          {/* Right Column - Sticky Summary */}
-          <div>
+          {/* Right Column - Sticky Summary - Desktop Only */}
+          <div className="hidden md:block">
             <div className="sticky top-24">
               {/* Price Summary Card */}
               <div className="bg-white rounded-2xl border-2 border-[#1abc9c] p-8 mb-6 shadow-xl">
@@ -508,6 +514,37 @@ export function BookingStep1() {
           </div>
         </div>
       </main>
+
+      {/* Mobile Sticky Bottom Bar */}
+      <div className="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t-2 border-[#eaeaea] shadow-2xl z-50">
+        <div className="px-4 py-3">
+          <div className="flex items-center justify-between gap-3">
+            {/* Price Info */}
+            <div className="flex-1">
+              <div className="flex items-center gap-2 mb-1">
+                <span className="font-['Poppins:Bold',sans-serif] text-[24px] leading-[24px] text-[#1abc9c]">
+                  ${total}
+                </span>
+                <span className="font-['Inter:Regular',sans-serif] text-[12px] text-[#6b7280]">
+                  total
+                </span>
+              </div>
+              <div className="font-['Inter:Regular',sans-serif] text-[12px] text-[#8c8c8c]">
+                {nights} {nights === 1 ? 'night' : 'nights'} • Save ${savings}
+              </div>
+            </div>
+
+            {/* CTA Button */}
+            <button
+              onClick={() => navigate('/auth')}
+              className="bg-[#1abc9c] text-white px-6 py-3 rounded-xl hover:bg-[#16a085] transition-all font-['Inter:Bold',sans-serif] text-[15px] min-h-[48px] flex items-center justify-center gap-2 flex-shrink-0"
+            >
+              Continue
+              <ChevronRight className="w-4 h-4" />
+            </button>
+          </div>
+        </div>
+      </div>
     </div>
   );
 }

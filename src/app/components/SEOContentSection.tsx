@@ -106,36 +106,36 @@ export function SEOContentSection() {
       <div className="absolute top-0 left-0 w-[400px] h-[400px] bg-[#1abc9c]/3 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2" />
       <div className="absolute bottom-0 right-0 w-[400px] h-[400px] bg-[#1abc9c]/3 rounded-full blur-3xl translate-x-1/2 translate-y-1/2" />
       
-      <div className="max-w-[1440px] mx-auto px-10 relative">
+      <div className="max-w-[1440px] mx-auto px-4 md:px-10 relative">
         {/* Main Heading Section */}
-        <div className="max-w-[920px] mx-auto text-center mb-20 animate-in fade-in slide-in-from-bottom-4 duration-700">
-          <h2 className="font-['Poppins:Bold',sans-serif] text-[52px] leading-[68px] text-[#3b3b3b] mb-8">United Hotels in Istanbul —<br />Affordable Stays in Prime Locations</h2>
+        <div className="max-w-[920px] mx-auto text-center mb-10 md:mb-20 animate-in fade-in slide-in-from-bottom-4 duration-700">
+          <h2 className="font-['Poppins:Bold',sans-serif] text-[28px] md:text-[52px] leading-[36px] md:leading-[68px] text-[#3b3b3b] mb-4 md:mb-8">United Hotels in Istanbul —<br className="hidden md:block" />Affordable Stays in Prime Locations</h2>
           
-          <p className="font-['Inter:Regular',sans-serif] text-[20px] leading-[36px] text-[#4b5563] max-w-[800px] mx-auto">
+          <p className="font-['Inter:Regular',sans-serif] text-[15px] md:text-[20px] leading-[26px] md:leading-[36px] text-[#4b5563] max-w-[800px] mx-auto">
             Finding quality <span className="text-[#1abc9c] font-['Inter:SemiBold',sans-serif] border-b-2 border-[#1abc9c]/30">accommodation in Istanbul</span> doesn't mean compromising on comfort or location. At United Hotels, we've personally inspected and selected the best affordable hotels across Istanbul's most popular neighborhoods.
           </p>
         </div>
 
-        {/* Stats Bar - Centered with 3 columns */}
-        <div className="max-w-[960px] mx-auto grid grid-cols-3 gap-8 mb-32 animate-in fade-in slide-in-from-bottom-4 duration-700 delay-100">
+        {/* Stats Bar - Responsive: 1 col mobile, 3 cols desktop */}
+        <div className="max-w-[960px] mx-auto grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-8 mb-12 md:mb-32 animate-in fade-in slide-in-from-bottom-4 duration-700 delay-100">
           {stats.slice(0, 3).map((stat, index) => (
             <div 
               key={index}
-              className="relative bg-white border-2 border-[#eaeaea] rounded-2xl p-8 text-center hover:border-[#1abc9c] hover:shadow-2xl hover:-translate-y-2 transition-all duration-500 group overflow-hidden"
+              className="relative bg-white border-2 border-[#eaeaea] rounded-2xl p-6 md:p-8 text-center hover:border-[#1abc9c] hover:shadow-2xl hover:-translate-y-2 transition-all duration-500 group overflow-hidden"
             >
               {/* Shimmer effect */}
               <div className="absolute inset-0 bg-gradient-to-r from-transparent via-[#1abc9c]/5 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
               
               <div className="relative z-10">
-                <div className="flex justify-center mb-4">
-                  <div className="bg-gradient-to-br from-[#1abc9c] to-[#16a085] p-4 rounded-xl text-white shadow-lg group-hover:scale-110 group-hover:rotate-12 transition-all duration-500">
+                <div className="flex justify-center mb-3 md:mb-4">
+                  <div className="bg-gradient-to-br from-[#1abc9c] to-[#16a085] p-3 md:p-4 rounded-xl text-white shadow-lg group-hover:scale-110 group-hover:rotate-12 transition-all duration-500">
                     {stat.icon}
                   </div>
                 </div>
-                <div className="font-['Poppins:Bold',sans-serif] text-[44px] leading-none bg-gradient-to-r from-[#1abc9c] to-[#16a085] bg-clip-text text-transparent mb-3 group-hover:scale-110 transition-transform duration-300">
+                <div className="font-['Poppins:Bold',sans-serif] text-[36px] md:text-[44px] leading-none bg-gradient-to-r from-[#1abc9c] to-[#16a085] bg-clip-text text-transparent mb-2 md:mb-3 group-hover:scale-110 transition-transform duration-300">
                   {stat.number}
                 </div>
-                <div className="font-['Inter:SemiBold',sans-serif] text-[15px] text-[#6b7280] group-hover:text-[#1abc9c] transition-colors duration-300">
+                <div className="font-['Inter:SemiBold',sans-serif] text-[14px] md:text-[15px] text-[#6b7280] group-hover:text-[#1abc9c] transition-colors duration-300">
                   {stat.label}
                 </div>
               </div>
@@ -146,8 +146,8 @@ export function SEOContentSection() {
           ))}
         </div>
 
-        {/* Feature Cards Grid - 3 columns for better spacing */}
-        <div className="grid grid-cols-3 gap-8 mb-32 animate-in fade-in slide-in-from-bottom-8 duration-700 delay-200">
+        {/* Feature Cards Grid - Responsive: 1 col mobile, 3 cols desktop */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-8 mb-12 md:mb-32 animate-in fade-in slide-in-from-bottom-8 duration-700 delay-200">
           {features.slice(0, 3).map((feature, index) => (
             <FeatureCard
               key={index}
@@ -159,20 +159,20 @@ export function SEOContentSection() {
           ))}
         </div>
 
-        {/* Two Column Layout - More breathing room */}
-        <div className="grid grid-cols-2 gap-20 items-start mb-32 animate-in fade-in slide-in-from-bottom-4 duration-700 delay-300">
+        {/* Two Column Layout - Responsive: Stacked mobile, 2 cols desktop */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-20 items-start mb-12 md:mb-32 animate-in fade-in slide-in-from-bottom-4 duration-700 delay-300">
           {/* Left Column - Text Content */}
-          <div className="space-y-8">
-            <div className="bg-gradient-to-br from-[#1abc9c]/5 to-transparent border-l-4 border-[#1abc9c] rounded-r-2xl p-10">
-              <div className="flex items-start gap-5">
-                <div className="bg-gradient-to-br from-[#1abc9c] to-[#16a085] p-3 rounded-xl shadow-lg flex-shrink-0">
-                  <MapPin className="w-6 h-6 text-white" />
+          <div className="space-y-6 md:space-y-8">
+            <div className="bg-gradient-to-br from-[#1abc9c]/5 to-transparent border-l-4 border-[#1abc9c] rounded-r-2xl p-6 md:p-10">
+              <div className="flex items-start gap-4 md:gap-5">
+                <div className="bg-gradient-to-br from-[#1abc9c] to-[#16a085] p-2.5 md:p-3 rounded-xl shadow-lg flex-shrink-0">
+                  <MapPin className="w-5 h-5 md:w-6 md:h-6 text-white" />
                 </div>
                 <div>
-                  <h3 className="font-['Poppins:SemiBold',sans-serif] text-[24px] text-[#3b3b3b] mb-4">
+                  <h3 className="font-['Poppins:SemiBold',sans-serif] text-[20px] md:text-[24px] text-[#3b3b3b] mb-3 md:mb-4">
                     Perfect for Every Traveler
                   </h3>
-                  <p className="font-['Inter:Regular',sans-serif] text-[17px] leading-[30px] text-[#4b5563]">
+                  <p className="font-['Inter:Regular',sans-serif] text-[15px] md:text-[17px] leading-[26px] md:leading-[30px] text-[#4b5563]">
                     Whether you're planning a weekend getaway or extended cultural exploration, our curated selection puts you in Istanbul's best neighborhoods without breaking the bank.
                   </p>
                 </div>
@@ -180,8 +180,8 @@ export function SEOContentSection() {
             </div>
 
             {/* Highlight Box */}
-            <div className="bg-white rounded-2xl p-8 border-2 border-[#eaeaea] shadow-sm">
-              <p className="font-['Inter:Regular',sans-serif] text-[16px] leading-[28px] text-[#4b5563]">
+            <div className="bg-white rounded-2xl p-6 md:p-8 border-2 border-[#eaeaea] shadow-sm">
+              <p className="font-['Inter:Regular',sans-serif] text-[14px] md:text-[16px] leading-[24px] md:leading-[28px] text-[#4b5563]">
                 With <span className="font-['Inter:Bold',sans-serif] text-[#1abc9c]">free cancellation</span> on most bookings and local support, you can book with confidence knowing you're getting authentic value, not inflated OTA prices.
               </p>
             </div>
@@ -189,17 +189,17 @@ export function SEOContentSection() {
 
           {/* Right Column - Benefits List */}
           <div>
-            <div className="bg-white border-2 border-[#e5e7eb] rounded-2xl p-10 hover:border-[#1abc9c] hover:shadow-2xl transition-all duration-500">
-              <div className="flex items-center gap-4 mb-8">
-                <div className="bg-gradient-to-br from-[#10b981] to-[#059669] p-3 rounded-xl shadow-lg">
-                  <Award className="w-6 h-6 text-white" />
+            <div className="bg-white border-2 border-[#e5e7eb] rounded-2xl p-6 md:p-10 hover:border-[#1abc9c] hover:shadow-2xl transition-all duration-500">
+              <div className="flex items-center gap-3 md:gap-4 mb-6 md:mb-8">
+                <div className="bg-gradient-to-br from-[#10b981] to-[#059669] p-2.5 md:p-3 rounded-xl shadow-lg">
+                  <Award className="w-5 h-5 md:w-6 md:h-6 text-white" />
                 </div>
-                <h3 className="font-['Poppins:SemiBold',sans-serif] text-[24px] text-[#3b3b3b]">
+                <h3 className="font-['Poppins:SemiBold',sans-serif] text-[20px] md:text-[24px] text-[#3b3b3b]">
                   Your Booking Benefits
                 </h3>
               </div>
 
-              <div className="space-y-5">
+              <div className="space-y-4 md:space-y-5">
                 {benefits.map((benefit, index) => (
                   <BenefitItem
                     key={index}
@@ -211,10 +211,10 @@ export function SEOContentSection() {
               </div>
 
               {/* Additional Info */}
-              <div className="mt-8 pt-8 border-t-2 border-[#eaeaea]">
-                <div className="flex items-center gap-3 text-[#6b7280]">
-                  <Clock className="w-5 h-5" />
-                  <span className="font-['Inter:Medium',sans-serif] text-[14px]">
+              <div className="mt-6 md:mt-8 pt-6 md:pt-8 border-t-2 border-[#eaeaea]">
+                <div className="flex items-center gap-2 md:gap-3 text-[#6b7280]">
+                  <Clock className="w-4 h-4 md:w-5 md:h-5 flex-shrink-0" />
+                  <span className="font-['Inter:Medium',sans-serif] text-[12px] md:text-[14px]">
                     Instant confirmation • Secure payment • 24/7 support
                   </span>
                 </div>
@@ -223,48 +223,48 @@ export function SEOContentSection() {
           </div>
         </div>
 
-        {/* Bottom Trust Bar - Simplified */}
-        <div className="max-w-[1120px] mx-auto bg-gradient-to-r from-white via-[#fafafa] to-white rounded-3xl p-10 border-2 border-[#eaeaea] animate-in fade-in slide-in-from-bottom-4 duration-700 delay-400">
-          <div className="text-center mb-8">
-            <p className="font-['Poppins:SemiBold',sans-serif] text-[20px] text-[#3b3b3b]">
+        {/* Bottom Trust Bar - Responsive: Vertical mobile, horizontal desktop */}
+        <div className="max-w-[1120px] mx-auto bg-gradient-to-r from-white via-[#fafafa] to-white rounded-3xl p-6 md:p-10 border-2 border-[#eaeaea] animate-in fade-in slide-in-from-bottom-4 duration-700 delay-400">
+          <div className="text-center mb-6 md:mb-8">
+            <p className="font-['Poppins:SemiBold',sans-serif] text-[16px] md:text-[20px] text-[#3b3b3b]">
               Join 1,200+ travelers who chose direct booking
             </p>
           </div>
           
-          <div className="flex items-center justify-center gap-16 text-[#6b7280]">
+          <div className="flex flex-col md:flex-row items-center justify-center gap-8 md:gap-16 text-[#6b7280]">
             <div className="flex flex-col items-center gap-3">
               <div className="flex -space-x-2">
                 {[...Array(4)].map((_, i) => (
                   <div
                     key={i}
-                    className="w-10 h-10 bg-gradient-to-br from-[#1abc9c] to-[#16a085] rounded-full border-3 border-white flex items-center justify-center text-white font-['Inter:Bold',sans-serif] text-[14px] shadow-md"
+                    className="w-9 h-9 md:w-10 md:h-10 bg-gradient-to-br from-[#1abc9c] to-[#16a085] rounded-full border-3 border-white flex items-center justify-center text-white font-['Inter:Bold',sans-serif] text-[13px] md:text-[14px] shadow-md"
                   >
                     ✓
                   </div>
                 ))}
               </div>
-              <span className="font-['Inter:SemiBold',sans-serif] text-[15px] text-[#3b3b3b]">
+              <span className="font-['Inter:SemiBold',sans-serif] text-[14px] md:text-[15px] text-[#3b3b3b]">
                 Verified Reviews
               </span>
             </div>
             
             <div className="flex flex-col items-center gap-3">
               <div className="flex items-center gap-2">
-                <Star className="w-6 h-6 fill-[#FFA500] text-[#FFA500]" />
-                <span className="font-['Poppins:Bold',sans-serif] text-[28px] text-[#3b3b3b]">
-                  4.6<span className="text-[#6b7280] text-[18px]">/5</span>
+                <Star className="w-5 h-5 md:w-6 md:h-6 fill-[#FFA500] text-[#FFA500]" />
+                <span className="font-['Poppins:Bold',sans-serif] text-[24px] md:text-[28px] text-[#3b3b3b]">
+                  4.6<span className="text-[#6b7280] text-[16px] md:text-[18px]">/5</span>
                 </span>
               </div>
-              <span className="font-['Inter:SemiBold',sans-serif] text-[15px] text-[#3b3b3b]">
+              <span className="font-['Inter:SemiBold',sans-serif] text-[14px] md:text-[15px] text-[#3b3b3b]">
                 Average Rating
               </span>
             </div>
 
             <div className="flex flex-col items-center gap-3">
-              <div className="bg-gradient-to-br from-[#10b981] to-[#059669] p-3 rounded-xl shadow-lg">
-                <Shield className="w-6 h-6 text-white" />
+              <div className="bg-gradient-to-br from-[#10b981] to-[#059669] p-2.5 md:p-3 rounded-xl shadow-lg">
+                <Shield className="w-5 h-5 md:w-6 md:h-6 text-white" />
               </div>
-              <span className="font-['Inter:SemiBold',sans-serif] text-[15px] text-[#3b3b3b]">
+              <span className="font-['Inter:SemiBold',sans-serif] text-[14px] md:text-[15px] text-[#3b3b3b]">
                 Secure & Protected
               </span>
             </div>

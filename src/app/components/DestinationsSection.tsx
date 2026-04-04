@@ -1,7 +1,7 @@
 import { Link } from "react-router";
-const imgImageSultanahmetFatih = "/figma-assets/87fe0e3882960f57017f9db63227776eab6248b5.png";
-const imgImageTaksimBeyoglu = "/figma-assets/2d09c265965430947a0286c570bc0fa5fbd6debe.png";
-const imgImageKadikoyAsianSide = "/figma-assets/250023f532e568305b14dfb57c614f51c1fba582.png";
+import imgImageSultanahmetFatih from "figma:asset/87fe0e3882960f57017f9db63227776eab6248b5.png";
+import imgImageTaksimBeyoglu from "figma:asset/2d09c265965430947a0286c570bc0fa5fbd6debe.png";
+import imgImageKadikoyAsianSide from "figma:asset/250023f532e568305b14dfb57c614f51c1fba582.png";
 import { MapPin, Building2, TrendingDown, ChevronRight, Navigation, Compass, Star, DollarSign } from "lucide-react";
 
 interface Destination {
@@ -157,127 +157,88 @@ export function DestinationsSection() {
     {
       image: imgImageSultanahmetFatih,
       title: "Sultanahmet & Fatih",
-      description: "Historic heart with iconic landmarks",
+      description: "Walk to Blue Mosque, Hagia Sophia, and Topkapi Palace",
       hotelCount: 18,
-      avgPrice: 42,
-      rating: 4.6,
-      highlights: ["Blue Mosque", "Hagia Sophia", "Grand Bazaar"],
+      avgPrice: 95,
+      rating: 4.8,
+      highlights: ["Historical Center", "Museums", "Walking Distance"],
       badge: "Most Popular",
-      distanceFromAirport: "45 min"
+      distanceFromAirport: "25 min to IST"
     },
     {
       image: imgImageTaksimBeyoglu,
       title: "Taksim & Beyoğlu",
-      description: "Vibrant modern district & nightlife",
-      hotelCount: 22,
-      avgPrice: 48,
-      rating: 4.5,
-      highlights: ["Istiklal Street", "Nightlife", "Modern"],
-      distanceFromAirport: "35 min"
+      description: "Modern Istanbul with nightlife, dining, and shopping",
+      hotelCount: 24,
+      avgPrice: 120,
+      rating: 4.7,
+      highlights: ["Nightlife Hub", "Restaurants", "Shopping"],
+      distanceFromAirport: "30 min to IST"
     },
     {
       image: imgImageKadikoyAsianSide,
       title: "Kadıköy (Asian Side)",
-      description: "Authentic local experience",
-      hotelCount: 15,
-      avgPrice: 38,
-      rating: 4.7,
-      highlights: ["Local Vibe", "Markets", "Cafes"],
-      badge: "Best Value",
-      distanceFromAirport: "40 min"
+      description: "Local life, cafes, and authentic Istanbul experience",
+      hotelCount: 12,
+      avgPrice: 85,
+      rating: 4.9,
+      highlights: ["Local Culture", "Cafes", "Budget Friendly"],
+      badge: "Hidden Gem",
+      distanceFromAirport: "40 min to IST"
     }
   ];
 
   return (
-    <section className="py-24 bg-white relative overflow-hidden">
-      {/* Background Decorations */}
-      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#1abc9c]/3 rounded-full blur-3xl translate-x-1/3 -translate-y-1/3" />
-      <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-[#1abc9c]/3 rounded-full blur-3xl -translate-x-1/3 translate-y-1/3" />
+    <section className="bg-white py-12 md:py-24 relative overflow-hidden">
+      {/* Background Elements */}
+      <div className="absolute top-20 left-0 w-[400px] h-[400px] bg-gradient-to-br from-[#1abc9c]/10 to-transparent rounded-full blur-3xl" />
+      <div className="absolute bottom-20 right-0 w-[400px] h-[400px] bg-gradient-to-tl from-[#1abc9c]/10 to-transparent rounded-full blur-3xl" />
       
-      <div className="max-w-[1840px] mx-auto px-10 relative">
-        {/* Section Header */}
-        <div className="text-center mb-16 animate-in fade-in slide-in-from-bottom-4 duration-700">
-          {/* Label Badge */}
-          <div className="inline-flex items-center gap-2 px-4 py-2 bg-[#1abc9c]/10 text-[#1abc9c] rounded-full font-['Inter:SemiBold',sans-serif] text-[13px] tracking-wide uppercase mb-6">
-            <Compass className="w-4 h-4" />
-            Popular Neighborhoods
+      <div className="max-w-[1840px] mx-auto px-4 md:px-10 relative">
+        {/* Header */}
+        <div className="text-center mb-10 md:mb-20 animate-in fade-in slide-in-from-bottom-4 duration-700">
+          <div className="inline-block mb-3 md:mb-4">
+            <span className="inline-flex items-center gap-2 px-3 py-1.5 md:px-4 md:py-2 bg-[#1abc9c]/10 text-[#1abc9c] rounded-full font-['Inter:SemiBold',sans-serif] text-[12px] md:text-[14px] tracking-wide uppercase">
+              <Compass className="w-3 h-3 md:w-4 md:h-4" />
+              Explore Neighborhoods
+            </span>
           </div>
-
-          <h2 className="font-['Poppins:Bold',sans-serif] text-[52px] leading-[64px] text-[#3b3b3b] mb-4">Best Areas for United Hotels in Istanbul</h2>
           
-          <p className="font-['Inter:Regular',sans-serif] text-[20px] leading-[32px] text-[#6b7280] max-w-[680px] mx-auto">
-            Choose the perfect neighborhood for your Istanbul adventure
+          <h2 className="font-['Poppins:Bold',sans-serif] text-[32px] md:text-[56px] leading-[40px] md:leading-[68px] text-[#3b3b3b] mb-4 md:mb-6 px-4">
+            Where to Stay in Istanbul
+          </h2>
+          
+          <p className="font-['Inter:Regular',sans-serif] text-[16px] md:text-[22px] leading-[26px] md:leading-[34px] text-[#6b7280] max-w-[720px] mx-auto px-4">
+            Each neighborhood offers its own character. We'll help you find the perfect match.
           </p>
 
-          {/* Decorative Line */}
-          <div className="flex items-center justify-center gap-2 mt-6">
+          {/* Decorative line */}
+          <div className="flex items-center justify-center gap-2 mt-4 md:mt-6">
             <div className="w-16 h-1 bg-gradient-to-r from-transparent to-[#1abc9c] rounded-full" />
             <div className="w-2 h-2 bg-[#1abc9c] rounded-full" />
             <div className="w-16 h-1 bg-gradient-to-l from-transparent to-[#1abc9c] rounded-full" />
           </div>
         </div>
 
-        {/* Destination Cards Grid */}
-        <div className="grid grid-cols-3 gap-8 mb-12 animate-in fade-in slide-in-from-bottom-8 duration-700 delay-200">
+        {/* Destinations Grid - Mobile: 1 col, Tablet: 2 cols, Desktop: 3 cols */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 mb-10 md:mb-16">
           {destinations.map((destination, index) => (
-            <DestinationCard key={index} destination={destination} index={index} />
+            <DestinationCard key={destination.title} destination={destination} index={index} />
           ))}
         </div>
 
-        {/* Bottom Info Bar */}
-        <div className="bg-gradient-to-r from-[#1abc9c]/5 via-[#1abc9c]/10 to-[#1abc9c]/5 rounded-2xl p-8 animate-in fade-in slide-in-from-bottom-4 duration-700 delay-400">
-          <div className="flex items-center justify-between">
-            {/* Left Side */}
-            <div className="flex items-center gap-4">
-              <div className="bg-[#1abc9c]/10 p-4 rounded-xl">
-                <MapPin className="w-6 h-6 text-[#1abc9c]" />
-              </div>
-              <div>
-                <div className="font-['Poppins:SemiBold',sans-serif] text-[18px] text-[#3b3b3b] mb-1">
-                  Not sure which area to choose?
-                </div>
-                <p className="font-['Inter:Regular',sans-serif] text-[14px] text-[#6b7280]">
-                  Our local team can help you find the perfect neighborhood for your needs
-                </p>
-              </div>
-            </div>
-
-            {/* Right Side - CTA */}
-            <Link 
-              to="/listing"
-              className="group inline-flex items-center gap-2 border-2 border-[#1abc9c] text-[#1abc9c] px-8 py-3 rounded-xl hover:bg-[#1abc9c] hover:text-white transition-all duration-300 font-['Inter:Bold',sans-serif] text-[15px] whitespace-nowrap"
-            >
-              View All Hotels
-              <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-            </Link>
-          </div>
-        </div>
-
-        {/* Quick Stats */}
-        <div className="mt-12 grid grid-cols-4 gap-6 animate-in fade-in duration-700 delay-500">
-          {[
-            { icon: <Building2 className="w-5 h-5" />, number: "55+", label: "Hotels Across Istanbul" },
-            { icon: <MapPin className="w-5 h-5" />, number: "12+", label: "Neighborhoods Covered" },
-            { icon: <TrendingDown className="w-5 h-5" />, number: "$15", label: "Avg. Savings vs OTAs" },
-            { icon: <Star className="w-5 h-5" />, number: "4.6", label: "Average Guest Rating" }
-          ].map((stat, index) => (
-            <div 
-              key={index}
-              className="flex items-center gap-3 bg-[#fafafa] rounded-xl p-4 border border-[#eaeaea] hover:border-[#1abc9c] hover:bg-white transition-all duration-300 group"
-            >
-              <div className="bg-[#1abc9c]/10 p-2 rounded-lg text-[#1abc9c] group-hover:bg-[#1abc9c] group-hover:text-white transition-colors flex-shrink-0">
-                {stat.icon}
-              </div>
-              <div>
-                <div className="font-['Poppins:Bold',sans-serif] text-[20px] text-[#1abc9c]">
-                  {stat.number}
-                </div>
-                <div className="font-['Inter:Regular',sans-serif] text-[12px] text-[#6b7280]">
-                  {stat.label}
-                </div>
-              </div>
-            </div>
-          ))}
+        {/* Bottom CTA */}
+        <div className="text-center animate-in fade-in duration-700 delay-300">
+          <p className="font-['Inter:Regular',sans-serif] text-[14px] md:text-[16px] text-[#6b7280] mb-6">
+            Not sure which area is right for you?
+          </p>
+          <Link 
+            to="/listing"
+            className="inline-flex items-center gap-3 bg-[#1abc9c] text-white px-6 md:px-8 py-3 md:py-4 rounded-xl hover:bg-[#16a085] transition-all hover:shadow-xl font-['Inter:SemiBold',sans-serif] text-[15px] md:text-[16px] group"
+          >
+            View All Neighborhoods
+            <ChevronRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+          </Link>
         </div>
       </div>
     </section>
