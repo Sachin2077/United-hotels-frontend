@@ -156,7 +156,7 @@ export function BookingStep1() {
         </div>
       </div>
 
-      <main className="max-w-[1840px] mx-auto px-4 md:px-10 py-4 md:py-10 pb-32 md:pb-10">
+      <main className="max-w-[1840px] mx-auto px-4 md:px-10 py-4 md:py-10 pb-32 md:pb-10 overflow-x-hidden">
         {/* Back Button */}
         <Link 
           to={`/hotel/${booking.hotel.id}`}
@@ -166,16 +166,58 @@ export function BookingStep1() {
           Go Back
         </Link>
 
-        <div className="flex flex-col md:grid md:grid-cols-[1fr_460px] gap-6 md:gap-8">
+        <div className="flex flex-col md:grid md:grid-cols-[1fr_460px] gap-6 md:gap-8 overflow-x-hidden">
           {/* Main Content */}
-          <div>
+          <div className="w-full overflow-x-hidden">
             <h1 className="font-['Poppins:Bold',sans-serif] text-[24px] md:text-[36px] leading-[32px] md:leading-[44px] text-[#3b3b3b] mb-6 md:mb-8">
               Confirm Your Selection
             </h1>
 
             {/* Hotel & Room Card */}
-            <div className="bg-white rounded-2xl border border-[#eaeaea] p-6 mb-6">
-              <div className="flex gap-6 mb-6">
+            <div className="bg-white rounded-2xl border border-[#eaeaea] p-4 md:p-6 mb-6">
+              {/* Mobile: Vertical Layout */}
+              <div className="md:hidden">
+                <img 
+                  src={booking.hotel.image} 
+                  alt={booking.hotel.name}
+                  className="w-full h-48 rounded-xl object-cover mb-4"
+                />
+                <div className="space-y-3">
+                  <div>
+                    <h3 className="font-['Poppins:SemiBold',sans-serif] text-[20px] text-[#3b3b3b] mb-2">
+                      {booking.hotel.name}
+                    </h3>
+                    <div className="flex items-center gap-2 mb-3">
+                      <MapPin className="w-4 h-4 text-[#1abc9c]" />
+                      <span className="font-['Inter:Regular',sans-serif] text-[14px] text-[#6b7280]">
+                        {booking.hotel.location}
+                      </span>
+                    </div>
+                  </div>
+                  
+                  {/* Rating */}
+                  <div className="flex items-center gap-1 mb-3">
+                    {[...Array(4)].map((_, i) => (
+                      <Star key={i} className="w-4 h-4 fill-[#FFA500] text-[#FFA500]" />
+                    ))}
+                    <Star className="w-4 h-4 text-[#e5e7eb]" />
+                    <span className="font-['Inter:Regular',sans-serif] text-[12px] text-[#8c8c8c] ml-2">
+                      4.0 (245 reviews)
+                    </span>
+                  </div>
+
+                  {/* Room Type */}
+                  <div className="inline-flex items-center gap-2 bg-[#f9fafb] px-3 py-2 rounded-lg border border-[#eaeaea]">
+                    <Bed className="w-4 h-4 text-[#1abc9c]" />
+                    <span className="font-['Inter:SemiBold',sans-serif] text-[14px] text-[#3b3b3b]">
+                      {booking.room.name}
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Desktop: Horizontal Layout */}
+              <div className="hidden md:flex gap-6 mb-6">
                 <img 
                   src={booking.hotel.image} 
                   alt={booking.hotel.name}
@@ -209,7 +251,53 @@ export function BookingStep1() {
               </div>
 
               {/* Room Details */}
-              <div className="grid grid-cols-3 gap-4 pt-6 border-t border-[#eaeaea]">
+              {/* Mobile: Vertical Layout */}
+              <div className="md:hidden space-y-4 pt-6 border-t border-[#eaeaea]">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 bg-[#1abc9c]/10 rounded-lg flex items-center justify-center">
+                    <Maximize2 className="w-5 h-5 text-[#1abc9c]" />
+                  </div>
+                  <div>
+                    <div className="font-['Inter:Regular',sans-serif] text-[12px] text-[#8c8c8c]">
+                      Room Size
+                    </div>
+                    <div className="font-['Inter:SemiBold',sans-serif] text-[14px] text-[#3b3b3b]">
+                      18 m²
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 bg-[#1abc9c]/10 rounded-lg flex items-center justify-center">
+                    <Bed className="w-5 h-5 text-[#1abc9c]" />
+                  </div>
+                  <div>
+                    <div className="font-['Inter:Regular',sans-serif] text-[12px] text-[#8c8c8c]">
+                      Bed Type
+                    </div>
+                    <div className="font-['Inter:SemiBold',sans-serif] text-[14px] text-[#3b3b3b]">
+                      1 Queen bed
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 bg-[#1abc9c]/10 rounded-lg flex items-center justify-center">
+                    <Users className="w-5 h-5 text-[#1abc9c]" />
+                  </div>
+                  <div>
+                    <div className="font-['Inter:Regular',sans-serif] text-[12px] text-[#8c8c8c]">
+                      Max Guests
+                    </div>
+                    <div className="font-['Inter:SemiBold',sans-serif] text-[14px] text-[#3b3b3b]">
+                      2 adults
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Desktop: Grid Layout */}
+              <div className="hidden md:grid md:grid-cols-3 gap-4 pt-6 border-t border-[#eaeaea]">
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 bg-[#1abc9c]/10 rounded-lg flex items-center justify-center">
                     <Maximize2 className="w-5 h-5 text-[#1abc9c]" />
@@ -260,7 +348,74 @@ export function BookingStep1() {
                 Booking Details
               </h3>
 
-              <div className="grid grid-cols-2 gap-6 mb-6">
+              {/* Mobile: Vertical Layout */}
+              <div className="md:hidden space-y-4 mb-6">
+                {/* Check-in */}
+                <div className="bg-[#fafafa] rounded-xl p-4 border border-[#eaeaea]">
+                  <div className="flex items-center gap-2 mb-3">
+                    <Calendar className="w-5 h-5 text-[#1abc9c]" />
+                    <span className="font-['Inter:Medium',sans-serif] text-[13px] text-[#8c8c8c] uppercase tracking-wide">
+                      Check-in
+                    </span>
+                  </div>
+                  <div className="font-['Inter:Bold',sans-serif] text-[16px] text-[#3b3b3b] mb-1">
+                    {formatDate(booking.checkIn)}
+                  </div>
+                  <div className="font-['Inter:Regular',sans-serif] text-[13px] text-[#6b7280]">
+                    From 2:00 PM
+                  </div>
+                </div>
+
+                {/* Check-out */}
+                <div className="bg-[#fafafa] rounded-xl p-4 border border-[#eaeaea]">
+                  <div className="flex items-center gap-2 mb-3">
+                    <Calendar className="w-5 h-5 text-[#1abc9c]" />
+                    <span className="font-['Inter:Medium',sans-serif] text-[13px] text-[#8c8c8c] uppercase tracking-wide">
+                      Check-out
+                    </span>
+                  </div>
+                  <div className="font-['Inter:Bold',sans-serif] text-[16px] text-[#3b3b3b] mb-1">
+                    {formatDate(booking.checkOut)}
+                  </div>
+                  <div className="font-['Inter:Regular',sans-serif] text-[13px] text-[#6b7280]">
+                    Until 12:00 PM
+                  </div>
+                </div>
+
+                {/* Duration & Guests - Stacked */}
+                <div className="space-y-4">
+                  <div className="flex items-center gap-4 bg-[#f9fafb] rounded-xl p-4 border border-[#eaeaea]">
+                    <div className="w-12 h-12 bg-[#1abc9c] rounded-lg flex items-center justify-center">
+                      <Clock className="w-6 h-6 text-white" />
+                    </div>
+                    <div>
+                      <div className="font-['Inter:Regular',sans-serif] text-[13px] text-[#8c8c8c]">
+                        Total Duration
+                      </div>
+                      <div className="font-['Inter:Bold',sans-serif] text-[18px] text-[#3b3b3b]">
+                        {nights} {nights === 1 ? 'Night' : 'Nights'}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-4 bg-[#f9fafb] rounded-xl p-4 border border-[#eaeaea]">
+                    <div className="w-12 h-12 bg-[#1abc9c] rounded-lg flex items-center justify-center">
+                      <Users className="w-6 h-6 text-white" />
+                    </div>
+                    <div>
+                      <div className="font-['Inter:Regular',sans-serif] text-[13px] text-[#8c8c8c]">
+                        Number of Guests
+                      </div>
+                      <div className="font-['Inter:Bold',sans-serif] text-[18px] text-[#3b3b3b]">
+                        {booking.guests} {booking.guests === 1 ? 'Guest' : 'Guests'}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Desktop: Grid Layout */}
+              <div className="hidden md:grid md:grid-cols-2 gap-6 mb-6">
                 {/* Check-in */}
                 <div className="bg-[#fafafa] rounded-xl p-5 border border-[#eaeaea]">
                   <div className="flex items-center gap-2 mb-3">
@@ -294,8 +449,8 @@ export function BookingStep1() {
                 </div>
               </div>
 
-              {/* Duration & Guests */}
-              <div className="grid grid-cols-2 gap-6">
+              {/* Duration & Guests - Desktop */}
+              <div className="hidden md:grid md:grid-cols-2 gap-6">
                 <div className="flex items-center gap-4 bg-[#f9fafb] rounded-xl p-4 border border-[#eaeaea]">
                   <div className="w-12 h-12 bg-[#1abc9c] rounded-lg flex items-center justify-center">
                     <Clock className="w-6 h-6 text-white" />
@@ -332,7 +487,32 @@ export function BookingStep1() {
                 Room Amenities Included
               </h3>
               
-              <div className="grid grid-cols-2 gap-4">
+              {/* Mobile: Vertical Layout */}
+              <div className="md:hidden space-y-3">
+                {[
+                  { icon: <Wifi className="w-5 h-5" />, name: 'Free WiFi', desc: 'High-speed internet' },
+                  { icon: <Coffee className="w-5 h-5" />, name: 'Breakfast', desc: 'Continental breakfast' },
+                  { icon: <Check className="w-5 h-5" />, name: 'Private Bathroom', desc: 'With shower' },
+                  { icon: <Check className="w-5 h-5" />, name: 'Air Conditioning', desc: 'Climate control' }
+                ].map((amenity, index) => (
+                  <div key={index} className="flex items-start gap-3 p-3 bg-[#fafafa] rounded-lg border border-[#eaeaea]">
+                    <div className="w-8 h-8 bg-[#1abc9c]/10 rounded-lg flex items-center justify-center text-[#1abc9c] flex-shrink-0">
+                      {amenity.icon}
+                    </div>
+                    <div>
+                      <div className="font-['Inter:SemiBold',sans-serif] text-[14px] text-[#3b3b3b]">
+                        {amenity.name}
+                      </div>
+                      <div className="font-['Inter:Regular',sans-serif] text-[12px] text-[#8c8c8c]">
+                        {amenity.desc}
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              {/* Desktop: Grid Layout */}
+              <div className="hidden md:grid md:grid-cols-2 gap-4">
                 {[
                   { icon: <Wifi className="w-5 h-5" />, name: 'Free WiFi', desc: 'High-speed internet' },
                   { icon: <Coffee className="w-5 h-5" />, name: 'Breakfast', desc: 'Continental breakfast' },
