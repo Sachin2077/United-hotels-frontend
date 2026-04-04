@@ -61,7 +61,7 @@ function HeroSection() {
           <div className="max-w-[1840px] mx-auto">
             <form 
               onSubmit={handleSearch}
-              className="bg-white rounded-xl md:rounded-xl shadow-[0px_4px_16px_0px_rgba(0,0,0,0.1)] border border-[#1abc9c] p-4 md:p-10 animate-in fade-in slide-in-from-bottom-4 duration-700 delay-200"
+              className="bg-white rounded-xl md:rounded-xl shadow-[0px_4px_16px_0px_rgba(0,0,0,0.1)] border border-[#1abc9c] p-4 md:p-10 animate-in fade-in slide-in-from-bottom-4 duration-700 delay-200 max-w-full overflow-hidden"
             >
               {/* Desktop Layout */}
               <div className="hidden md:flex items-end gap-12">
@@ -153,7 +153,7 @@ function HeroSection() {
               </div>
 
               {/* Mobile Layout - Stacked */}
-              <div className="flex md:hidden flex-col gap-4">
+              <div className="flex md:hidden flex-col gap-4 max-w-full">
                 {/* Destination */}
                 <div className="flex flex-col gap-2">
                   <label htmlFor="destination-mobile" className="font-['Inter:SemiBold',sans-serif] text-[13px] text-[#3b3b3b]">
@@ -186,7 +186,7 @@ function HeroSection() {
                         value={searchData.checkIn}
                         onChange={(e) => setSearchData({...searchData, checkIn: e.target.value})}
                         min={new Date().toISOString().split('T')[0]}
-                        className="w-full h-[52px] pl-10 pr-3 border-2 border-[#eaeaea] rounded-xl font-['Inter:Regular',sans-serif] text-[14px] text-[#0a0a0a] focus:outline-none focus:border-[#1abc9c] focus:bg-white transition-all"
+                        className="w-full max-w-full h-[52px] pl-10 pr-3 border-2 border-[#eaeaea] rounded-xl font-['Inter:Regular',sans-serif] text-[14px] text-[#0a0a0a] focus:outline-none focus:border-[#1abc9c] focus:bg-white transition-all box-border"
                       />
                     </div>
                   </div>
@@ -203,7 +203,7 @@ function HeroSection() {
                         value={searchData.checkOut}
                         onChange={(e) => setSearchData({...searchData, checkOut: e.target.value})}
                         min={searchData.checkIn || new Date().toISOString().split('T')[0]}
-                        className="w-full h-[52px] pl-10 pr-3 border-2 border-[#eaeaea] rounded-xl font-['Inter:Regular',sans-serif] text-[14px] text-[#0a0a0a] focus:outline-none focus:border-[#1abc9c] focus:bg-white transition-all"
+                        className="w-full max-w-full h-[52px] pl-10 pr-3 border-2 border-[#eaeaea] rounded-xl font-['Inter:Regular',sans-serif] text-[14px] text-[#0a0a0a] focus:outline-none focus:border-[#1abc9c] focus:bg-white transition-all box-border"
                       />
                     </div>
                   </div>
