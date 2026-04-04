@@ -172,8 +172,8 @@ function HeroSection() {
                   </div>
                 </div>
 
-                {/* Check-in & Check-out - Side by Side */}
-                <div className="grid grid-cols-2 gap-3">
+                {/* Check-in & Check-out - Stacked on mobile */}
+                <div className="flex flex-col gap-3">
                   <div className="flex flex-col gap-2">
                     <label htmlFor="checkIn-mobile" className="font-['Inter:SemiBold',sans-serif] text-[13px] text-[#3b3b3b]">
                       Check-in
