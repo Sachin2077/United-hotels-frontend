@@ -96,7 +96,7 @@ export function QualityAssuranceSection() {
   ];
 
   return (
-    <section className="bg-gradient-to-b from-white to-[#fafafa] py-12 md:py-24 relative overflow-hidden">
+    <section id="quality" className="bg-gradient-to-b from-white to-[#fafafa] py-12 md:py-24 relative overflow-hidden">
       {/* Background decorative elements */}
       <div className="absolute top-0 left-1/4 w-[600px] h-[600px] bg-[#1abc9c]/5 rounded-full blur-3xl" />
       

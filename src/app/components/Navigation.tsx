@@ -155,10 +155,11 @@ export function Navigation() {
               )}
             </div>
             
-            <Link to="/listing" className="block px-4 py-3 text-[#3b3b3b] hover:bg-gray-50 rounded-lg transition-colors font-['Inter:Medium',sans-serif] text-[15px]" onClick={() => setIsMobileMenuOpen(false)}>Hotels</Link>
-            <Link to="/" className="block px-4 py-3 text-[#3b3b3b] hover:bg-gray-50 rounded-lg transition-colors font-['Inter:Medium',sans-serif] text-[15px]" onClick={() => setIsMobileMenuOpen(false)}>Neighborhoods</Link>
-            <Link to="/blog" className="block px-4 py-3 text-[#3b3b3b] hover:bg-gray-50 rounded-lg transition-colors font-['Inter:Medium',sans-serif] text-[15px]" onClick={() => setIsMobileMenuOpen(false)}>Travel Guide</Link>
-            <Link to="/portal" className="block px-4 py-3 text-[#3b3b3b] hover:bg-gray-50 rounded-lg transition-colors font-['Inter:Medium',sans-serif] text-[15px]" onClick={() => setIsMobileMenuOpen(false)}>My Bookings</Link>
+            <a href="/#home" className="block px-4 py-3 text-[#3b3b3b] hover:bg-gray-50 rounded-lg transition-colors font-['Inter:Medium',sans-serif] text-[15px]" onClick={() => setIsMobileMenuOpen(false)}>Home</a>
+            <a href="/#why-choose-united-hotels" className="block px-4 py-3 text-[#3b3b3b] hover:bg-gray-50 rounded-lg transition-colors font-['Inter:Medium',sans-serif] text-[15px]" onClick={() => setIsMobileMenuOpen(false)}>Why Choose United Hotels</a>
+            <a href="/#featured-hotels" className="block px-4 py-3 text-[#3b3b3b] hover:bg-gray-50 rounded-lg transition-colors font-['Inter:Medium',sans-serif] text-[15px]" onClick={() => setIsMobileMenuOpen(false)}>Featured Hotels</a>
+            <a href="/#quality" className="block px-4 py-3 text-[#3b3b3b] hover:bg-gray-50 rounded-lg transition-colors font-['Inter:Medium',sans-serif] text-[15px]" onClick={() => setIsMobileMenuOpen(false)}>Quality</a>
+            <a href="/#faqs" className="block px-4 py-3 text-[#3b3b3b] hover:bg-gray-50 rounded-lg transition-colors font-['Inter:Medium',sans-serif] text-[15px]" onClick={() => setIsMobileMenuOpen(false)}>FAQ</a>
             
             {/* Mobile Actions */}
             <div className="pt-4 border-t border-gray-100 space-y-3">

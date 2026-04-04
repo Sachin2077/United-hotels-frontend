@@ -248,7 +248,7 @@ export function FeaturedHotelsSection() {
   ];
 
   return (
-    <section className="bg-gradient-to-b from-[#fafafa] to-white py-12 md:py-24 relative overflow-hidden">
+    <section id="featured-hotels" className="bg-gradient-to-b from-[#fafafa] to-white py-12 md:py-24 relative overflow-hidden">
       {/* Decorative background */}
       <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#1abc9c]/5 rounded-full blur-3xl" />
       

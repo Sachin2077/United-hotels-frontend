@@ -85,6 +85,171 @@ export function BookingStep3() {
       {/* Desktop Header */}
       <header className="hidden md:block bg-white border-b border-[#eaeaea] sticky top-0 z-50">
         <div className="max-w-[1840px] mx-auto px-4 md:px-10">
+          <div className="flex items-center justify-between h-16 md:h-18">
+            {/* Logo */}
+            <Link to="/" className="flex items-center gap-2">
+              <div className="h-[22px] w-[24px] md:h-[26px] md:w-[28px]">
+                <svg className="block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 28 26">
+                  <mask fill="white" id="path-1-inside-1_20_512">
+                    <path d={svgPaths.p32095b00} />
+                  </mask>
+                  <path d={svgPaths.p32095b00} fill="#1ABC9C" mask="url(#path-1-inside-1_20_512)" stroke="#1ABC9C" strokeWidth="0.4" />
+                </svg>
+              </div>
+              <span className="font-['Poppins:SemiBold',sans-serif] text-[16px] md:text-[20px] text-[#1abc9c]">
+                United Hotels
+              </span>
+            </Link>
+
+            {/* Navigation Links - Hidden on mobile */}
+            <div className="hidden md:flex items-center gap-8">
+              <a href="/#home" className="text-[#3b3b3b] hover:text-[#1abc9c] transition-colors font-['Inter:Medium',sans-serif] text-[15px]">
+                Home
+              </a>
+              <a href="/#why-choose-united-hotels" className="text-[#3b3b3b] hover:text-[#1abc9c] transition-colors font-['Inter:Medium',sans-serif] text-[15px]">
+                Why Choose United Hotels
+              </a>
+              <a href="/#featured-hotels" className="text-[#3b3b3b] hover:text-[#1abc9c] transition-colors font-['Inter:Medium',sans-serif] text-[15px]">
+                Featured Hotels
+              </a>
+              <a href="/#quality" className="text-[#3b3b3b] hover:text-[#1abc9c] transition-colors font-['Inter:Medium',sans-serif] text-[15px]">
+                Quality
+              </a>
+              <a href="/#faqs" className="text-[#3b3b3b] hover:text-[#1abc9c] transition-colors font-['Inter:Medium',sans-serif] text-[15px]">
+                FAQ
+              </a>
+            </div>
+
+            {/* Support - Hidden on mobile */}
+            <div className="hidden md:flex items-center gap-4">
+              <span className="font-['Inter:Regular',sans-serif] text-[14px] text-[#8c8c8c]">
+                Need help?
+              </span>
+              <Link to="/support" className="font-['Inter:SemiBold',sans-serif] text-[14px] text-[#1abc9c] hover:text-[#16a085] transition-colors">
+                Contact Support
+              </Link>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      {/* Progress Stepper - Desktop */}
+      <div className="hidden md:block bg-white border-b border-[#eaeaea]">
+        <div className="max-w-[1840px] mx-auto px-10 py-8">
+          <div className="flex items-center justify-center gap-8">
+            {/* Step 1 - Completed */}
+            <div className="flex items-center gap-4">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 bg-[#10b981] rounded-full flex items-center justify-center text-white">
+                  <CheckCircle2 className="w-6 h-6" />
+                </div>
+                <div>
+                  <div className="font-['Poppins:SemiBold',sans-serif] text-[14px] text-[#10b981]">
+                    Room Selection
+                  </div>
+                  <div className="font-['Inter:Regular',sans-serif] text-[12px] text-[#8c8c8c]">
+                    Completed
+                  </div>
+                </div>
+              </div>
+              <div className="w-16 h-0.5 bg-[#10b981]" />
+            </div>
+
+            {/* Step 2 - Completed */}
+            <div className="flex items-center gap-4">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 bg-[#10b981] rounded-full flex items-center justify-center text-white">
+                  <CheckCircle2 className="w-6 h-6" />
+                </div>
+                <div>
+                  <div className="font-['Poppins:SemiBold',sans-serif] text-[14px] text-[#10b981]">
+                    Guest Details
+                  </div>
+                  <div className="font-['Inter:Regular',sans-serif] text-[12px] text-[#8c8c8c]">
+                    Completed
+                  </div>
+                </div>
+              </div>
+              <div className="w-16 h-0.5 bg-[#10b981]" />
+            </div>
+
+            {/* Step 3 - Active */}
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 bg-[#1abc9c] rounded-full flex items-center justify-center text-white font-['Inter:Bold',sans-serif] text-[16px]">
+                3
+              </div>
+              <div>
+                <div className="font-['Poppins:SemiBold',sans-serif] text-[14px] text-[#3b3b3b]">
+                  Payment
+                </div>
+                <div className="font-['Inter:Regular',sans-serif] text-[12px] text-[#8c8c8c]">
+                  Complete booking
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      {/* Progress Stepper - Mobile */}
+      <div className="bg-white border-b border-[#eaeaea] md:hidden">
+        <div className="max-w-[1840px] mx-auto px-4 py-6">
+          <div className="flex items-center justify-center gap-4">
+            {/* Step 1 - Completed */}
+            <div className="flex flex-col items-center gap-2">
+              <div className="w-8 h-8 bg-[#10b981] rounded-full flex items-center justify-center text-white">
+                <CheckCircle2 className="w-5 h-5" />
+              </div>
+              <div className="text-center">
+                <div className="font-['Inter:SemiBold',sans-serif] text-[12px] text-[#10b981]">
+                  Room Selection
+                </div>
+                <div className="font-['Inter:Regular',sans-serif] text-[10px] text-[#8c8c8c]">
+                  Completed
+                </div>
+              </div>
+            </div>
+
+            {/* Connector */}
+            <div className="w-8 h-0.5 bg-[#10b981]" />
+
+            {/* Step 2 - Completed */}
+            <div className="flex flex-col items-center gap-2">
+              <div className="w-8 h-8 bg-[#10b981] rounded-full flex items-center justify-center text-white">
+                <CheckCircle2 className="w-5 h-5" />
+              </div>
+              <div className="text-center">
+                <div className="font-['Inter:SemiBold',sans-serif] text-[12px] text-[#10b981]">
+                  Guest Details
+                </div>
+                <div className="font-['Inter:Regular',sans-serif] text-[10px] text-[#8c8c8c]">
+                  Completed
+                </div>
+              </div>
+            </div>
+
+            {/* Connector */}
+            <div className="w-8 h-0.5 bg-[#10b981]" />
+
+            {/* Step 3 - Active */}
+            <div className="flex flex-col items-center gap-2">
+              <div className="w-8 h-8 bg-[#1abc9c] rounded-full flex items-center justify-center text-white font-['Inter:Bold',sans-serif] text-[14px]">
+                3
+              </div>
+              <div className="text-center">
+                <div className="font-['Inter:SemiBold',sans-serif] text-[12px] text-[#3b3b3b]">
+                  Payment
+                </div>
+                <div className="font-['Inter:Regular',sans-serif] text-[10px] text-[#8c8c8c]">
+                  Complete booking
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      {/* Desktop Header */}
+      <header className="hidden md:block bg-white border-b border-[#eaeaea] sticky top-0 z-50">
+        <div className="max-w-[1840px] mx-auto px-4 md:px-10">
           <div className="flex items-center justify-between h-18">
             {/* Logo */}
             <Link to="/" className="flex items-center gap-2">

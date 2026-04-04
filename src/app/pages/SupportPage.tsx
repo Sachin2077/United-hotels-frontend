@@ -29,21 +29,21 @@ function Navigation() {
 
           {/* Main Navigation */}
           <div className="flex items-center gap-8">
-            <Link to="/" className="text-[#3b3b3b] hover:text-[#1abc9c] transition-colors font-['Inter:Medium',sans-serif] text-[15px]">
-              Destinations
-            </Link>
-            <Link to="/listing" className="text-[#3b3b3b] hover:text-[#1abc9c] transition-colors font-['Inter:Medium',sans-serif] text-[15px]">
-              Hotels
-            </Link>
-            <Link to="/" className="text-[#3b3b3b] hover:text-[#1abc9c] transition-colors font-['Inter:Medium',sans-serif] text-[15px]">
-              Neighborhoods
-            </Link>
-            <Link to="/blog" className="text-[#3b3b3b] hover:text-[#1abc9c] transition-colors font-['Inter:Medium',sans-serif] text-[15px]">
-              Travel Guides
-            </Link>
-            <Link to="/support" className="text-[#1abc9c] transition-colors font-['Inter:SemiBold',sans-serif] text-[15px]">
-              Support
-            </Link>
+            <a href="/#home" className="text-[#3b3b3b] hover:text-[#1abc9c] transition-colors font-['Inter:Medium',sans-serif] text-[15px]">
+              Home
+            </a>
+            <a href="/#why-choose-united-hotels" className="text-[#3b3b3b] hover:text-[#1abc9c] transition-colors font-['Inter:Medium',sans-serif] text-[15px]">
+              Why Choose United Hotels
+            </a>
+            <a href="/#featured-hotels" className="text-[#3b3b3b] hover:text-[#1abc9c] transition-colors font-['Inter:Medium',sans-serif] text-[15px]">
+              Featured Hotels
+            </a>
+            <a href="/#quality" className="text-[#3b3b3b] hover:text-[#1abc9c] transition-colors font-['Inter:Medium',sans-serif] text-[15px]">
+              Quality
+            </a>
+            <a href="/#faqs" className="text-[#3b3b3b] hover:text-[#1abc9c] transition-colors font-['Inter:Medium',sans-serif] text-[15px]">
+              FAQ
+            </a>
           </div>
 
           {/* Right Actions */}

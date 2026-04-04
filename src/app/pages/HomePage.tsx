@@ -31,7 +31,7 @@ function HeroSection() {
   };
 
   return (
-    <div className="relative min-h-[600px] md:h-[827px] overflow-hidden">
+    <div id="home" className="relative min-h-[600px] md:h-[827px] overflow-hidden">
       {/* Background Image */}
       <div className="absolute inset-0">
         <img 

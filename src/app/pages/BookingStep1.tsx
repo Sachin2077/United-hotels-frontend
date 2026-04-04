@@ -53,6 +53,64 @@ export function BookingStep1() {
         <Navigation />
       </div>
 
+      {/* Progress Stepper - Mobile & Desktop */}
+      <div className="bg-white border-b border-[#eaeaea] md:hidden">
+        <div className="max-w-[1840px] mx-auto px-4 py-6">
+          <div className="flex items-center justify-center gap-4">
+            {/* Step 1 - Active */}
+            <div className="flex flex-col items-center gap-2">
+              <div className="w-8 h-8 bg-[#1abc9c] rounded-full flex items-center justify-center text-white font-['Inter:Bold',sans-serif] text-[14px]">
+                1
+              </div>
+              <div className="text-center">
+                <div className="font-['Inter:SemiBold',sans-serif] text-[12px] text-[#3b3b3b]">
+                  Room Selection
+                </div>
+                <div className="font-['Inter:Regular',sans-serif] text-[10px] text-[#8c8c8c]">
+                  Confirm your choice
+                </div>
+              </div>
+            </div>
+
+            {/* Connector */}
+            <div className="w-8 h-0.5 bg-[#eaeaea]" />
+
+            {/* Step 2 - Inactive */}
+            <div className="flex flex-col items-center gap-2">
+              <div className="w-8 h-8 bg-[#f3f4f6] rounded-full flex items-center justify-center text-[#8c8c8c] font-['Inter:Bold',sans-serif] text-[14px]">
+                2
+              </div>
+              <div className="text-center">
+                <div className="font-['Inter:SemiBold',sans-serif] text-[12px] text-[#8c8c8c]">
+                  Guest Details
+                </div>
+                <div className="font-['Inter:Regular',sans-serif] text-[10px] text-[#8c8c8c]">
+                  Enter your information
+                </div>
+              </div>
+            </div>
+
+            {/* Connector */}
+            <div className="w-8 h-0.5 bg-[#eaeaea]" />
+
+            {/* Step 3 - Inactive */}
+            <div className="flex flex-col items-center gap-2">
+              <div className="w-8 h-8 bg-[#f3f4f6] rounded-full flex items-center justify-center text-[#8c8c8c] font-['Inter:Bold',sans-serif] text-[14px]">
+                3
+              </div>
+              <div className="text-center">
+                <div className="font-['Inter:SemiBold',sans-serif] text-[12px] text-[#8c8c8c]">
+                  Payment
+                </div>
+                <div className="font-['Inter:Regular',sans-serif] text-[10px] text-[#8c8c8c]">
+                  Complete booking
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
       {/* Desktop Header */}
       <header className="hidden md:block bg-white border-b border-[#eaeaea] sticky top-0 z-50">
         <div className="max-w-[1840px] mx-auto px-4 md:px-10">
@@ -74,15 +132,21 @@ export function BookingStep1() {
 
             {/* Navigation Links - Hidden on mobile */}
             <div className="hidden md:flex items-center gap-8">
-              <Link to="/listing" className="text-[#3b3b3b] hover:text-[#1abc9c] transition-colors font-['Inter:Medium',sans-serif] text-[15px]">
-                Hotels
-              </Link>
-              <Link to="/blog" className="text-[#3b3b3b] hover:text-[#1abc9c] transition-colors font-['Inter:Medium',sans-serif] text-[15px]">
-                Travel Guide
-              </Link>
-              <Link to="/portal" className="text-[#3b3b3b] hover:text-[#1abc9c] transition-colors font-['Inter:Medium',sans-serif] text-[15px]">
-                My Bookings
-              </Link>
+              <a href="/#home" className="text-[#3b3b3b] hover:text-[#1abc9c] transition-colors font-['Inter:Medium',sans-serif] text-[15px]">
+                Home
+              </a>
+              <a href="/#why-choose-united-hotels" className="text-[#3b3b3b] hover:text-[#1abc9c] transition-colors font-['Inter:Medium',sans-serif] text-[15px]">
+                Why Choose United Hotels
+              </a>
+              <a href="/#featured-hotels" className="text-[#3b3b3b] hover:text-[#1abc9c] transition-colors font-['Inter:Medium',sans-serif] text-[15px]">
+                Featured Hotels
+              </a>
+              <a href="/#quality" className="text-[#3b3b3b] hover:text-[#1abc9c] transition-colors font-['Inter:Medium',sans-serif] text-[15px]">
+                Quality
+              </a>
+              <a href="/#faqs" className="text-[#3b3b3b] hover:text-[#1abc9c] transition-colors font-['Inter:Medium',sans-serif] text-[15px]">
+                FAQ
+              </a>
             </div>
 
             {/* Support - Hidden on mobile */}
@@ -97,6 +161,64 @@ export function BookingStep1() {
           </div>
         </div>
       </header>
+
+      {/* Progress Stepper - Desktop Only */}
+      <div className="hidden md:block bg-white border-b border-[#eaeaea]">
+        <div className="max-w-[1840px] mx-auto px-10 py-8">
+          <div className="flex items-center justify-center gap-8">
+            {/* Step 1 - Active */}
+            <div className="flex items-center gap-4">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 bg-[#1abc9c] rounded-full flex items-center justify-center text-white font-['Inter:Bold',sans-serif] text-[16px]">
+                  1
+                </div>
+                <div>
+                  <div className="font-['Poppins:SemiBold',sans-serif] text-[14px] text-[#3b3b3b]">
+                    Room Selection
+                  </div>
+                  <div className="font-['Inter:Regular',sans-serif] text-[12px] text-[#8c8c8c]">
+                    Confirm your choice
+                  </div>
+                </div>
+              </div>
+              <div className="w-16 h-0.5 bg-[#eaeaea]" />
+            </div>
+
+            {/* Step 2 - Inactive */}
+            <div className="flex items-center gap-4">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 bg-[#f3f4f6] rounded-full flex items-center justify-center text-[#8c8c8c] font-['Inter:Bold',sans-serif] text-[16px]">
+                  2
+                </div>
+                <div>
+                  <div className="font-['Poppins:SemiBold',sans-serif] text-[14px] text-[#8c8c8c]">
+                    Guest Details
+                  </div>
+                  <div className="font-['Inter:Regular',sans-serif] text-[12px] text-[#8c8c8c]">
+                    Enter your information
+                  </div>
+                </div>
+              </div>
+              <div className="w-16 h-0.5 bg-[#eaeaea]" />
+            </div>
+
+            {/* Step 3 - Inactive */}
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 bg-[#f3f4f6] rounded-full flex items-center justify-center text-[#8c8c8c] font-['Inter:Bold',sans-serif] text-[16px]">
+                3
+              </div>
+              <div>
+                <div className="font-['Poppins:SemiBold',sans-serif] text-[14px] text-[#8c8c8c]">
+                  Payment
+                </div>
+                <div className="font-['Inter:Regular',sans-serif] text-[12px] text-[#8c8c8c]">
+                  Complete booking
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
 
       {/* Progress Stepper - Hidden on mobile, simplified */}
       <div className="hidden md:block bg-white border-b border-[#eaeaea]">
