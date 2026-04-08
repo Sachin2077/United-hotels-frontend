@@ -31,7 +31,9 @@ interface Hotel {
   savings: number;
   badge?: string;
   amenities: string[];
-  neighborhood: string;
+  country: string;
+  city: string;
+  state: string;
 }
 
 // Transform mockData hotels to match component interface
@@ -56,7 +58,12 @@ const mockHotels: Hotel[] = hotels.map((hotel) => {
     savings,
     badge: savings > 0 ? `Save $${savings}` : undefined,
     amenities: hotel.amenities,
-    neighborhood: hotel.district,
+    country: hotel.location.split(",").pop()?.trim() || "Turkey",
+    city:
+      hotel.address.includes("Istanbul") || hotel.address.includes("İstanbul")
+        ? "Istanbul"
+        : hotel.location.split(",")[0]?.trim() || "Unknown",
+    state: hotel.district,
   };
 });
 
@@ -64,9 +71,7 @@ export function ListingPageNew() {
   const [priceRange, setPriceRange] = useState<[number, number]>([0, 200]);
   const [selectedStars, setSelectedStars] = useState<number[]>([]);
   const [selectedAmenities, setSelectedAmenities] = useState<string[]>([]);
-  const [selectedNeighborhoods, setSelectedNeighborhoods] = useState<string[]>(
-    [],
-  );
+  const [selectedCountries, setSelectedCountries] = useState<string[]>([]);
   const [sortBy, setSortBy] = useState<string>("recommended");
   const [searchTerm, setSearchTerm] = useState("Turkey");
   const [showFilters, setShowFilters] = useState(true);
@@ -83,13 +88,11 @@ export function ListingPageNew() {
       selectedAmenities.every((amenity) =>
         hotel.amenities.some((a) => a.includes(amenity)),
       );
-    const matchesNeighborhood =
-      selectedNeighborhoods.length === 0 ||
-      selectedNeighborhoods.includes(hotel.neighborhood);
+    const matchesCountry =
+      selectedCountries.length === 0 ||
+      selectedCountries.includes(hotel.country);
 
-    return (
-      matchesPrice && matchesStars && matchesAmenities && matchesNeighborhood
-    );
+    return matchesPrice && matchesStars && matchesAmenities && matchesCountry;
   });
 
   // Sort hotels
@@ -120,11 +123,11 @@ export function ListingPageNew() {
     );
   };
 
-  const toggleNeighborhood = (neighborhood: string) => {
-    setSelectedNeighborhoods((prev) =>
-      prev.includes(neighborhood)
-        ? prev.filter((n) => n !== neighborhood)
-        : [...prev, neighborhood],
+  const toggleCountry = (country: string) => {
+    setSelectedCountries((prev) =>
+      prev.includes(country)
+        ? prev.filter((c) => c !== country)
+        : [...prev, country],
     );
   };
 
@@ -132,15 +135,36 @@ export function ListingPageNew() {
     setPriceRange([0, 200]);
     setSelectedStars([]);
     setSelectedAmenities([]);
-    setSelectedNeighborhoods([]);
+    setSelectedCountries([]);
   };
 
   const hasActiveFilters =
     selectedStars.length > 0 ||
     selectedAmenities.length > 0 ||
-    selectedNeighborhoods.length > 0 ||
+    selectedCountries.length > 0 ||
     priceRange[0] > 0 ||
     priceRange[1] < 200;
+
+  const countryOptions = mockHotels.reduce<
+    { country: string; cities: string[]; states: string[] }[]
+  >((acc, hotel) => {
+    const existing = acc.find((item) => item.country === hotel.country);
+    if (existing) {
+      if (!existing.cities.includes(hotel.city)) {
+        existing.cities.push(hotel.city);
+      }
+      if (!existing.states.includes(hotel.state)) {
+        existing.states.push(hotel.state);
+      }
+      return acc;
+    }
+    acc.push({
+      country: hotel.country,
+      cities: [hotel.city],
+      states: [hotel.state],
+    });
+    return acc;
+  }, []);
 
   return (
     <div className="bg-[#fafafa] min-h-screen">
@@ -187,7 +211,7 @@ export function ListingPageNew() {
               <span className="bg-[#1abc9c] text-white text-[10px] font-bold px-2 py-0.5 rounded-full">
                 {selectedStars.length +
                   selectedAmenities.length +
-                  selectedNeighborhoods.length +
+                  selectedCountries.length +
                   (priceRange[0] !== 0 || priceRange[1] !== 200 ? 1 : 0)}
               </span>
             )}
@@ -325,30 +349,38 @@ export function ListingPageNew() {
               </div>
             </div>
 
-            {/* Neighborhoods Filter */}
+            {/* Country Filter */}
             <div className="bg-white rounded-xl p-6 border border-[#eaeaea]">
               <div className="flex items-center justify-between mb-4">
                 <h3 className="font-['Inter:Bold',sans-serif] text-[13px] text-[#3b3b3b] uppercase tracking-wide">
-                  Neighborhoods
+                  Country
                 </h3>
                 <ChevronUp className="w-4 h-4 text-[#8c8c8c]" />
               </div>
 
               <div className="space-y-3">
-                {["Fatih", "Beyoğlu"].map((neighborhood) => (
+                {countryOptions.map((item) => (
                   <label
-                    key={neighborhood}
+                    key={item.country}
                     className="flex items-center gap-3 cursor-pointer group hover:bg-[#fafafa] p-2 -ml-2 rounded-lg transition-all"
                   >
                     <input
                       type="checkbox"
-                      checked={selectedNeighborhoods.includes(neighborhood)}
-                      onChange={() => toggleNeighborhood(neighborhood)}
+                      checked={selectedCountries.includes(item.country)}
+                      onChange={() => toggleCountry(item.country)}
                       className="w-5 h-5 accent-[#1abc9c] cursor-pointer rounded border-2 border-[#1abc9c]/30 bg-white checked:bg-[#1abc9c] checked:border-[#1abc9c] focus:ring-2 focus:ring-[#1abc9c]/20 transition-all"
                     />
-                    <span className="font-['Inter:Regular',sans-serif] text-[14px] text-[#3b3b3b] group-hover:text-[#1abc9c] transition-colors">
-                      {neighborhood}
-                    </span>
+                    <div>
+                      <div className="font-['Inter:SemiBold',sans-serif] text-[14px] text-[#3b3b3b] group-hover:text-[#1abc9c] transition-colors">
+                        {item.country}
+                      </div>
+                      <div className="font-['Inter:Regular',sans-serif] text-[12px] text-[#8c8c8c]">
+                        City: {item.cities.join(", ")}
+                      </div>
+                      <div className="font-['Inter:Regular',sans-serif] text-[12px] text-[#8c8c8c]">
+                        State: {item.states.join(", ")}
+                      </div>
+                    </div>
                   </label>
                 ))}
               </div>
@@ -548,27 +580,35 @@ export function ListingPageNew() {
                   </div>
                 </div>
 
-                {/* Neighborhoods Filter */}
+                {/* Country Filter */}
                 <div className="bg-white rounded-xl p-4 border border-[#eaeaea]">
                   <h3 className="font-['Inter:Bold',sans-serif] text-[13px] text-[#3b3b3b] uppercase tracking-wide mb-4">
-                    Neighborhoods
+                    Country
                   </h3>
 
                   <div className="space-y-3">
-                    {["Fatih", "Beyoğlu"].map((neighborhood) => (
+                    {countryOptions.map((item) => (
                       <label
-                        key={neighborhood}
+                        key={item.country}
                         className="flex items-center gap-3 cursor-pointer group hover:bg-[#fafafa] p-2 -ml-2 rounded-lg transition-all min-h-[44px]"
                       >
                         <input
                           type="checkbox"
-                          checked={selectedNeighborhoods.includes(neighborhood)}
-                          onChange={() => toggleNeighborhood(neighborhood)}
+                          checked={selectedCountries.includes(item.country)}
+                          onChange={() => toggleCountry(item.country)}
                           className="w-5 h-5 accent-[#1abc9c] cursor-pointer rounded border-2 border-[#1abc9c]/30 bg-white checked:bg-[#1abc9c] checked:border-[#1abc9c] focus:ring-2 focus:ring-[#1abc9c]/20 transition-all"
                         />
-                        <span className="font-['Inter:Regular',sans-serif] text-[14px] text-[#3b3b3b] group-hover:text-[#1abc9c] transition-colors">
-                          {neighborhood}
-                        </span>
+                        <div>
+                          <div className="font-['Inter:SemiBold',sans-serif] text-[14px] text-[#3b3b3b] group-hover:text-[#1abc9c] transition-colors">
+                            {item.country}
+                          </div>
+                          <div className="font-['Inter:Regular',sans-serif] text-[12px] text-[#8c8c8c]">
+                            City: {item.cities.join(", ")}
+                          </div>
+                          <div className="font-['Inter:Regular',sans-serif] text-[12px] text-[#8c8c8c]">
+                            State: {item.states.join(", ")}
+                          </div>
+                        </div>
                       </label>
                     ))}
                   </div>
