@@ -4,8 +4,8 @@ const imgRectangle10 = "/figma-assets/2e73560823491cb7aae2b44b94830399bada8384.p
 function Group() {
   return (
     <div className="absolute contents left-[432px] not-italic text-[#fafafa] text-center top-[259px]">
-      <p className="-translate-x-1/2 absolute font-['Poppins:Bold',sans-serif] leading-[72px] left-[960.5px] text-[64px] top-[259px] w-[1057px]">{` Hotels in Istanbul Direct Rates No Hidden Fees`}</p>
-      <p className="-translate-x-1/2 absolute font-['Inter:Regular',sans-serif] font-normal leading-[28.8px] left-[960.5px] text-[20px] top-[411px] w-[737px]">Handpicked affordable hotels in the best neighborhoods of Istanbul. Verified. Transparent. Local support.</p>
+      <p className="-translate-x-1/2 absolute font-['Poppins:Bold',sans-serif] leading-[72px] left-[960.5px] text-[64px] top-[259px] w-[1057px]">{` Hotels in Turkey Direct Rates No Hidden Fees`}</p>
+      <p className="-translate-x-1/2 absolute font-['Inter:Regular',sans-serif] font-normal leading-[28.8px] left-[960.5px] text-[20px] top-[411px] w-[737px]">Handpicked affordable hotels in the best neighborhoods of Turkey. Verified. Transparent. Local support.</p>
     </div>
   );
 }
@@ -22,7 +22,7 @@ function TextInput() {
   return (
     <div className="absolute bg-[#fafafa] h-[49px] left-0 rounded-[8px] top-0 w-[312px]" data-name="Text Input">
       <div className="content-stretch flex items-center overflow-clip pl-[40px] pr-[16px] py-[12px] relative rounded-[inherit] size-full">
-        <p className="font-['Inter:Regular',sans-serif] font-normal leading-[24px] not-italic relative shrink-0 text-[#0a0a0a] text-[16px] whitespace-nowrap">Istanbul, Turkey</p>
+        <p className="font-['Inter:Regular',sans-serif] font-normal leading-[24px] not-italic relative shrink-0 text-[#0a0a0a] text-[16px] whitespace-nowrap">Turkey</p>
       </div>
       <div aria-hidden="true" className="absolute border-[#eaeaea] border-[0.727px] border-solid inset-0 pointer-events-none rounded-[8px]" />
     </div>

@@ -1,28 +1,43 @@
-import { useState, useEffect } from 'react';
-import { Link, useNavigate } from 'react-router';
-import { 
-  CreditCard, Lock, ChevronLeft, Calendar, Clock, Users, 
-  Shield, CheckCircle2, AlertCircle, MapPin, Bed, TrendingDown,
-  Building2, Info, Star, Mail, Phone, User
-} from 'lucide-react';
-import { useBooking } from '../context/BookingContext';
-import svgPaths from '../../imports/svg-nnzqmx1xjq';
-import { Navigation } from '../components/Navigation';
+import { useState, useEffect } from "react";
+import { Link, useNavigate } from "react-router";
+import {
+  CreditCard,
+  Lock,
+  ChevronLeft,
+  Calendar,
+  Clock,
+  Users,
+  Shield,
+  CheckCircle2,
+  AlertCircle,
+  MapPin,
+  Bed,
+  TrendingDown,
+  Building2,
+  Info,
+  Star,
+  Mail,
+  Phone,
+  User,
+} from "lucide-react";
+import { useBooking } from "../context/BookingContext";
+import svgPaths from "../../imports/svg-nnzqmx1xjq";
+import { Navigation } from "../components/Navigation";
 
 export function BookingStep3() {
   const navigate = useNavigate();
   const { booking, calculateNights } = useBooking();
-  const [paymentMethod, setPaymentMethod] = useState('card');
+  const [paymentMethod, setPaymentMethod] = useState("card");
   const [isProcessing, setIsProcessing] = useState(false);
-  const [cardNumber, setCardNumber] = useState('');
-  const [cardName, setCardName] = useState('');
-  const [expiry, setExpiry] = useState('');
-  const [cvv, setCvv] = useState('');
+  const [cardNumber, setCardNumber] = useState("");
+  const [cardName, setCardName] = useState("");
+  const [expiry, setExpiry] = useState("");
+  const [cvv, setCvv] = useState("");
 
   // Handle missing booking data
   useEffect(() => {
     if (!booking.hotel || !booking.room || !booking.guestDetails) {
-      navigate('/listing');
+      navigate("/listing");
     }
   }, [booking.hotel, booking.room, booking.guestDetails, navigate]);
 
@@ -36,7 +51,7 @@ export function BookingStep3() {
   const taxes = Math.round(basePrice * 0.1);
   const serviceFee = 5;
   const total = basePrice + taxes + serviceFee;
-  
+
   // Calculate OTA comparison
   const otaPrice = Math.round(basePrice * 1.35);
   const savings = otaPrice - basePrice;
@@ -48,30 +63,33 @@ export function BookingStep3() {
     // Simulate payment processing
     setTimeout(() => {
       setIsProcessing(false);
-      navigate('/booking/confirmation');
+      navigate("/booking/confirmation");
     }, 2000);
   };
 
   const formatDate = (dateString: string) => {
-    if (!dateString) return '';
+    if (!dateString) return "";
     const date = new Date(dateString);
-    return date.toLocaleDateString('en-US', { 
-      weekday: 'short',
-      month: 'short', 
-      day: 'numeric',
-      year: 'numeric'
+    return date.toLocaleDateString("en-US", {
+      weekday: "short",
+      month: "short",
+      day: "numeric",
+      year: "numeric",
     });
   };
 
   // Format card number with spaces
   const handleCardNumberChange = (value: string) => {
-    const formatted = value.replace(/\s/g, '').replace(/(\d{4})/g, '$1 ').trim();
+    const formatted = value
+      .replace(/\s/g, "")
+      .replace(/(\d{4})/g, "$1 ")
+      .trim();
     setCardNumber(formatted.slice(0, 19));
   };
 
   // Format expiry date
   const handleExpiryChange = (value: string) => {
-    const formatted = value.replace(/\D/g, '').replace(/(\d{2})(\d)/, '$1/$2');
+    const formatted = value.replace(/\D/g, "").replace(/(\d{2})(\d)/, "$1/$2");
     setExpiry(formatted.slice(0, 5));
   };
 
@@ -89,11 +107,22 @@ export function BookingStep3() {
             {/* Logo */}
             <Link to="/" className="flex items-center gap-2">
               <div className="h-[22px] w-[24px] md:h-[26px] md:w-[28px]">
-                <svg className="block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 28 26">
+                <svg
+                  className="block size-full"
+                  fill="none"
+                  preserveAspectRatio="none"
+                  viewBox="0 0 28 26"
+                >
                   <mask fill="white" id="path-1-inside-1_20_512">
                     <path d={svgPaths.p32095b00} />
                   </mask>
-                  <path d={svgPaths.p32095b00} fill="#1ABC9C" mask="url(#path-1-inside-1_20_512)" stroke="#1ABC9C" strokeWidth="0.4" />
+                  <path
+                    d={svgPaths.p32095b00}
+                    fill="#1ABC9C"
+                    mask="url(#path-1-inside-1_20_512)"
+                    stroke="#1ABC9C"
+                    strokeWidth="0.4"
+                  />
                 </svg>
               </div>
               <span className="font-['Poppins:SemiBold',sans-serif] text-[16px] md:text-[20px] text-[#1abc9c]">
@@ -103,19 +132,34 @@ export function BookingStep3() {
 
             {/* Navigation Links - Hidden on mobile */}
             <div className="hidden md:flex items-center gap-8">
-              <a href="/#home" className="text-[#3b3b3b] hover:text-[#1abc9c] transition-colors font-['Inter:Medium',sans-serif] text-[15px]">
+              <a
+                href="/#home"
+                className="text-[#3b3b3b] hover:text-[#1abc9c] transition-colors font-['Inter:Medium',sans-serif] text-[15px]"
+              >
                 Home
               </a>
-              <a href="/#why-choose-united-hotels" className="text-[#3b3b3b] hover:text-[#1abc9c] transition-colors font-['Inter:Medium',sans-serif] text-[15px]">
+              <a
+                href="/#why-choose-united-hotels"
+                className="text-[#3b3b3b] hover:text-[#1abc9c] transition-colors font-['Inter:Medium',sans-serif] text-[15px]"
+              >
                 Why Choose United Hotels
               </a>
-              <a href="/#featured-hotels" className="text-[#3b3b3b] hover:text-[#1abc9c] transition-colors font-['Inter:Medium',sans-serif] text-[15px]">
+              <a
+                href="/#featured-hotels"
+                className="text-[#3b3b3b] hover:text-[#1abc9c] transition-colors font-['Inter:Medium',sans-serif] text-[15px]"
+              >
                 Featured Hotels
               </a>
-              <a href="/#quality" className="text-[#3b3b3b] hover:text-[#1abc9c] transition-colors font-['Inter:Medium',sans-serif] text-[15px]">
+              <a
+                href="/#quality"
+                className="text-[#3b3b3b] hover:text-[#1abc9c] transition-colors font-['Inter:Medium',sans-serif] text-[15px]"
+              >
                 Quality
               </a>
-              <a href="/#faqs" className="text-[#3b3b3b] hover:text-[#1abc9c] transition-colors font-['Inter:Medium',sans-serif] text-[15px]">
+              <a
+                href="/#faqs"
+                className="text-[#3b3b3b] hover:text-[#1abc9c] transition-colors font-['Inter:Medium',sans-serif] text-[15px]"
+              >
                 FAQ
               </a>
             </div>
@@ -125,7 +169,10 @@ export function BookingStep3() {
               <span className="font-['Inter:Regular',sans-serif] text-[14px] text-[#8c8c8c]">
                 Need help?
               </span>
-              <Link to="/support" className="font-['Inter:SemiBold',sans-serif] text-[14px] text-[#1abc9c] hover:text-[#16a085] transition-colors">
+              <Link
+                to="/support"
+                className="font-['Inter:SemiBold',sans-serif] text-[14px] text-[#1abc9c] hover:text-[#16a085] transition-colors"
+              >
                 Contact Support
               </Link>
             </div>
@@ -254,11 +301,22 @@ export function BookingStep3() {
             {/* Logo */}
             <Link to="/" className="flex items-center gap-2">
               <div className="h-[26px] w-[28px]">
-                <svg className="block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 28 26">
+                <svg
+                  className="block size-full"
+                  fill="none"
+                  preserveAspectRatio="none"
+                  viewBox="0 0 28 26"
+                >
                   <mask fill="white" id="path-1-inside-1_20_512">
                     <path d={svgPaths.p32095b00} />
                   </mask>
-                  <path d={svgPaths.p32095b00} fill="#1ABC9C" mask="url(#path-1-inside-1_20_512)" stroke="#1ABC9C" strokeWidth="0.4" />
+                  <path
+                    d={svgPaths.p32095b00}
+                    fill="#1ABC9C"
+                    mask="url(#path-1-inside-1_20_512)"
+                    stroke="#1ABC9C"
+                    strokeWidth="0.4"
+                  />
                 </svg>
               </div>
               <span className="font-['Poppins:SemiBold',sans-serif] text-[20px] text-[#1abc9c]">
@@ -268,13 +326,22 @@ export function BookingStep3() {
 
             {/* Navigation Links */}
             <div className="flex items-center gap-8">
-              <Link to="/listing" className="text-[#3b3b3b] hover:text-[#1abc9c] transition-colors font-['Inter:Medium',sans-serif] text-[15px]">
+              <Link
+                to="/listing"
+                className="text-[#3b3b3b] hover:text-[#1abc9c] transition-colors font-['Inter:Medium',sans-serif] text-[15px]"
+              >
                 Hotels
               </Link>
-              <Link to="/blog" className="text-[#3b3b3b] hover:text-[#1abc9c] transition-colors font-['Inter:Medium',sans-serif] text-[15px]">
+              <Link
+                to="/blog"
+                className="text-[#3b3b3b] hover:text-[#1abc9c] transition-colors font-['Inter:Medium',sans-serif] text-[15px]"
+              >
                 Travel Guide
               </Link>
-              <Link to="/portal" className="text-[#3b3b3b] hover:text-[#1abc9c] transition-colors font-['Inter:Medium',sans-serif] text-[15px]">
+              <Link
+                to="/portal"
+                className="text-[#3b3b3b] hover:text-[#1abc9c] transition-colors font-['Inter:Medium',sans-serif] text-[15px]"
+              >
                 My Bookings
               </Link>
             </div>
@@ -284,7 +351,10 @@ export function BookingStep3() {
               <span className="font-['Inter:Regular',sans-serif] text-[14px] text-[#8c8c8c]">
                 Need help?
               </span>
-              <Link to="/support" className="font-['Inter:SemiBold',sans-serif] text-[14px] text-[#1abc9c] hover:text-[#16a085] transition-colors">
+              <Link
+                to="/support"
+                className="font-['Inter:SemiBold',sans-serif] text-[14px] text-[#1abc9c] hover:text-[#16a085] transition-colors"
+              >
                 Contact Support
               </Link>
             </div>
@@ -352,7 +422,7 @@ export function BookingStep3() {
 
       <main className="max-w-[1840px] mx-auto px-4 md:px-10 py-10">
         {/* Back Button */}
-        <Link 
+        <Link
           to="/booking/step2"
           className="inline-flex items-center gap-2 text-[#1abc9c] hover:text-[#16a085] transition-colors font-['Inter:SemiBold',sans-serif] text-[15px] mb-6"
         >
@@ -383,8 +453,8 @@ export function BookingStep3() {
 
               {/* Hotel Info */}
               <div className="flex gap-6 mb-6 pb-6 border-b border-[#eaeaea]">
-                <img 
-                  src={booking.hotel.image} 
+                <img
+                  src={booking.hotel.image}
                   alt={booking.hotel.name}
                   className="w-28 h-28 rounded-xl object-cover flex-shrink-0"
                 />
@@ -409,7 +479,10 @@ export function BookingStep3() {
                 {/* Rating */}
                 <div className="flex items-start gap-1">
                   {[...Array(4)].map((_, i) => (
-                    <Star key={i} className="w-4 h-4 fill-[#FFA500] text-[#FFA500]" />
+                    <Star
+                      key={i}
+                      className="w-4 h-4 fill-[#FFA500] text-[#FFA500]"
+                    />
                   ))}
                   <Star className="w-4 h-4 text-[#e5e7eb]" />
                 </div>
@@ -460,7 +533,8 @@ export function BookingStep3() {
                   <div className="flex items-center gap-2">
                     <User className="w-4 h-4 text-[#6b7280]" />
                     <span className="font-['Inter:SemiBold',sans-serif] text-[15px] text-[#3b3b3b]">
-                      {booking.guestDetails.firstName} {booking.guestDetails.lastName}
+                      {booking.guestDetails.firstName}{" "}
+                      {booking.guestDetails.lastName}
                     </span>
                   </div>
                   <div className="flex items-center gap-2">
@@ -493,16 +567,18 @@ export function BookingStep3() {
 
                 <div className="space-y-3 mb-6">
                   {/* Credit Card Option */}
-                  <label className={`flex items-center gap-4 p-5 border-2 rounded-xl cursor-pointer transition-all ${
-                    paymentMethod === 'card' 
-                      ? 'border-[#1abc9c] bg-[#1abc9c]/5' 
-                      : 'border-[#eaeaea] hover:border-[#1abc9c]/30'
-                  }`}>
+                  <label
+                    className={`flex items-center gap-4 p-5 border-2 rounded-xl cursor-pointer transition-all ${
+                      paymentMethod === "card"
+                        ? "border-[#1abc9c] bg-[#1abc9c]/5"
+                        : "border-[#eaeaea] hover:border-[#1abc9c]/30"
+                    }`}
+                  >
                     <input
                       type="radio"
                       name="payment"
                       value="card"
-                      checked={paymentMethod === 'card'}
+                      checked={paymentMethod === "card"}
                       onChange={(e) => setPaymentMethod(e.target.value)}
                       className="w-5 h-5 accent-[#1abc9c]"
                     />
@@ -517,22 +593,24 @@ export function BookingStep3() {
                         Visa, Mastercard, American Express
                       </div>
                     </div>
-                    {paymentMethod === 'card' && (
+                    {paymentMethod === "card" && (
                       <CheckCircle2 className="w-5 h-5 text-[#1abc9c]" />
                     )}
                   </label>
 
                   {/* Pay at Hotel Option */}
-                  <label className={`flex items-center gap-4 p-5 border-2 rounded-xl cursor-pointer transition-all ${
-                    paymentMethod === 'hotel' 
-                      ? 'border-[#1abc9c] bg-[#1abc9c]/5' 
-                      : 'border-[#eaeaea] hover:border-[#1abc9c]/30'
-                  }`}>
+                  <label
+                    className={`flex items-center gap-4 p-5 border-2 rounded-xl cursor-pointer transition-all ${
+                      paymentMethod === "hotel"
+                        ? "border-[#1abc9c] bg-[#1abc9c]/5"
+                        : "border-[#eaeaea] hover:border-[#1abc9c]/30"
+                    }`}
+                  >
                     <input
                       type="radio"
                       name="payment"
                       value="hotel"
-                      checked={paymentMethod === 'hotel'}
+                      checked={paymentMethod === "hotel"}
                       onChange={(e) => setPaymentMethod(e.target.value)}
                       className="w-5 h-5 accent-[#1abc9c]"
                     />
@@ -547,14 +625,14 @@ export function BookingStep3() {
                         Pay when you check-in
                       </div>
                     </div>
-                    {paymentMethod === 'hotel' && (
+                    {paymentMethod === "hotel" && (
                       <CheckCircle2 className="w-5 h-5 text-[#1abc9c]" />
                     )}
                   </label>
                 </div>
 
                 {/* Card Details Form */}
-                {paymentMethod === 'card' && (
+                {paymentMethod === "card" && (
                   <div className="space-y-5 pt-6 border-t border-[#eaeaea]">
                     <div>
                       <label className="font-['Inter:Medium',sans-serif] text-[14px] text-[#3b3b3b] mb-2 block">
@@ -568,7 +646,9 @@ export function BookingStep3() {
                           type="text"
                           placeholder="1234 5678 9012 3456"
                           value={cardNumber}
-                          onChange={(e) => handleCardNumberChange(e.target.value)}
+                          onChange={(e) =>
+                            handleCardNumberChange(e.target.value)
+                          }
                           className="w-full pl-12 pr-4 py-3.5 border border-[#eaeaea] rounded-xl font-['Inter:Regular',sans-serif] text-[15px] focus:outline-none focus:border-[#1abc9c] focus:ring-2 focus:ring-[#1abc9c]/10 transition-all"
                         />
                         {/* Card Brand Icons */}
@@ -591,7 +671,9 @@ export function BookingStep3() {
                         type="text"
                         placeholder="JOHN DOE"
                         value={cardName}
-                        onChange={(e) => setCardName(e.target.value.toUpperCase())}
+                        onChange={(e) =>
+                          setCardName(e.target.value.toUpperCase())
+                        }
                         className="w-full px-4 py-3.5 border border-[#eaeaea] rounded-xl font-['Inter:Regular',sans-serif] text-[15px] focus:outline-none focus:border-[#1abc9c] focus:ring-2 focus:ring-[#1abc9c]/10 transition-all"
                       />
                     </div>
@@ -624,7 +706,11 @@ export function BookingStep3() {
                           type="text"
                           placeholder="123"
                           value={cvv}
-                          onChange={(e) => setCvv(e.target.value.replace(/\D/g, '').slice(0, 3))}
+                          onChange={(e) =>
+                            setCvv(
+                              e.target.value.replace(/\D/g, "").slice(0, 3),
+                            )
+                          }
                           maxLength={3}
                           className="w-full px-4 py-3.5 border border-[#eaeaea] rounded-xl font-['Inter:Regular',sans-serif] text-[15px] focus:outline-none focus:border-[#1abc9c] focus:ring-2 focus:ring-[#1abc9c]/10 transition-all"
                         />
@@ -645,7 +731,9 @@ export function BookingStep3() {
                       Secure Payment Processing
                     </h4>
                     <p className="font-['Inter:Regular',sans-serif] text-[15px] text-[#065f46] leading-[24px] mb-3">
-                      Your payment information is encrypted using industry-standard SSL technology. We never store your card details on our servers.
+                      Your payment information is encrypted using
+                      industry-standard SSL technology. We never store your card
+                      details on our servers.
                     </p>
                     <div className="flex items-center gap-4 flex-wrap">
                       <div className="flex items-center gap-2">
@@ -681,7 +769,8 @@ export function BookingStep3() {
                   <div className="flex justify-between items-start">
                     <div>
                       <div className="font-['Inter:Regular',sans-serif] text-[15px] text-[#3b3b3b]">
-                        ${booking.room.price} × {nights} {nights === 1 ? 'night' : 'nights'}
+                        ${booking.room.price} × {nights}{" "}
+                        {nights === 1 ? "night" : "nights"}
                       </div>
                     </div>
                     <div className="font-['Inter:SemiBold',sans-serif] text-[16px] text-[#3b3b3b]">
@@ -694,7 +783,10 @@ export function BookingStep3() {
                       <span className="font-['Inter:Regular',sans-serif] text-[15px] text-[#3b3b3b]">
                         Taxes & fees
                       </span>
-                      <button type="button" className="text-[#8c8c8c] hover:text-[#1abc9c]">
+                      <button
+                        type="button"
+                        className="text-[#8c8c8c] hover:text-[#1abc9c]"
+                      >
                         <Info className="w-4 h-4" />
                       </button>
                     </div>
@@ -728,7 +820,7 @@ export function BookingStep3() {
 
                 {/* Total */}
                 <div className="h-px bg-[#eaeaea] mb-6" />
-                
+
                 <div className="flex justify-between items-center mb-8">
                   <span className="font-['Poppins:Bold',sans-serif] text-[20px] text-[#3b3b3b]">
                     Total Amount
@@ -738,7 +830,7 @@ export function BookingStep3() {
                       ${total}
                     </div>
                     <div className="font-['Inter:Regular',sans-serif] text-[13px] text-[#8c8c8c] mt-1">
-                      for {nights} {nights === 1 ? 'night' : 'nights'}
+                      for {nights} {nights === 1 ? "night" : "nights"}
                     </div>
                   </div>
                 </div>
@@ -749,7 +841,7 @@ export function BookingStep3() {
                   onClick={handlePayment}
                   disabled={isProcessing}
                   className={`w-full bg-[#1abc9c] text-white py-4 rounded-xl hover:bg-[#16a085] transition-all font-['Inter:Bold',sans-serif] text-[16px] mb-4 relative overflow-hidden group ${
-                    isProcessing ? 'opacity-70 cursor-not-allowed' : ''
+                    isProcessing ? "opacity-70 cursor-not-allowed" : ""
                   }`}
                 >
                   {isProcessing ? (
@@ -760,7 +852,9 @@ export function BookingStep3() {
                   ) : (
                     <>
                       <span className="relative z-10">
-                        {paymentMethod === 'hotel' ? 'Confirm Booking' : `Pay $${total} Now`}
+                        {paymentMethod === "hotel"
+                          ? "Confirm Booking"
+                          : `Pay $${total} Now`}
                       </span>
                       <div className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 bg-gradient-to-r from-transparent via-white/20 to-transparent" />
                     </>
@@ -768,10 +862,17 @@ export function BookingStep3() {
                 </button>
 
                 <p className="font-['Inter:Regular',sans-serif] text-[12px] text-[#8c8c8c] text-center leading-[18px]">
-                  By completing this booking, you agree to our{' '}
-                  <Link to="/terms" className="text-[#1abc9c] hover:underline">terms and conditions</Link>
-                  {' '}and{' '}
-                  <Link to="/privacy" className="text-[#1abc9c] hover:underline">privacy policy</Link>
+                  By completing this booking, you agree to our{" "}
+                  <Link to="/terms" className="text-[#1abc9c] hover:underline">
+                    terms and conditions
+                  </Link>{" "}
+                  and{" "}
+                  <Link
+                    to="/privacy"
+                    className="text-[#1abc9c] hover:underline"
+                  >
+                    privacy policy
+                  </Link>
                 </p>
               </div>
 
@@ -786,7 +887,7 @@ export function BookingStep3() {
                       Instant confirmation
                     </span>
                   </div>
-                  
+
                   <div className="flex items-center gap-3">
                     <div className="w-8 h-8 bg-[#10b981]/10 rounded-lg flex items-center justify-center">
                       <Shield className="w-5 h-5 text-[#10b981]" />
@@ -795,7 +896,7 @@ export function BookingStep3() {
                       Free cancellation
                     </span>
                   </div>
-                  
+
                   <div className="flex items-center gap-3">
                     <div className="w-8 h-8 bg-[#10b981]/10 rounded-lg flex items-center justify-center">
                       <Lock className="w-5 h-5 text-[#10b981]" />

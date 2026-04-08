@@ -11,7 +11,7 @@ const mockHotels = [
     name: 'Grand Palace Hotel',
     image: 'https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=800&auto=format&fit=crop',
     stars: 5,
-    city: 'Istanbul - Sultanahmet',
+    city: 'Turkey - Sultanahmet',
     roomCount: 48,
     occupancy: 78,
     status: 'active'
@@ -21,7 +21,7 @@ const mockHotels = [
     name: 'Bosphorus View Hotel',
     image: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800&auto=format&fit=crop',
     stars: 4,
-    city: 'Istanbul - Beşiktaş',
+    city: 'Turkey - Beşiktaş',
     roomCount: 32,
     occupancy: 65,
     status: 'active'
@@ -31,7 +31,7 @@ const mockHotels = [
     name: 'Sultanahmet Inn',
     image: 'https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=800&auto=format&fit=crop',
     stars: 3,
-    city: 'Istanbul - Sultanahmet',
+    city: 'Turkey - Sultanahmet',
     roomCount: 24,
     occupancy: 82,
     status: 'active'

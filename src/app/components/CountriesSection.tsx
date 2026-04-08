@@ -15,7 +15,7 @@ import {
 // Group hotels by location
 function groupHotelsByLocation() {
   const grouped: { [key: string]: any[] } = {};
-  hotels.forEach(hotel => {
+  hotels.forEach((hotel) => {
     if (!grouped[hotel.location]) {
       grouped[hotel.location] = [];
     }
@@ -55,7 +55,7 @@ function HotelCard({ hotel }: HotelCardProps) {
               </span>
             </div>
             <span className="font-['Inter:Bold',sans-serif] text-[14px] text-[#1abc9c]">
-              ${hotel.rooms[0]?.directPrice || 'N/A'}/night
+              ${hotel.rooms[0]?.directPrice || "N/A"}/night
             </span>
           </div>
         </div>
@@ -121,7 +121,7 @@ export function CountriesSection() {
           <div className="bg-white border border-[#e5e7eb] rounded-2xl p-8 hover:shadow-xl transition-shadow duration-300">
             <div className="flex items-center justify-between mb-6">
               <h2 className="font-['Poppins:Bold',sans-serif] text-[32px] text-[#3b3b3b]">
-                Istanbul Hotels
+                Turkey Hotels
               </h2>
               <div className="flex items-center gap-2 text-[#1abc9c]">
                 <Building2 className="w-6 h-6" />
@@ -130,9 +130,15 @@ export function CountriesSection() {
                 </span>
               </div>
             </div>
-            {Object.entries(groupHotelsByLocation()).map(([location, locationHotels]) => (
-              <LocationSection key={location} location={location} locationHotels={locationHotels} />
-            ))}
+            {Object.entries(groupHotelsByLocation()).map(
+              ([location, locationHotels]) => (
+                <LocationSection
+                  key={location}
+                  location={location}
+                  locationHotels={locationHotels}
+                />
+              ),
+            )}
           </div>
         </div>
 

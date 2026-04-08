@@ -16,7 +16,7 @@ function Heading2() {
 function Paragraph() {
   return (
     <div className="h-[76.491px] relative shrink-0 w-full" data-name="Paragraph">
-      <p className="absolute font-['Inter:Regular',sans-serif] font-normal leading-[25.5px] left-0 not-italic text-[15px] text-[rgba(255,255,255,0.7)] top-[-0.36px] w-[270px]">{`Istanbul's budget hotel experts. Direct rates, transparent pricing, local support.`}</p>
+      <p className="absolute font-['Inter:Regular',sans-serif] font-normal leading-[25.5px] left-0 not-italic text-[15px] text-[rgba(255,255,255,0.7)] top-[-0.36px] w-[270px]">{`Turkey's budget hotel experts. Direct rates, transparent pricing, local support.`}</p>
     </div>
   );
 }

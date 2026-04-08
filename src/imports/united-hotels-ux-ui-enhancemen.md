@@ -48,7 +48,7 @@ BRAND MESSAGING
 
 Replace all “Budget Hotels” messaging with:
 
-United Hotels in Istanbul — Direct Rates. No Hidden Fees.
+United Hotels in Turkey — Direct Rates. No Hidden Fees.
 
 Brand tagline:
 
@@ -123,7 +123,7 @@ Trust badges
 
 Right side
 
-Large lifestyle travel photo of Istanbul.
+Large lifestyle travel photo of Turkey.
 
 Search module fields:
 
@@ -251,9 +251,9 @@ Read more
 
 Example articles
 
-Where to Stay in Istanbul
-Cheapest Areas in Istanbul
-Best Time to Visit Istanbul
+Where to Stay in Turkey
+Cheapest Areas in Turkey
+Best Time to Visit Turkey
 
 BOOKING FLOW ENHANCEMENT
 

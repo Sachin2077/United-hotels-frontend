@@ -388,7 +388,7 @@ export function AdminSettingsPage() {
                     className="w-full rounded-xl border border-[#EAEAEA] bg-white px-4 py-3 text-[#3B3B3B] focus:border-[#1ABC9C] focus:outline-none focus:ring-2 focus:ring-[#1ABC9C]/20"
                     style={{ fontFamily: 'Inter, sans-serif' }}
                   >
-                    <option>(GMT+03:00) Istanbul</option>
+                    <option>(GMT+03:00) Turkey</option>
                     <option>(GMT+00:00) London</option>
                     <option>(GMT+01:00) Paris</option>
                     <option>(GMT-05:00) New York</option>

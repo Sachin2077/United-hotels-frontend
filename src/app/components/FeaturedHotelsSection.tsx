@@ -2,7 +2,15 @@ import { Link } from "react-router";
 import imgImageHotel from "figma:asset/24b94370ae50cf05c8eda404c2045b52c5b68320.png";
 import imgImageHotel1 from "figma:asset/126d7e43c8c296ca95f6cc5a2e933adaced67080.png";
 import imgImageHotel2 from "figma:asset/2192c11a429594d69f4c28f4fc3ed22cdc4449b5.png";
-import { MapPin, Star, Clock, Check, TrendingDown, ChevronRight, Sparkles } from "lucide-react";
+import {
+  MapPin,
+  Star,
+  Clock,
+  Check,
+  TrendingDown,
+  ChevronRight,
+  Sparkles,
+} from "lucide-react";
 
 interface Hotel {
   id: number;
@@ -15,7 +23,7 @@ interface Hotel {
   directPrice: number;
   savings: number;
   urgencyMessage?: string;
-  urgencyType?: 'limited' | 'popular' | 'flexible';
+  urgencyType?: "limited" | "popular" | "flexible";
   badge?: string;
 }
 
@@ -26,30 +34,30 @@ interface HotelCardProps {
 
 function HotelCard({ hotel, index }: HotelCardProps) {
   const fullStars = Math.floor(hotel.rating);
-  
+
   // Determine urgency styling
   const getUrgencyStyle = () => {
     switch (hotel.urgencyType) {
-      case 'limited':
+      case "limited":
         return {
           icon: <Clock className="w-4 h-4" />,
-          bgColor: 'bg-[#fef2f2]',
-          textColor: 'text-[#ef4444]',
-          iconColor: 'text-[#ef4444]'
+          bgColor: "bg-[#fef2f2]",
+          textColor: "text-[#ef4444]",
+          iconColor: "text-[#ef4444]",
         };
-      case 'popular':
+      case "popular":
         return {
           icon: <TrendingDown className="w-4 h-4" />,
-          bgColor: 'bg-[#eff6ff]',
-          textColor: 'text-[#3b82f6]',
-          iconColor: 'text-[#3b82f6]'
+          bgColor: "bg-[#eff6ff]",
+          textColor: "text-[#3b82f6]",
+          iconColor: "text-[#3b82f6]",
         };
-      case 'flexible':
+      case "flexible":
         return {
           icon: <Check className="w-4 h-4" />,
-          bgColor: 'bg-[#d1fae5]',
-          textColor: 'text-[#059669]',
-          iconColor: 'text-[#059669]'
+          bgColor: "bg-[#d1fae5]",
+          textColor: "text-[#059669]",
+          iconColor: "text-[#059669]",
         };
       default:
         return null;
@@ -59,21 +67,21 @@ function HotelCard({ hotel, index }: HotelCardProps) {
   const urgencyStyle = getUrgencyStyle();
 
   return (
-    <div 
+    <div
       className="group bg-white rounded-2xl overflow-hidden border border-[#e5e7eb] hover:border-[#1abc9c] hover:shadow-2xl hover:-translate-y-3 transition-all duration-500 relative"
       style={{ animationDelay: `${index * 150}ms` }}
     >
       {/* Image Container */}
       <div className="relative h-64 overflow-hidden">
-        <img 
+        <img
           src={hotel.image}
           alt={hotel.name}
           className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
         />
-        
+
         {/* Gradient Overlay */}
         <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-        
+
         {/* Savings Badge */}
         {hotel.badge && (
           <div className="absolute top-4 right-4 bg-[#10b981] text-white px-4 py-2 rounded-xl shadow-lg font-['Inter:Bold',sans-serif] text-[14px] flex items-center gap-1.5 animate-in slide-in-from-top-2 duration-500 backdrop-blur-sm">
@@ -97,7 +105,7 @@ function HotelCard({ hotel, index }: HotelCardProps) {
           <h3 className="font-['Poppins:SemiBold',sans-serif] text-[20px] leading-[28px] text-[#3b3b3b] mb-2 group-hover:text-[#1abc9c] transition-colors duration-300">
             {hotel.name}
           </h3>
-          
+
           <div className="flex items-center gap-2">
             <MapPin className="w-4 h-4 text-[#8c8c8c] flex-shrink-0" />
             <span className="font-['Inter:Regular',sans-serif] text-[14px] text-[#6b7280]">
@@ -110,9 +118,9 @@ function HotelCard({ hotel, index }: HotelCardProps) {
         <div className="flex items-center gap-2 mb-5">
           <div className="flex items-center gap-0.5">
             {[...Array(fullStars)].map((_, i) => (
-              <Star 
-                key={i} 
-                className="w-4 h-4 fill-[#FFA500] text-[#FFA500] transition-all duration-300 group-hover:scale-110" 
+              <Star
+                key={i}
+                className="w-4 h-4 fill-[#FFA500] text-[#FFA500] transition-all duration-300 group-hover:scale-110"
                 style={{ transitionDelay: `${i * 50}ms` }}
               />
             ))}
@@ -173,24 +181,26 @@ function HotelCard({ hotel, index }: HotelCardProps) {
 
         {/* Urgency Message */}
         {hotel.urgencyMessage && urgencyStyle && (
-          <div className={`${urgencyStyle.bgColor} rounded-lg px-3 py-2.5 mb-5 flex items-center gap-2 animate-pulse-slow`}>
-            <span className={urgencyStyle.iconColor}>
-              {urgencyStyle.icon}
-            </span>
-            <span className={`font-['Inter:Medium',sans-serif] text-[13px] ${urgencyStyle.textColor}`}>
+          <div
+            className={`${urgencyStyle.bgColor} rounded-lg px-3 py-2.5 mb-5 flex items-center gap-2 animate-pulse-slow`}
+          >
+            <span className={urgencyStyle.iconColor}>{urgencyStyle.icon}</span>
+            <span
+              className={`font-['Inter:Medium',sans-serif] text-[13px] ${urgencyStyle.textColor}`}
+            >
               {hotel.urgencyMessage}
             </span>
           </div>
         )}
 
         {/* CTA Button */}
-        <Link 
+        <Link
           to={`/hotel/${hotel.id}`}
           className="w-full bg-[#1abc9c] text-white py-3.5 rounded-xl hover:bg-[#16a085] transition-all duration-300 font-['Inter:Bold',sans-serif] text-[15px] flex items-center justify-center gap-2 group/btn shadow-md hover:shadow-xl relative overflow-hidden"
         >
           <span className="relative z-10">View Rooms & Availability</span>
           <ChevronRight className="w-5 h-5 relative z-10 group-hover/btn:translate-x-1 transition-transform" />
-          
+
           {/* Button shimmer effect */}
           <div className="absolute inset-0 -translate-x-full group-hover/btn:translate-x-full transition-transform duration-1000 bg-gradient-to-r from-transparent via-white/20 to-transparent" />
         </Link>
@@ -215,8 +225,8 @@ export function FeaturedHotelsSection() {
       directPrice: 118,
       savings: 27,
       urgencyMessage: "Only 2 rooms left at this price",
-      urgencyType: 'limited',
-      badge: "Best Seller"
+      urgencyType: "limited",
+      badge: "Best Seller",
     },
     {
       id: 2,
@@ -229,8 +239,8 @@ export function FeaturedHotelsSection() {
       directPrice: 156,
       savings: 33,
       urgencyMessage: "Free cancellation until 48h before",
-      urgencyType: 'flexible',
-      badge: "Top Rated"
+      urgencyType: "flexible",
+      badge: "Top Rated",
     },
     {
       id: 3,
@@ -243,15 +253,18 @@ export function FeaturedHotelsSection() {
       directPrice: 82,
       savings: 16,
       urgencyMessage: "Booked 12 times in the last 24 hours",
-      urgencyType: 'popular'
-    }
+      urgencyType: "popular",
+    },
   ];
 
   return (
-    <section id="featured-hotels" className="bg-gradient-to-b from-[#fafafa] to-white py-12 md:py-24 relative overflow-hidden">
+    <section
+      id="featured-hotels"
+      className="bg-gradient-to-b from-[#fafafa] to-white py-12 md:py-24 relative overflow-hidden"
+    >
       {/* Decorative background */}
       <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#1abc9c]/5 rounded-full blur-3xl" />
-      
+
       <div className="max-w-[1840px] mx-auto px-4 md:px-10 relative">
         {/* Header */}
         <div className="text-center mb-10 md:mb-20 animate-in fade-in slide-in-from-bottom-4 duration-700">
@@ -261,13 +274,14 @@ export function FeaturedHotelsSection() {
               Featured Hotels
             </span>
           </div>
-          
+
           <h2 className="font-['Poppins:Bold',sans-serif] text-[32px] md:text-[56px] leading-[40px] md:leading-[68px] text-[#3b3b3b] mb-4 md:mb-6 px-4">
-            Istanbul's Best-Kept Secrets
+            Turkey's Best-Kept Secrets
           </h2>
-          
+
           <p className="font-['Inter:Regular',sans-serif] text-[16px] md:text-[22px] leading-[26px] md:leading-[34px] text-[#6b7280] max-w-[680px] mx-auto px-4">
-            Personally selected hotels combining authentic charm with modern comfort
+            Personally selected hotels combining authentic charm with modern
+            comfort
           </p>
         </div>
 
@@ -280,7 +294,7 @@ export function FeaturedHotelsSection() {
 
         {/* View All Button */}
         <div className="text-center animate-in fade-in duration-700 delay-300">
-          <Link 
+          <Link
             to="/listing"
             className="inline-flex items-center gap-3 bg-white border-2 border-[#1abc9c] text-[#1abc9c] px-6 md:px-8 py-3 md:py-4 rounded-xl hover:bg-[#1abc9c] hover:text-white transition-all hover:shadow-xl font-['Inter:SemiBold',sans-serif] text-[15px] md:text-[16px] group"
           >

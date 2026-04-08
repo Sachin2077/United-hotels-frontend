@@ -1,30 +1,43 @@
-import { useState, useEffect } from 'react';
-import { Link, useNavigate } from 'react-router';
-import { 
-  Mail, Phone, User, ChevronLeft, Calendar, Clock, 
-  Users, Shield, CheckCircle2, AlertCircle, Info,
-  MapPin, Bed, TrendingDown, MessageSquare, ChevronRight
-} from 'lucide-react';
-import { useBooking } from '../context/BookingContext';
-import svgPaths from '../../imports/svg-nnzqmx1xjq';
-import { Navigation } from '../components/Navigation';
+import { useState, useEffect } from "react";
+import { Link, useNavigate } from "react-router";
+import {
+  Mail,
+  Phone,
+  User,
+  ChevronLeft,
+  Calendar,
+  Clock,
+  Users,
+  Shield,
+  CheckCircle2,
+  AlertCircle,
+  Info,
+  MapPin,
+  Bed,
+  TrendingDown,
+  MessageSquare,
+  ChevronRight,
+} from "lucide-react";
+import { useBooking } from "../context/BookingContext";
+import svgPaths from "../../imports/svg-nnzqmx1xjq";
+import { Navigation } from "../components/Navigation";
 
 export function BookingStep2() {
   const navigate = useNavigate();
   const { booking, setGuestDetails, calculateNights } = useBooking();
   const [formData, setFormData] = useState({
-    firstName: '',
-    lastName: '',
-    email: '',
-    phone: '',
-    specialRequest: ''
+    firstName: "",
+    lastName: "",
+    email: "",
+    phone: "",
+    specialRequest: "",
   });
   const [errors, setErrors] = useState<Record<string, string>>({});
 
   // Handle missing booking data
   useEffect(() => {
     if (!booking.hotel || !booking.room) {
-      navigate('/listing');
+      navigate("/listing");
     }
   }, [booking.hotel, booking.room, navigate]);
 
@@ -38,7 +51,7 @@ export function BookingStep2() {
   const taxes = Math.round(basePrice * 0.1);
   const serviceFee = 5;
   const total = basePrice + taxes + serviceFee;
-  
+
   // Calculate OTA comparison
   const otaPrice = Math.round(basePrice * 1.35);
   const savings = otaPrice - basePrice;
@@ -47,18 +60,18 @@ export function BookingStep2() {
     const newErrors: Record<string, string> = {};
 
     if (!formData.firstName.trim()) {
-      newErrors.firstName = 'First name is required';
+      newErrors.firstName = "First name is required";
     }
     if (!formData.lastName.trim()) {
-      newErrors.lastName = 'Last name is required';
+      newErrors.lastName = "Last name is required";
     }
     if (!formData.email.trim()) {
-      newErrors.email = 'Email is required';
+      newErrors.email = "Email is required";
     } else if (!/\S+@\S+\.\S+/.test(formData.email)) {
-      newErrors.email = 'Please enter a valid email';
+      newErrors.email = "Please enter a valid email";
     }
     if (!formData.phone.trim()) {
-      newErrors.phone = 'Phone number is required';
+      newErrors.phone = "Phone number is required";
     }
 
     setErrors(newErrors);
@@ -67,28 +80,28 @@ export function BookingStep2() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    
+
     if (validateForm()) {
       setGuestDetails(formData);
-      navigate('/booking/step3');
+      navigate("/booking/step3");
     }
   };
 
   const handleChange = (field: string, value: string) => {
-    setFormData(prev => ({ ...prev, [field]: value }));
+    setFormData((prev) => ({ ...prev, [field]: value }));
     if (errors[field]) {
-      setErrors(prev => ({ ...prev, [field]: '' }));
+      setErrors((prev) => ({ ...prev, [field]: "" }));
     }
   };
 
   const formatDate = (dateString: string) => {
-    if (!dateString) return '';
+    if (!dateString) return "";
     const date = new Date(dateString);
-    return date.toLocaleDateString('en-US', { 
-      weekday: 'short',
-      month: 'short', 
-      day: 'numeric',
-      year: 'numeric'
+    return date.toLocaleDateString("en-US", {
+      weekday: "short",
+      month: "short",
+      day: "numeric",
+      year: "numeric",
     });
   };
 
@@ -106,11 +119,22 @@ export function BookingStep2() {
             {/* Logo */}
             <Link to="/" className="flex items-center gap-2">
               <div className="h-[22px] w-[24px] md:h-[26px] md:w-[28px]">
-                <svg className="block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 28 26">
+                <svg
+                  className="block size-full"
+                  fill="none"
+                  preserveAspectRatio="none"
+                  viewBox="0 0 28 26"
+                >
                   <mask fill="white" id="path-1-inside-1_20_512">
                     <path d={svgPaths.p32095b00} />
                   </mask>
-                  <path d={svgPaths.p32095b00} fill="#1ABC9C" mask="url(#path-1-inside-1_20_512)" stroke="#1ABC9C" strokeWidth="0.4" />
+                  <path
+                    d={svgPaths.p32095b00}
+                    fill="#1ABC9C"
+                    mask="url(#path-1-inside-1_20_512)"
+                    stroke="#1ABC9C"
+                    strokeWidth="0.4"
+                  />
                 </svg>
               </div>
               <span className="font-['Poppins:SemiBold',sans-serif] text-[16px] md:text-[20px] text-[#1abc9c]">
@@ -120,19 +144,34 @@ export function BookingStep2() {
 
             {/* Navigation Links - Hidden on mobile */}
             <div className="hidden md:flex items-center gap-8">
-              <a href="/#home" className="text-[#3b3b3b] hover:text-[#1abc9c] transition-colors font-['Inter:Medium',sans-serif] text-[15px]">
+              <a
+                href="/#home"
+                className="text-[#3b3b3b] hover:text-[#1abc9c] transition-colors font-['Inter:Medium',sans-serif] text-[15px]"
+              >
                 Home
               </a>
-              <a href="/#why-choose-united-hotels" className="text-[#3b3b3b] hover:text-[#1abc9c] transition-colors font-['Inter:Medium',sans-serif] text-[15px]">
+              <a
+                href="/#why-choose-united-hotels"
+                className="text-[#3b3b3b] hover:text-[#1abc9c] transition-colors font-['Inter:Medium',sans-serif] text-[15px]"
+              >
                 Why Choose United Hotels
               </a>
-              <a href="/#featured-hotels" className="text-[#3b3b3b] hover:text-[#1abc9c] transition-colors font-['Inter:Medium',sans-serif] text-[15px]">
+              <a
+                href="/#featured-hotels"
+                className="text-[#3b3b3b] hover:text-[#1abc9c] transition-colors font-['Inter:Medium',sans-serif] text-[15px]"
+              >
                 Featured Hotels
               </a>
-              <a href="/#quality" className="text-[#3b3b3b] hover:text-[#1abc9c] transition-colors font-['Inter:Medium',sans-serif] text-[15px]">
+              <a
+                href="/#quality"
+                className="text-[#3b3b3b] hover:text-[#1abc9c] transition-colors font-['Inter:Medium',sans-serif] text-[15px]"
+              >
                 Quality
               </a>
-              <a href="/#faqs" className="text-[#3b3b3b] hover:text-[#1abc9c] transition-colors font-['Inter:Medium',sans-serif] text-[15px]">
+              <a
+                href="/#faqs"
+                className="text-[#3b3b3b] hover:text-[#1abc9c] transition-colors font-['Inter:Medium',sans-serif] text-[15px]"
+              >
                 FAQ
               </a>
             </div>
@@ -142,7 +181,10 @@ export function BookingStep2() {
               <span className="font-['Inter:Regular',sans-serif] text-[14px] text-[#8c8c8c]">
                 Need help?
               </span>
-              <Link to="/support" className="font-['Inter:SemiBold',sans-serif] text-[14px] text-[#1abc9c] hover:text-[#16a085] transition-colors">
+              <Link
+                to="/support"
+                className="font-['Inter:SemiBold',sans-serif] text-[14px] text-[#1abc9c] hover:text-[#16a085] transition-colors"
+              >
                 Contact Support
               </Link>
             </div>
@@ -273,11 +315,22 @@ export function BookingStep2() {
             {/* Logo */}
             <Link to="/" className="flex items-center gap-2">
               <div className="h-[22px] w-[24px] md:h-[26px] md:w-[28px]">
-                <svg className="block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 28 26">
+                <svg
+                  className="block size-full"
+                  fill="none"
+                  preserveAspectRatio="none"
+                  viewBox="0 0 28 26"
+                >
                   <mask fill="white" id="path-1-inside-1_20_512">
                     <path d={svgPaths.p32095b00} />
                   </mask>
-                  <path d={svgPaths.p32095b00} fill="#1ABC9C" mask="url(#path-1-inside-1_20_512)" stroke="#1ABC9C" strokeWidth="0.4" />
+                  <path
+                    d={svgPaths.p32095b00}
+                    fill="#1ABC9C"
+                    mask="url(#path-1-inside-1_20_512)"
+                    stroke="#1ABC9C"
+                    strokeWidth="0.4"
+                  />
                 </svg>
               </div>
               <span className="font-['Poppins:SemiBold',sans-serif] text-[16px] md:text-[20px] text-[#1abc9c]">
@@ -287,13 +340,22 @@ export function BookingStep2() {
 
             {/* Navigation Links - Hidden on mobile */}
             <div className="hidden md:flex items-center gap-8">
-              <Link to="/listing" className="text-[#3b3b3b] hover:text-[#1abc9c] transition-colors font-['Inter:Medium',sans-serif] text-[15px]">
+              <Link
+                to="/listing"
+                className="text-[#3b3b3b] hover:text-[#1abc9c] transition-colors font-['Inter:Medium',sans-serif] text-[15px]"
+              >
                 Hotels
               </Link>
-              <Link to="/blog" className="text-[#3b3b3b] hover:text-[#1abc9c] transition-colors font-['Inter:Medium',sans-serif] text-[15px]">
+              <Link
+                to="/blog"
+                className="text-[#3b3b3b] hover:text-[#1abc9c] transition-colors font-['Inter:Medium',sans-serif] text-[15px]"
+              >
                 Travel Guide
               </Link>
-              <Link to="/portal" className="text-[#3b3b3b] hover:text-[#1abc9c] transition-colors font-['Inter:Medium',sans-serif] text-[15px]">
+              <Link
+                to="/portal"
+                className="text-[#3b3b3b] hover:text-[#1abc9c] transition-colors font-['Inter:Medium',sans-serif] text-[15px]"
+              >
                 My Bookings
               </Link>
             </div>
@@ -303,7 +365,10 @@ export function BookingStep2() {
               <span className="font-['Inter:Regular',sans-serif] text-[14px] text-[#8c8c8c]">
                 Need help?
               </span>
-              <Link to="/support" className="font-['Inter:SemiBold',sans-serif] text-[14px] text-[#1abc9c] hover:text-[#16a085] transition-colors">
+              <Link
+                to="/support"
+                className="font-['Inter:SemiBold',sans-serif] text-[14px] text-[#1abc9c] hover:text-[#16a085] transition-colors"
+              >
                 Contact Support
               </Link>
             </div>
@@ -371,7 +436,7 @@ export function BookingStep2() {
 
       <main className="max-w-[1840px] mx-auto px-4 md:px-10 py-10">
         {/* Back Button */}
-        <Link 
+        <Link
           to="/booking/step1"
           className="inline-flex items-center gap-2 text-[#1abc9c] hover:text-[#16a085] transition-colors font-['Inter:SemiBold',sans-serif] text-[15px] mb-6"
         >
@@ -414,8 +479,10 @@ export function BookingStep2() {
                         type="text"
                         placeholder="John"
                         value={formData.firstName}
-                        onChange={(e) => handleChange('firstName', e.target.value)}
-                        className={`w-full pl-12 pr-4 py-3.5 border ${errors.firstName ? 'border-[#ef4444]' : 'border-[#eaeaea]'} rounded-xl font-['Inter:Regular',sans-serif] text-[15px] focus:outline-none focus:border-[#1abc9c] focus:ring-2 focus:ring-[#1abc9c]/10 transition-all`}
+                        onChange={(e) =>
+                          handleChange("firstName", e.target.value)
+                        }
+                        className={`w-full pl-12 pr-4 py-3.5 border ${errors.firstName ? "border-[#ef4444]" : "border-[#eaeaea]"} rounded-xl font-['Inter:Regular',sans-serif] text-[15px] focus:outline-none focus:border-[#1abc9c] focus:ring-2 focus:ring-[#1abc9c]/10 transition-all`}
                       />
                     </div>
                     {errors.firstName && (
@@ -438,8 +505,10 @@ export function BookingStep2() {
                         type="text"
                         placeholder="Doe"
                         value={formData.lastName}
-                        onChange={(e) => handleChange('lastName', e.target.value)}
-                        className={`w-full pl-12 pr-4 py-3.5 border ${errors.lastName ? 'border-[#ef4444]' : 'border-[#eaeaea]'} rounded-xl font-['Inter:Regular',sans-serif] text-[15px] focus:outline-none focus:border-[#1abc9c] focus:ring-2 focus:ring-[#1abc9c]/10 transition-all`}
+                        onChange={(e) =>
+                          handleChange("lastName", e.target.value)
+                        }
+                        className={`w-full pl-12 pr-4 py-3.5 border ${errors.lastName ? "border-[#ef4444]" : "border-[#eaeaea]"} rounded-xl font-['Inter:Regular',sans-serif] text-[15px] focus:outline-none focus:border-[#1abc9c] focus:ring-2 focus:ring-[#1abc9c]/10 transition-all`}
                       />
                     </div>
                     {errors.lastName && (
@@ -463,8 +532,8 @@ export function BookingStep2() {
                       type="email"
                       placeholder="john.doe@example.com"
                       value={formData.email}
-                      onChange={(e) => handleChange('email', e.target.value)}
-                      className={`w-full pl-12 pr-4 py-3.5 border ${errors.email ? 'border-[#ef4444]' : 'border-[#eaeaea]'} rounded-xl font-['Inter:Regular',sans-serif] text-[15px] focus:outline-none focus:border-[#1abc9c] focus:ring-2 focus:ring-[#1abc9c]/10 transition-all`}
+                      onChange={(e) => handleChange("email", e.target.value)}
+                      className={`w-full pl-12 pr-4 py-3.5 border ${errors.email ? "border-[#ef4444]" : "border-[#eaeaea]"} rounded-xl font-['Inter:Regular',sans-serif] text-[15px] focus:outline-none focus:border-[#1abc9c] focus:ring-2 focus:ring-[#1abc9c]/10 transition-all`}
                     />
                   </div>
                   {errors.email && (
@@ -491,8 +560,8 @@ export function BookingStep2() {
                       type="tel"
                       placeholder="+90 555 123 4567"
                       value={formData.phone}
-                      onChange={(e) => handleChange('phone', e.target.value)}
-                      className={`w-full pl-12 pr-4 py-3.5 border ${errors.phone ? 'border-[#ef4444]' : 'border-[#eaeaea]'} rounded-xl font-['Inter:Regular',sans-serif] text-[15px] focus:outline-none focus:border-[#1abc9c] focus:ring-2 focus:ring-[#1abc9c]/10 transition-all`}
+                      onChange={(e) => handleChange("phone", e.target.value)}
+                      className={`w-full pl-12 pr-4 py-3.5 border ${errors.phone ? "border-[#ef4444]" : "border-[#eaeaea]"} rounded-xl font-['Inter:Regular',sans-serif] text-[15px] focus:outline-none focus:border-[#1abc9c] focus:ring-2 focus:ring-[#1abc9c]/10 transition-all`}
                     />
                   </div>
                   {errors.phone && (
@@ -519,7 +588,8 @@ export function BookingStep2() {
                       Special Requests
                     </h3>
                     <p className="font-['Inter:Regular',sans-serif] text-[13px] text-[#6b7280]">
-                      Optional - Let the hotel know if you have any special requirements
+                      Optional - Let the hotel know if you have any special
+                      requirements
                     </p>
                   </div>
                 </div>
@@ -527,15 +597,18 @@ export function BookingStep2() {
                 <textarea
                   placeholder="Example: Early check-in, high floor room, extra pillows, airport transfer..."
                   value={formData.specialRequest}
-                  onChange={(e) => handleChange('specialRequest', e.target.value)}
+                  onChange={(e) =>
+                    handleChange("specialRequest", e.target.value)
+                  }
                   rows={5}
                   className="w-full px-4 py-3.5 border border-[#eaeaea] rounded-xl font-['Inter:Regular',sans-serif] text-[15px] resize-none focus:outline-none focus:border-[#1abc9c] focus:ring-2 focus:ring-[#1abc9c]/10 transition-all"
                 />
-                
+
                 <div className="mt-3 bg-[#fffbeb] border border-[#fbbf24]/20 rounded-lg p-3 flex items-start gap-2">
                   <AlertCircle className="w-4 h-4 text-[#f59e0b] flex-shrink-0 mt-0.5" />
                   <p className="font-['Inter:Regular',sans-serif] text-[13px] text-[#92400e]">
-                    Special requests cannot be guaranteed but the hotel will do their best to accommodate them
+                    Special requests cannot be guaranteed but the hotel will do
+                    their best to accommodate them
                   </p>
                 </div>
               </div>
@@ -560,13 +633,16 @@ export function BookingStep2() {
                       <li className="flex items-start gap-3">
                         <CheckCircle2 className="w-4 h-4 text-[#f59e0b] flex-shrink-0 mt-0.5" />
                         <span className="font-['Inter:Regular',sans-serif] text-[14px] text-[#92400e]">
-                          Check-out time is until <strong>12:00 PM (noon)</strong>
+                          Check-out time is until{" "}
+                          <strong>12:00 PM (noon)</strong>
                         </span>
                       </li>
                       <li className="flex items-start gap-3">
                         <CheckCircle2 className="w-4 h-4 text-[#f59e0b] flex-shrink-0 mt-0.5" />
                         <span className="font-['Inter:Regular',sans-serif] text-[14px] text-[#92400e]">
-                          A valid <strong>government-issued photo ID</strong> and <strong>credit card</strong> are required at check-in
+                          A valid <strong>government-issued photo ID</strong>{" "}
+                          and <strong>credit card</strong> are required at
+                          check-in
                         </span>
                       </li>
                       <li className="flex items-start gap-3">
@@ -594,8 +670,8 @@ export function BookingStep2() {
                 {/* Hotel Details */}
                 <div className="mb-6 pb-6 border-b border-[#eaeaea]">
                   <div className="flex gap-4 mb-4">
-                    <img 
-                      src={booking.hotel.image} 
+                    <img
+                      src={booking.hotel.image}
                       alt={booking.hotel.name}
                       className="w-20 h-20 rounded-xl object-cover flex-shrink-0"
                     />
@@ -663,7 +739,7 @@ export function BookingStep2() {
                       </span>
                     </div>
                     <span className="font-['Inter:SemiBold',sans-serif] text-[14px] text-[#3b3b3b]">
-                      {nights} {nights === 1 ? 'Night' : 'Nights'}
+                      {nights} {nights === 1 ? "Night" : "Nights"}
                     </span>
                   </div>
 
@@ -675,7 +751,8 @@ export function BookingStep2() {
                       </span>
                     </div>
                     <span className="font-['Inter:SemiBold',sans-serif] text-[14px] text-[#3b3b3b]">
-                      {booking.guests} {booking.guests === 1 ? 'Guest' : 'Guests'}
+                      {booking.guests}{" "}
+                      {booking.guests === 1 ? "Guest" : "Guests"}
                     </span>
                   </div>
                 </div>
@@ -684,7 +761,8 @@ export function BookingStep2() {
                 <div className="space-y-3 mb-6">
                   <div className="flex justify-between items-center">
                     <span className="font-['Inter:Regular',sans-serif] text-[14px] text-[#3b3b3b]">
-                      ${booking.room.price} × {nights} {nights === 1 ? 'night' : 'nights'}
+                      ${booking.room.price} × {nights}{" "}
+                      {nights === 1 ? "night" : "nights"}
                     </span>
                     <span className="font-['Inter:SemiBold',sans-serif] text-[15px] text-[#3b3b3b]">
                       ${basePrice}
@@ -725,7 +803,7 @@ export function BookingStep2() {
 
                 {/* Total */}
                 <div className="h-px bg-[#eaeaea] mb-6" />
-                
+
                 <div className="flex justify-between items-center mb-8">
                   <span className="font-['Poppins:Bold',sans-serif] text-[20px] text-[#3b3b3b]">
                     Total Amount
@@ -735,7 +813,7 @@ export function BookingStep2() {
                       ${total}
                     </div>
                     <div className="font-['Inter:Regular',sans-serif] text-[13px] text-[#8c8c8c] mt-1">
-                      for {nights} {nights === 1 ? 'night' : 'nights'}
+                      for {nights} {nights === 1 ? "night" : "nights"}
                     </div>
                   </div>
                 </div>
@@ -768,7 +846,9 @@ export function BookingStep2() {
                   </div>
                 </div>
                 <p className="font-['Inter:Regular',sans-serif] text-[14px] text-[#065f46] leading-[22px]">
-                  We use industry-standard encryption to protect your personal information. Your data will never be shared with third parties.
+                  We use industry-standard encryption to protect your personal
+                  information. Your data will never be shared with third
+                  parties.
                 </p>
               </div>
             </div>

@@ -1,7 +1,7 @@
 function Heading() {
   return (
     <div className="h-[120px] relative shrink-0 w-full" data-name="Heading 2">
-      <p className="absolute font-['Poppins:Bold',sans-serif] leading-[60px] left-0 not-italic text-[#3b3b3b] text-[40px] top-[1.82px] w-[727px]">Budget Hotels in Istanbul – Affordable Stays in Prime Locations</p>
+      <p className="absolute font-['Poppins:Bold',sans-serif] leading-[60px] left-0 not-italic text-[#3b3b3b] text-[40px] top-[1.82px] w-[727px]">Budget Hotels in Turkey – Affordable Stays in Prime Locations</p>
     </div>
   );
 }
@@ -11,8 +11,8 @@ function Paragraph() {
     <div className="absolute h-[91.79px] left-0 top-0 w-[744.006px]" data-name="Paragraph">
       <p className="absolute font-['Inter:Regular',sans-serif] font-normal leading-[0] left-0 not-italic text-[#4b5563] text-[17px] top-[0.54px] w-[727px]">
         <span className="leading-[30.6px]">{`Finding quality `}</span>
-        <span className="[text-decoration-skip-ink:none] decoration-solid leading-[30.6px] text-[#1abc9c] underline">budget accommodation in Istanbul</span>
-        <span className="leading-[30.6px]">{` doesn't mean compromising on comfort or location. At United Hotels, we've personally inspected and selected the best affordable hotels across Istanbul's most popular neighborhoods.`}</span>
+        <span className="[text-decoration-skip-ink:none] decoration-solid leading-[30.6px] text-[#1abc9c] underline">budget accommodation in Turkey</span>
+        <span className="leading-[30.6px]">{` doesn't mean compromising on comfort or location. At United Hotels, we've personally inspected and selected the best affordable hotels across Turkey's most popular neighborhoods.`}</span>
       </p>
     </div>
   );
@@ -43,7 +43,7 @@ function Text1() {
     <div className="absolute h-[30.597px] left-[21.56px] top-0 w-[595.142px]" data-name="Text">
       <p className="absolute font-['Inter:Bold',sans-serif] font-bold leading-[0] left-0 not-italic text-[#4b5563] text-[0px] text-[17px] top-[0.54px] whitespace-nowrap">
         <span className="leading-[30.6px]">Local Expertise:</span>
-        <span className="font-['Inter:Regular',sans-serif] font-normal leading-[30.6px]">{` Our Istanbul-based team personally visits every property`}</span>
+        <span className="font-['Inter:Regular',sans-serif] font-normal leading-[30.6px]">{` Our Turkey-based team personally visits every property`}</span>
       </p>
     </div>
   );
@@ -161,7 +161,7 @@ function Paragraph1() {
   return (
     <div className="absolute h-[91.79px] left-0 top-[480.1px] w-[744.006px]" data-name="Paragraph">
       <p className="absolute font-['Inter:Regular',sans-serif] font-normal leading-[0] left-0 not-italic text-[#4b5563] text-[17px] top-[0.54px] w-[726px]">
-        <span className="leading-[30.6px]">{`Whether you're planning a weekend getaway or extended cultural exploration, our curated selection puts you in Istanbul's best neighborhoods without breaking the bank. With `}</span>
+        <span className="leading-[30.6px]">{`Whether you're planning a weekend getaway or extended cultural exploration, our curated selection puts you in Turkey's best neighborhoods without breaking the bank. With `}</span>
         <span className="[text-decoration-skip-ink:none] decoration-solid leading-[30.6px] text-[#1abc9c] underline">free cancellation</span>
         <span className="leading-[30.6px]">{` on most bookings and local support, you can book with confidence.`}</span>
       </p>

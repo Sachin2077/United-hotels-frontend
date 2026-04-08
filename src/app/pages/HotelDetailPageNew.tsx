@@ -4,11 +4,27 @@ import { Navigation } from "../components/Navigation";
 import { Footer } from "../components/Footer";
 import { useBooking } from "../context/BookingContext";
 import { hotels } from "../data/mockData";
-import { 
-  MapPin, Star, Wifi, Snowflake, Coffee, Plane, Check, 
-  Clock, ChevronLeft, ChevronRight, Calendar, Users, 
-  DollarSign, Shield, TrendingDown, Eye, Sparkles, 
-  Maximize2, Bed, User2
+import {
+  MapPin,
+  Star,
+  Wifi,
+  Snowflake,
+  Coffee,
+  Plane,
+  Check,
+  Clock,
+  ChevronLeft,
+  ChevronRight,
+  Calendar,
+  Users,
+  DollarSign,
+  Shield,
+  TrendingDown,
+  Eye,
+  Sparkles,
+  Maximize2,
+  Bed,
+  User2,
 } from "lucide-react";
 
 interface Room {
@@ -29,7 +45,7 @@ export function HotelDetailPageNew() {
   const { id } = useParams();
   const navigate = useNavigate();
   const { setHotel, setRoom, setDates, setGuests } = useBooking();
-  
+
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [checkIn, setCheckIn] = useState("10 March 2026");
   const [checkOut, setCheckOut] = useState("19 March 2026");
@@ -37,12 +53,12 @@ export function HotelDetailPageNew() {
   const [selectedRoomId, setSelectedRoomId] = useState<string | null>(null);
 
   // Find hotel by ID
-  const hotelData = hotels.find(h => h.id === id);
-  
+  const hotelData = hotels.find((h) => h.id === id);
+
   // Redirect if hotel not found
   useEffect(() => {
     if (!hotelData) {
-      navigate('/listing');
+      navigate("/listing");
     }
   }, [hotelData, navigate]);
 
@@ -59,62 +75,75 @@ export function HotelDetailPageNew() {
     reviews: hotelData.reviewCount,
     description: hotelData.description,
     images: [hotelData.image], // Use main image, could expand to multiple if available
-    amenities: hotelData.amenities.map(amenity => {
+    amenities: hotelData.amenities.map((amenity) => {
       // Map common amenities to appropriate icons
       const getIcon = (name: string) => {
-        if (name.toLowerCase().includes('wifi')) return <Wifi className="w-5 h-5" />;
-        if (name.toLowerCase().includes('air') || name.toLowerCase().includes('ac')) return <Snowflake className="w-5 h-5" />;
-        if (name.toLowerCase().includes('breakfast') || name.toLowerCase().includes('coffee')) return <Coffee className="w-5 h-5" />;
-        if (name.toLowerCase().includes('airport') || name.toLowerCase().includes('shuttle')) return <Plane className="w-5 h-5" />;
+        if (name.toLowerCase().includes("wifi"))
+          return <Wifi className="w-5 h-5" />;
+        if (
+          name.toLowerCase().includes("air") ||
+          name.toLowerCase().includes("ac")
+        )
+          return <Snowflake className="w-5 h-5" />;
+        if (
+          name.toLowerCase().includes("breakfast") ||
+          name.toLowerCase().includes("coffee")
+        )
+          return <Coffee className="w-5 h-5" />;
+        if (
+          name.toLowerCase().includes("airport") ||
+          name.toLowerCase().includes("shuttle")
+        )
+          return <Plane className="w-5 h-5" />;
         return <Check className="w-5 h-5" />;
       };
-      
+
       return {
         icon: getIcon(amenity),
         name: amenity,
-        description: amenity
+        description: amenity,
       };
     }),
     highlights: [
       `Located in ${hotelData.district}`,
       `${hotelData.totalRooms} rooms available`,
       "Free cancellation available",
-      "24/7 customer support"
-    ]
+      "24/7 customer support",
+    ],
   };
 
   // Transform room data
-  const rooms: Room[] = hotelData.rooms.map(room => ({
+  const rooms: Room[] = hotelData.rooms.map((room) => ({
     id: room.id,
     name: room.name,
     image: room.image,
-    size: parseInt(room.size.replace(' m²', '')) || 20,
+    size: parseInt(room.size.replace(" m²", "")) || 20,
     beds: room.bedType,
     maxGuests: room.maxGuests,
     price: room.directPrice,
     otaPrice: room.otaPrice,
     amenities: room.amenities,
     cancellation: room.cancellationPolicy,
-    availability: room.available
+    availability: room.available,
   }));
 
   const handleRoomSelect = (room: Room) => {
     setSelectedRoomId(room.id);
-    
+
     // Update booking context
     setHotel({
       id: hotel.id,
       name: hotel.name,
       location: hotel.location,
-      image: hotel.images[0]
+      image: hotel.images[0],
     });
-    
+
     setRoom({
       id: room.id,
       name: room.name,
-      price: room.price
+      price: room.price,
     });
-    
+
     // Parse dates and set in context
     setDates("2026-03-10", "2026-03-19");
     setGuests(guests);
@@ -122,7 +151,7 @@ export function HotelDetailPageNew() {
 
   const handleContinueToBook = () => {
     if (selectedRoomId) {
-      navigate('/booking/step1');
+      navigate("/booking/step1");
     }
   };
 
@@ -131,11 +160,13 @@ export function HotelDetailPageNew() {
   };
 
   const prevImage = () => {
-    setCurrentImageIndex((prev) => (prev - 1 + hotel.images.length) % hotel.images.length);
+    setCurrentImageIndex(
+      (prev) => (prev - 1 + hotel.images.length) % hotel.images.length,
+    );
   };
 
   const nights = 3; // Calculated from check-in/check-out
-  const selectedRoom = rooms.find(r => r.id === selectedRoomId);
+  const selectedRoom = rooms.find((r) => r.id === selectedRoomId);
   const fullStars = Math.floor(hotel.rating);
   const hasHalfStar = hotel.rating % 1 >= 0.5;
 
@@ -147,12 +178,18 @@ export function HotelDetailPageNew() {
         {/* Breadcrumb - Hidden on mobile */}
         <div className="hidden md:block mb-6">
           <div className="flex items-center gap-2 text-[14px]">
-            <Link to="/" className="text-[#8c8c8c] hover:text-[#1abc9c] font-['Inter:Regular',sans-serif]">
+            <Link
+              to="/"
+              className="text-[#8c8c8c] hover:text-[#1abc9c] font-['Inter:Regular',sans-serif]"
+            >
               Home
             </Link>
             <ChevronRight className="w-4 h-4 text-[#8c8c8c]" />
-            <Link to="/listing" className="text-[#8c8c8c] hover:text-[#1abc9c] font-['Inter:Regular',sans-serif]">
-              Hotels in Istanbul
+            <Link
+              to="/listing"
+              className="text-[#8c8c8c] hover:text-[#1abc9c] font-['Inter:Regular',sans-serif]"
+            >
+              Hotels in Turkey
             </Link>
             <ChevronRight className="w-4 h-4 text-[#8c8c8c]" />
             <span className="text-[#3b3b3b] font-['Inter:Medium',sans-serif]">
@@ -168,17 +205,17 @@ export function HotelDetailPageNew() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-2 md:gap-3 mb-6 md:mb-8 md:h-[480px]">
               {/* Mobile: Single large image with carousel */}
               <div className="md:hidden relative rounded-2xl overflow-hidden h-[280px]">
-                <img 
+                <img
                   src={hotel.images[currentImageIndex]}
                   alt={hotel.name}
                   className="w-full h-full object-cover"
                 />
-                
+
                 {/* Image Counter */}
                 <div className="absolute bottom-3 right-3 bg-black/60 text-white px-3 py-1.5 rounded-lg font-['Inter:SemiBold',sans-serif] text-[12px]">
                   {currentImageIndex + 1} / {hotel.images.length}
                 </div>
-                
+
                 {/* Navigation Arrows */}
                 {hotel.images.length > 1 && (
                   <>
@@ -201,7 +238,7 @@ export function HotelDetailPageNew() {
               {/* Desktop: Grid layout */}
               {/* Main Large Image */}
               <div className="hidden md:block col-span-1 row-span-2 relative rounded-2xl overflow-hidden group">
-                <img 
+                <img
                   src={hotel.images[0]}
                   alt={hotel.name}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
@@ -211,7 +248,7 @@ export function HotelDetailPageNew() {
 
               {/* Two Smaller Images */}
               <div className="hidden md:block relative rounded-2xl overflow-hidden group">
-                <img 
+                <img
                   src={hotel.images[1]}
                   alt={`${hotel.name} - Room`}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
@@ -220,13 +257,13 @@ export function HotelDetailPageNew() {
               </div>
 
               <div className="hidden md:block relative rounded-2xl overflow-hidden group">
-                <img 
+                <img
                   src={hotel.images[2]}
                   alt={`${hotel.name} - View`}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                 />
                 <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-all duration-300" />
-                
+
                 {/* View All Photos Button */}
                 <button className="absolute inset-0 flex items-center justify-center bg-black/40 opacity-0 hover:opacity-100 transition-opacity duration-300">
                   <div className="bg-white px-6 py-3 rounded-xl flex items-center gap-2 shadow-lg">
@@ -246,7 +283,7 @@ export function HotelDetailPageNew() {
                   <h1 className="font-['Poppins:Bold',sans-serif] text-[24px] md:text-[36px] leading-[32px] md:leading-[44px] text-[#3b3b3b] mb-3">
                     {hotel.name}
                   </h1>
-                  
+
                   <div className="flex flex-col md:flex-row md:items-center gap-3 md:gap-6 mb-4">
                     <div className="flex items-center gap-2">
                       <MapPin className="w-4 h-4 md:w-5 md:h-5 text-[#1abc9c]" />
@@ -254,18 +291,29 @@ export function HotelDetailPageNew() {
                         {hotel.location}
                       </span>
                     </div>
-                    
+
                     <div className="flex items-center gap-2">
                       <div className="flex items-center gap-0.5">
                         {[...Array(fullStars)].map((_, i) => (
-                          <Star key={i} className="w-3.5 h-3.5 md:w-4 md:h-4 fill-[#FFA500] text-[#FFA500]" />
+                          <Star
+                            key={i}
+                            className="w-3.5 h-3.5 md:w-4 md:h-4 fill-[#FFA500] text-[#FFA500]"
+                          />
                         ))}
                         {hasHalfStar && (
-                          <Star className="w-3.5 h-3.5 md:w-4 md:h-4 text-[#FFA500]" style={{ fill: 'url(#halfStar)' }} />
+                          <Star
+                            className="w-3.5 h-3.5 md:w-4 md:h-4 text-[#FFA500]"
+                            style={{ fill: "url(#halfStar)" }}
+                          />
                         )}
-                        {[...Array(5 - fullStars - (hasHalfStar ? 1 : 0))].map((_, i) => (
-                          <Star key={i} className="w-3.5 h-3.5 md:w-4 md:h-4 text-[#E5E7EB]" />
-                        ))}
+                        {[...Array(5 - fullStars - (hasHalfStar ? 1 : 0))].map(
+                          (_, i) => (
+                            <Star
+                              key={i}
+                              className="w-3.5 h-3.5 md:w-4 md:h-4 text-[#E5E7EB]"
+                            />
+                          ),
+                        )}
                       </div>
                       <span className="font-['Inter:Bold',sans-serif] text-[14px] md:text-[15px] text-[#3b3b3b]">
                         {hotel.rating}
@@ -317,7 +365,10 @@ export function HotelDetailPageNew() {
               </h2>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4">
                 {hotel.amenities.map((amenity, index) => (
-                  <div key={index} className="flex items-start gap-3 md:gap-4 p-3 md:p-4 bg-[#fafafa] rounded-xl border border-[#eaeaea] hover:border-[#1abc9c] hover:bg-white transition-all group">
+                  <div
+                    key={index}
+                    className="flex items-start gap-3 md:gap-4 p-3 md:p-4 bg-[#fafafa] rounded-xl border border-[#eaeaea] hover:border-[#1abc9c] hover:bg-white transition-all group"
+                  >
                     <div className="bg-[#1abc9c]/10 p-2 md:p-2.5 rounded-lg text-[#1abc9c] group-hover:bg-[#1abc9c] group-hover:text-white transition-colors">
                       {amenity.icon}
                     </div>
@@ -344,7 +395,9 @@ export function HotelDetailPageNew() {
               <div className="space-y-4 md:space-y-6">
                 {rooms.map((room) => {
                   const savings = room.otaPrice - room.price;
-                  const savingsPercent = Math.round((savings / room.otaPrice) * 100);
+                  const savingsPercent = Math.round(
+                    (savings / room.otaPrice) * 100,
+                  );
                   const isSelected = selectedRoomId === room.id;
 
                   return (
@@ -352,8 +405,8 @@ export function HotelDetailPageNew() {
                       key={room.id}
                       className={`border-2 rounded-2xl overflow-hidden transition-all ${
                         isSelected
-                          ? 'border-[#1abc9c] shadow-xl bg-[#1abc9c]/5'
-                          : 'border-[#eaeaea] hover:border-[#1abc9c]/50 hover:shadow-lg bg-white'
+                          ? "border-[#1abc9c] shadow-xl bg-[#1abc9c]/5"
+                          : "border-[#eaeaea] hover:border-[#1abc9c]/50 hover:shadow-lg bg-white"
                       }`}
                     >
                       {/* Mobile: Vertical Layout */}
@@ -365,7 +418,7 @@ export function HotelDetailPageNew() {
                             alt={room.name}
                             className="w-full h-full object-cover"
                           />
-                          
+
                           {/* Savings Badge */}
                           {savings > 0 && (
                             <div className="absolute top-3 right-3 bg-[#10b981] text-white px-3 py-1.5 rounded-lg shadow-lg font-['Inter:Bold',sans-serif] text-[12px] flex items-center gap-1">
@@ -381,7 +434,7 @@ export function HotelDetailPageNew() {
                             <h3 className="font-['Poppins:SemiBold',sans-serif] text-[18px] text-[#3b3b3b] flex-1">
                               {room.name}
                             </h3>
-                            
+
                             {/* Price - Mobile */}
                             <div className="text-right ml-3">
                               {room.otaPrice > room.price && (
@@ -402,35 +455,43 @@ export function HotelDetailPageNew() {
                               </div>
                             </div>
                           </div>
-                          
+
                           {/* Room Specs */}
                           <div className="flex flex-wrap items-center gap-2 mb-3 text-[13px] text-[#6b7280]">
                             <div className="flex items-center gap-1">
                               <Maximize2 className="w-3.5 h-3.5" />
-                              <span className="font-['Inter:Regular',sans-serif]">{room.size}m²</span>
+                              <span className="font-['Inter:Regular',sans-serif]">
+                                {room.size}m²
+                              </span>
                             </div>
                             <div className="w-1 h-1 bg-[#d1d5db] rounded-full" />
                             <div className="flex items-center gap-1">
                               <Bed className="w-3.5 h-3.5" />
-                              <span className="font-['Inter:Regular',sans-serif]">{room.beds}</span>
+                              <span className="font-['Inter:Regular',sans-serif]">
+                                {room.beds}
+                              </span>
                             </div>
                             <div className="w-1 h-1 bg-[#d1d5db] rounded-full" />
                             <div className="flex items-center gap-1">
                               <User2 className="w-3.5 h-3.5" />
-                              <span className="font-['Inter:Regular',sans-serif]">Up to {room.maxGuests}</span>
+                              <span className="font-['Inter:Regular',sans-serif]">
+                                Up to {room.maxGuests}
+                              </span>
                             </div>
                           </div>
 
                           {/* Amenities */}
                           <div className="flex flex-wrap gap-1.5 mb-3">
-                            {room.amenities.slice(0, 4).map((amenity, index) => (
-                              <span
-                                key={index}
-                                className="px-2 py-1 bg-[#f9fafb] border border-[#eaeaea] text-[#6b7280] rounded-md text-[11px] font-['Inter:Medium',sans-serif]"
-                              >
-                                {amenity}
-                              </span>
-                            ))}
+                            {room.amenities
+                              .slice(0, 4)
+                              .map((amenity, index) => (
+                                <span
+                                  key={index}
+                                  className="px-2 py-1 bg-[#f9fafb] border border-[#eaeaea] text-[#6b7280] rounded-md text-[11px] font-['Inter:Medium',sans-serif]"
+                                >
+                                  {amenity}
+                                </span>
+                              ))}
                           </div>
 
                           {/* Cancellation */}
@@ -445,7 +506,7 @@ export function HotelDetailPageNew() {
                               </div>
                             </div>
                           </div>
-                          
+
                           {room.availability <= 3 && (
                             <div className="inline-flex items-center gap-1.5 bg-[#fee2e2] border border-[#fca5a5] text-[#dc2626] px-2.5 py-1 rounded-lg font-['Inter:Bold',sans-serif] text-[11px] mb-3">
                               <Clock className="w-3.5 h-3.5" />
@@ -458,8 +519,8 @@ export function HotelDetailPageNew() {
                             onClick={() => handleRoomSelect(room)}
                             className={`w-full py-3 rounded-xl font-['Inter:Bold',sans-serif] text-[15px] transition-all min-h-[48px] ${
                               isSelected
-                                ? 'bg-[#1abc9c] text-white'
-                                : 'bg-[#1abc9c] text-white hover:bg-[#16a085]'
+                                ? "bg-[#1abc9c] text-white"
+                                : "bg-[#1abc9c] text-white hover:bg-[#16a085]"
                             }`}
                           >
                             {isSelected ? (
@@ -468,7 +529,7 @@ export function HotelDetailPageNew() {
                                 Selected
                               </span>
                             ) : (
-                              'Select This Room'
+                              "Select This Room"
                             )}
                           </button>
                         </div>
@@ -483,7 +544,7 @@ export function HotelDetailPageNew() {
                             alt={room.name}
                             className="w-full h-full object-cover group-hover/img:scale-110 transition-transform duration-700"
                           />
-                          
+
                           {/* Savings Badge */}
                           {savings > 0 && (
                             <div className="absolute top-3 right-3 bg-[#10b981] text-white px-3 py-1.5 rounded-lg shadow-lg font-['Inter:Bold',sans-serif] text-[13px] flex items-center gap-1">
@@ -501,7 +562,7 @@ export function HotelDetailPageNew() {
                                 <h3 className="font-['Poppins:SemiBold',sans-serif] text-[22px] text-[#3b3b3b] mb-3">
                                   {room.name}
                                 </h3>
-                                
+
                                 {/* Room Specs */}
                                 <div className="flex items-center gap-4 mb-4">
                                   <div className="flex items-center gap-2 text-[#6b7280]">
@@ -528,14 +589,19 @@ export function HotelDetailPageNew() {
 
                                 {/* Amenities Grid */}
                                 <div className="grid grid-cols-2 gap-2 mb-4">
-                                  {room.amenities.slice(0, 6).map((amenity, index) => (
-                                    <div key={index} className="flex items-center gap-2">
-                                      <Check className="w-3.5 h-3.5 text-[#1abc9c]" />
-                                      <span className="font-['Inter:Regular',sans-serif] text-[13px] text-[#3b3b3b]">
-                                        {amenity}
-                                      </span>
-                                    </div>
-                                  ))}
+                                  {room.amenities
+                                    .slice(0, 6)
+                                    .map((amenity, index) => (
+                                      <div
+                                        key={index}
+                                        className="flex items-center gap-2"
+                                      >
+                                        <Check className="w-3.5 h-3.5 text-[#1abc9c]" />
+                                        <span className="font-['Inter:Regular',sans-serif] text-[13px] text-[#3b3b3b]">
+                                          {amenity}
+                                        </span>
+                                      </div>
+                                    ))}
                                 </div>
 
                                 {/* Cancellation Policy */}
@@ -572,7 +638,7 @@ export function HotelDetailPageNew() {
                                 <div className="font-['Inter:Regular',sans-serif] text-[14px] text-[#6b7280] mb-3">
                                   per night
                                 </div>
-                                
+
                                 {room.availability <= 3 && (
                                   <div className="inline-flex items-center gap-1.5 bg-[#fee2e2] border border-[#fca5a5] text-[#dc2626] px-3 py-1.5 rounded-lg font-['Inter:Bold',sans-serif] text-[12px] mb-4">
                                     <Clock className="w-3.5 h-3.5" />
@@ -588,8 +654,8 @@ export function HotelDetailPageNew() {
                             onClick={() => handleRoomSelect(room)}
                             className={`w-full py-4 rounded-xl font-['Inter:Bold',sans-serif] text-[16px] transition-all relative overflow-hidden group/btn ${
                               isSelected
-                                ? 'bg-[#1abc9c] text-white'
-                                : 'bg-[#1abc9c] text-white hover:bg-[#16a085]'
+                                ? "bg-[#1abc9c] text-white"
+                                : "bg-[#1abc9c] text-white hover:bg-[#16a085]"
                             }`}
                           >
                             <span className="relative z-10 flex items-center justify-center gap-2">
@@ -599,7 +665,7 @@ export function HotelDetailPageNew() {
                                   Selected
                                 </>
                               ) : (
-                                'Select This Room'
+                                "Select This Room"
                               )}
                             </span>
                             {!isSelected && (
@@ -643,9 +709,9 @@ export function HotelDetailPageNew() {
                       </div>
                     </div>
                   </div>
-                  
+
                   <div className="h-px bg-[#eaeaea] mb-3" />
-                  
+
                   <div className="flex items-center justify-between mb-3">
                     <div className="flex-1">
                       <div className="font-['Inter:Medium',sans-serif] text-[11px] text-[#8c8c8c] uppercase tracking-wide mb-1">
@@ -659,9 +725,9 @@ export function HotelDetailPageNew() {
                       </div>
                     </div>
                   </div>
-                  
+
                   <div className="h-px bg-[#eaeaea] mb-3" />
-                  
+
                   <div className="flex items-center justify-between">
                     <div className="flex-1">
                       <div className="font-['Inter:Medium',sans-serif] text-[11px] text-[#8c8c8c] uppercase tracking-wide mb-1">
@@ -701,7 +767,8 @@ export function HotelDetailPageNew() {
                             {selectedRoom.name}
                           </div>
                           <div className="font-['Inter:Regular',sans-serif] text-[13px] text-[#6b7280]">
-                            {selectedRoom.beds} • Up to {selectedRoom.maxGuests} guests
+                            {selectedRoom.beds} • Up to {selectedRoom.maxGuests}{" "}
+                            guests
                           </div>
                         </div>
                       </div>
@@ -716,20 +783,22 @@ export function HotelDetailPageNew() {
                             ${selectedRoom.price * nights}
                           </span>
                         </div>
-                        
+
                         {selectedRoom.otaPrice > selectedRoom.price && (
                           <div className="flex items-center justify-between">
                             <span className="font-['Inter:Regular',sans-serif] text-[13px] text-[#10b981]">
                               Direct booking savings
                             </span>
                             <span className="font-['Inter:Bold',sans-serif] text-[14px] text-[#10b981]">
-                              -${(selectedRoom.otaPrice - selectedRoom.price) * nights}
+                              -$
+                              {(selectedRoom.otaPrice - selectedRoom.price) *
+                                nights}
                             </span>
                           </div>
                         )}
 
                         <div className="h-px bg-[#1abc9c]/20 my-3" />
-                        
+
                         <div className="flex items-center justify-between">
                           <span className="font-['Inter:Bold',sans-serif] text-[16px] text-[#3b3b3b]">
                             Total Price
@@ -846,7 +915,7 @@ export function HotelDetailPageNew() {
                   <ChevronRight className="w-4 h-4" />
                 </>
               ) : (
-                'Select Room'
+                "Select Room"
               )}
             </button>
           </div>

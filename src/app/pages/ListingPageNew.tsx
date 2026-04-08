@@ -3,9 +3,20 @@ import { Link } from "react-router";
 import { Navigation } from "../components/Navigation";
 import { Footer } from "../components/Footer";
 import { hotels } from "../data/mockData";
-import { 
-  MapPin, Star, ChevronDown, ChevronUp, Search, SlidersHorizontal, 
-  Wifi, Coffee, Utensils, AirVent, X, TrendingDown, Sparkles
+import {
+  MapPin,
+  Star,
+  ChevronDown,
+  ChevronUp,
+  Search,
+  SlidersHorizontal,
+  Wifi,
+  Coffee,
+  Utensils,
+  AirVent,
+  X,
+  TrendingDown,
+  Sparkles,
 } from "lucide-react";
 
 interface Hotel {
@@ -30,7 +41,8 @@ const mockHotels: Hotel[] = hotels.map((hotel) => {
   const otaPrices = hotel.rooms.map((room) => room.otaPrice);
   const directPrice = directPrices.length ? Math.min(...directPrices) : 0;
   const otaPrice = otaPrices.length ? Math.min(...otaPrices) : 0;
-  const savings = otaPrice && directPrice ? Math.max(0, otaPrice - directPrice) : 0;
+  const savings =
+    otaPrice && directPrice ? Math.max(0, otaPrice - directPrice) : 0;
 
   return {
     id: hotel.id,
@@ -52,22 +64,32 @@ export function ListingPageNew() {
   const [priceRange, setPriceRange] = useState<[number, number]>([0, 200]);
   const [selectedStars, setSelectedStars] = useState<number[]>([]);
   const [selectedAmenities, setSelectedAmenities] = useState<string[]>([]);
-  const [selectedNeighborhoods, setSelectedNeighborhoods] = useState<string[]>([]);
+  const [selectedNeighborhoods, setSelectedNeighborhoods] = useState<string[]>(
+    [],
+  );
   const [sortBy, setSortBy] = useState<string>("recommended");
-  const [searchTerm, setSearchTerm] = useState("Istanbul, Turkey");
+  const [searchTerm, setSearchTerm] = useState("Turkey");
   const [showFilters, setShowFilters] = useState(true);
   const [showMobileFilters, setShowMobileFilters] = useState(false);
 
   // Filter hotels
   const filteredHotels = mockHotels.filter((hotel) => {
-    const matchesPrice = hotel.directPrice >= priceRange[0] && hotel.directPrice <= priceRange[1];
-    const matchesStars = selectedStars.length === 0 || selectedStars.includes(hotel.rating);
-    const matchesAmenities = selectedAmenities.length === 0 || 
-      selectedAmenities.every(amenity => hotel.amenities.some(a => a.includes(amenity)));
-    const matchesNeighborhood = selectedNeighborhoods.length === 0 || 
+    const matchesPrice =
+      hotel.directPrice >= priceRange[0] && hotel.directPrice <= priceRange[1];
+    const matchesStars =
+      selectedStars.length === 0 || selectedStars.includes(hotel.rating);
+    const matchesAmenities =
+      selectedAmenities.length === 0 ||
+      selectedAmenities.every((amenity) =>
+        hotel.amenities.some((a) => a.includes(amenity)),
+      );
+    const matchesNeighborhood =
+      selectedNeighborhoods.length === 0 ||
       selectedNeighborhoods.includes(hotel.neighborhood);
 
-    return matchesPrice && matchesStars && matchesAmenities && matchesNeighborhood;
+    return (
+      matchesPrice && matchesStars && matchesAmenities && matchesNeighborhood
+    );
   });
 
   // Sort hotels
@@ -85,20 +107,24 @@ export function ListingPageNew() {
   });
 
   const toggleStar = (star: number) => {
-    setSelectedStars(prev => 
-      prev.includes(star) ? prev.filter(s => s !== star) : [...prev, star]
+    setSelectedStars((prev) =>
+      prev.includes(star) ? prev.filter((s) => s !== star) : [...prev, star],
     );
   };
 
   const toggleAmenity = (amenity: string) => {
-    setSelectedAmenities(prev =>
-      prev.includes(amenity) ? prev.filter(a => a !== amenity) : [...prev, amenity]
+    setSelectedAmenities((prev) =>
+      prev.includes(amenity)
+        ? prev.filter((a) => a !== amenity)
+        : [...prev, amenity],
     );
   };
 
   const toggleNeighborhood = (neighborhood: string) => {
-    setSelectedNeighborhoods(prev =>
-      prev.includes(neighborhood) ? prev.filter(n => n !== neighborhood) : [...prev, neighborhood]
+    setSelectedNeighborhoods((prev) =>
+      prev.includes(neighborhood)
+        ? prev.filter((n) => n !== neighborhood)
+        : [...prev, neighborhood],
     );
   };
 
@@ -109,8 +135,12 @@ export function ListingPageNew() {
     setSelectedNeighborhoods([]);
   };
 
-  const hasActiveFilters = selectedStars.length > 0 || selectedAmenities.length > 0 || 
-    selectedNeighborhoods.length > 0 || priceRange[0] > 0 || priceRange[1] < 200;
+  const hasActiveFilters =
+    selectedStars.length > 0 ||
+    selectedAmenities.length > 0 ||
+    selectedNeighborhoods.length > 0 ||
+    priceRange[0] > 0 ||
+    priceRange[1] < 200;
 
   return (
     <div className="bg-[#fafafa] min-h-screen">
@@ -122,7 +152,7 @@ export function ListingPageNew() {
           <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
             <div>
               <h1 className="font-['Poppins:Bold',sans-serif] text-[24px] md:text-[40px] leading-[32px] md:leading-[48px] text-[#3b3b3b] mb-2">
-                Hotels in Istanbul
+                Hotels in Turkey
               </h1>
               <p className="font-['Inter:Regular',sans-serif] text-[14px] md:text-[16px] text-[#8c8c8c]">
                 {filteredHotels.length} properties found
@@ -137,7 +167,7 @@ export function ListingPageNew() {
                   type="text"
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
-                  placeholder="Istanbul, Turkey"
+                  placeholder="Turkey"
                   className="w-full pl-10 md:pl-12 pr-3 md:pr-4 py-2.5 md:py-3 border border-[#eaeaea] rounded-lg font-['Inter:Regular',sans-serif] text-[14px] md:text-[16px] focus:outline-none focus:border-[#1abc9c] focus:ring-2 focus:ring-[#1abc9c]/20 transition-all bg-white"
                 />
               </div>
@@ -150,10 +180,15 @@ export function ListingPageNew() {
             className="md:hidden mt-4 w-full flex items-center justify-center gap-2 bg-white border-2 border-[#e5e7eb] hover:border-[#1abc9c] px-4 py-3 rounded-xl transition-colors"
           >
             <SlidersHorizontal className="w-4 h-4 text-[#3b3b3b]" />
-            <span className="font-['Inter:SemiBold',sans-serif] text-[14px] text-[#3b3b3b]">Filters</span>
+            <span className="font-['Inter:SemiBold',sans-serif] text-[14px] text-[#3b3b3b]">
+              Filters
+            </span>
             {hasActiveFilters && (
               <span className="bg-[#1abc9c] text-white text-[10px] font-bold px-2 py-0.5 rounded-full">
-                {(selectedStars.length + selectedAmenities.length + selectedNeighborhoods.length + (priceRange[0] !== 0 || priceRange[1] !== 200 ? 1 : 0))}
+                {selectedStars.length +
+                  selectedAmenities.length +
+                  selectedNeighborhoods.length +
+                  (priceRange[0] !== 0 || priceRange[1] !== 200 ? 1 : 0)}
               </span>
             )}
           </button>
@@ -174,11 +209,15 @@ export function ListingPageNew() {
               <div className="flex items-center gap-3 mb-4">
                 <div className="flex-1">
                   <div className="relative">
-                    <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[#6b7280] text-[14px]">$</span>
+                    <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[#6b7280] text-[14px]">
+                      $
+                    </span>
                     <input
                       type="number"
                       value={priceRange[0]}
-                      onChange={(e) => setPriceRange([Number(e.target.value), priceRange[1]])}
+                      onChange={(e) =>
+                        setPriceRange([Number(e.target.value), priceRange[1]])
+                      }
                       className="w-full pl-6 pr-3 py-2 bg-[#fafafa] border border-[#e5e7eb] rounded-lg text-[14px] text-[#3b3b3b] focus:outline-none focus:border-[#1abc9c] focus:bg-white focus:ring-2 focus:ring-[#1abc9c]/10 font-['Inter:Medium',sans-serif] transition-all"
                     />
                   </div>
@@ -186,11 +225,15 @@ export function ListingPageNew() {
                 <span className="text-[#8c8c8c] text-[14px]">-</span>
                 <div className="flex-1">
                   <div className="relative">
-                    <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[#6b7280] text-[14px]">$</span>
+                    <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[#6b7280] text-[14px]">
+                      $
+                    </span>
                     <input
                       type="number"
                       value={priceRange[1]}
-                      onChange={(e) => setPriceRange([priceRange[0], Number(e.target.value)])}
+                      onChange={(e) =>
+                        setPriceRange([priceRange[0], Number(e.target.value)])
+                      }
                       className="w-full pl-6 pr-3 py-2 bg-[#fafafa] border border-[#e5e7eb] rounded-lg text-[14px] text-[#3b3b3b] focus:outline-none focus:border-[#1abc9c] focus:bg-white focus:ring-2 focus:ring-[#1abc9c]/10 font-['Inter:Medium',sans-serif] transition-all"
                     />
                   </div>
@@ -202,7 +245,9 @@ export function ListingPageNew() {
                 min="0"
                 max="200"
                 value={priceRange[1]}
-                onChange={(e) => setPriceRange([priceRange[0], Number(e.target.value)])}
+                onChange={(e) =>
+                  setPriceRange([priceRange[0], Number(e.target.value)])
+                }
                 className="w-full accent-[#1abc9c] h-2 cursor-pointer"
               />
             </div>
@@ -218,7 +263,10 @@ export function ListingPageNew() {
 
               <div className="space-y-3">
                 {[5, 4, 3].map((star) => (
-                  <label key={star} className="flex items-center gap-3 cursor-pointer group hover:bg-[#fafafa] p-2 -ml-2 rounded-lg transition-all">
+                  <label
+                    key={star}
+                    className="flex items-center gap-3 cursor-pointer group hover:bg-[#fafafa] p-2 -ml-2 rounded-lg transition-all"
+                  >
                     <input
                       type="checkbox"
                       checked={selectedStars.includes(star)}
@@ -227,7 +275,10 @@ export function ListingPageNew() {
                     />
                     <div className="flex items-center gap-1">
                       {[...Array(star)].map((_, i) => (
-                        <Star key={i} className="w-3.5 h-3.5 fill-[#FFA500] text-[#FFA500]" />
+                        <Star
+                          key={i}
+                          className="w-3.5 h-3.5 fill-[#FFA500] text-[#FFA500]"
+                        />
                       ))}
                     </div>
                     <span className="font-['Inter:Regular',sans-serif] text-[14px] text-[#3b3b3b] group-hover:text-[#1abc9c] transition-colors">
@@ -254,9 +305,12 @@ export function ListingPageNew() {
                   { value: "Airport", label: "Airport Shuttle" },
                   { value: "AC", label: "AC" },
                   { value: "Restaurant", label: "Restaurant" },
-                  { value: "Sea View", label: "Sea View" }
+                  { value: "Sea View", label: "Sea View" },
                 ].map((amenity) => (
-                  <label key={amenity.value} className="flex items-center gap-3 cursor-pointer group hover:bg-[#fafafa] p-2 -ml-2 rounded-lg transition-all">
+                  <label
+                    key={amenity.value}
+                    className="flex items-center gap-3 cursor-pointer group hover:bg-[#fafafa] p-2 -ml-2 rounded-lg transition-all"
+                  >
                     <input
                       type="checkbox"
                       checked={selectedAmenities.includes(amenity.value)}
@@ -282,7 +336,10 @@ export function ListingPageNew() {
 
               <div className="space-y-3">
                 {["Fatih", "Beyoğlu"].map((neighborhood) => (
-                  <label key={neighborhood} className="flex items-center gap-3 cursor-pointer group hover:bg-[#fafafa] p-2 -ml-2 rounded-lg transition-all">
+                  <label
+                    key={neighborhood}
+                    className="flex items-center gap-3 cursor-pointer group hover:bg-[#fafafa] p-2 -ml-2 rounded-lg transition-all"
+                  >
                     <input
                       type="checkbox"
                       checked={selectedNeighborhoods.includes(neighborhood)}
@@ -320,7 +377,8 @@ export function ListingPageNew() {
                     No hotels found
                   </h3>
                   <p className="font-['Inter:Regular',sans-serif] text-[14px] md:text-[16px] text-[#6b7280] mb-6">
-                    No hotels match your current filters. Try adjusting your search criteria.
+                    No hotels match your current filters. Try adjusting your
+                    search criteria.
                   </p>
                   <button
                     onClick={clearAllFilters}
@@ -342,11 +400,11 @@ export function ListingPageNew() {
 
         {/* Mobile Filter Modal - Bottom Sheet */}
         {showMobileFilters && (
-          <div 
-            className="md:hidden fixed inset-0 bg-black/60 z-50 animate-in fade-in duration-200" 
+          <div
+            className="md:hidden fixed inset-0 bg-black/60 z-50 animate-in fade-in duration-200"
             onClick={() => setShowMobileFilters(false)}
           >
-            <div 
+            <div
               className="absolute bottom-0 left-0 right-0 bg-white rounded-t-3xl max-h-[85vh] overflow-hidden animate-in slide-in-from-bottom duration-300"
               onClick={(e) => e.stopPropagation()}
             >
@@ -355,14 +413,14 @@ export function ListingPageNew() {
                 <h2 className="font-['Poppins:Bold',sans-serif] text-[18px] text-[#3b3b3b]">
                   Filters
                 </h2>
-                <button 
-                  onClick={() => setShowMobileFilters(false)} 
+                <button
+                  onClick={() => setShowMobileFilters(false)}
                   className="p-2 hover:bg-[#f9fafb] rounded-full transition-colors"
                 >
                   <X className="w-5 h-5 text-[#3b3b3b]" />
                 </button>
               </div>
-              
+
               {/* Modal Content - Scrollable */}
               <div className="overflow-y-auto max-h-[calc(85vh-140px)] px-5 py-4 space-y-6">
                 {/* Price Range Filter */}
@@ -374,11 +432,18 @@ export function ListingPageNew() {
                   <div className="flex items-center gap-3 mb-4">
                     <div className="flex-1">
                       <div className="relative">
-                        <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[#6b7280] text-[14px]">$</span>
+                        <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[#6b7280] text-[14px]">
+                          $
+                        </span>
                         <input
                           type="number"
                           value={priceRange[0]}
-                          onChange={(e) => setPriceRange([Number(e.target.value), priceRange[1]])}
+                          onChange={(e) =>
+                            setPriceRange([
+                              Number(e.target.value),
+                              priceRange[1],
+                            ])
+                          }
                           className="w-full pl-6 pr-3 py-2 bg-[#fafafa] border border-[#e5e7eb] rounded-lg text-[14px] text-[#3b3b3b] focus:outline-none focus:border-[#1abc9c] focus:bg-white focus:ring-2 focus:ring-[#1abc9c]/10 font-['Inter:Medium',sans-serif] transition-all"
                         />
                       </div>
@@ -386,11 +451,18 @@ export function ListingPageNew() {
                     <span className="text-[#8c8c8c] text-[14px]">-</span>
                     <div className="flex-1">
                       <div className="relative">
-                        <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[#6b7280] text-[14px]">$</span>
+                        <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[#6b7280] text-[14px]">
+                          $
+                        </span>
                         <input
                           type="number"
                           value={priceRange[1]}
-                          onChange={(e) => setPriceRange([priceRange[0], Number(e.target.value)])}
+                          onChange={(e) =>
+                            setPriceRange([
+                              priceRange[0],
+                              Number(e.target.value),
+                            ])
+                          }
                           className="w-full pl-6 pr-3 py-2 bg-[#fafafa] border border-[#e5e7eb] rounded-lg text-[14px] text-[#3b3b3b] focus:outline-none focus:border-[#1abc9c] focus:bg-white focus:ring-2 focus:ring-[#1abc9c]/10 font-['Inter:Medium',sans-serif] transition-all"
                         />
                       </div>
@@ -402,7 +474,9 @@ export function ListingPageNew() {
                     min="0"
                     max="200"
                     value={priceRange[1]}
-                    onChange={(e) => setPriceRange([priceRange[0], Number(e.target.value)])}
+                    onChange={(e) =>
+                      setPriceRange([priceRange[0], Number(e.target.value)])
+                    }
                     className="w-full accent-[#1abc9c] h-2 cursor-pointer"
                   />
                 </div>
@@ -415,7 +489,10 @@ export function ListingPageNew() {
 
                   <div className="space-y-3">
                     {[5, 4, 3].map((star) => (
-                      <label key={star} className="flex items-center gap-3 cursor-pointer group hover:bg-[#fafafa] p-2 -ml-2 rounded-lg transition-all min-h-[44px]">
+                      <label
+                        key={star}
+                        className="flex items-center gap-3 cursor-pointer group hover:bg-[#fafafa] p-2 -ml-2 rounded-lg transition-all min-h-[44px]"
+                      >
                         <input
                           type="checkbox"
                           checked={selectedStars.includes(star)}
@@ -424,7 +501,10 @@ export function ListingPageNew() {
                         />
                         <div className="flex items-center gap-1">
                           {[...Array(star)].map((_, i) => (
-                            <Star key={i} className="w-3.5 h-3.5 fill-[#FFA500] text-[#FFA500]" />
+                            <Star
+                              key={i}
+                              className="w-3.5 h-3.5 fill-[#FFA500] text-[#FFA500]"
+                            />
                           ))}
                         </div>
                         <span className="font-['Inter:Regular',sans-serif] text-[14px] text-[#3b3b3b] group-hover:text-[#1abc9c] transition-colors">
@@ -448,9 +528,12 @@ export function ListingPageNew() {
                       { value: "Airport", label: "Airport Shuttle" },
                       { value: "AC", label: "AC" },
                       { value: "Restaurant", label: "Restaurant" },
-                      { value: "Sea View", label: "Sea View" }
+                      { value: "Sea View", label: "Sea View" },
                     ].map((amenity) => (
-                      <label key={amenity.value} className="flex items-center gap-3 cursor-pointer group hover:bg-[#fafafa] p-2 -ml-2 rounded-lg transition-all min-h-[44px]">
+                      <label
+                        key={amenity.value}
+                        className="flex items-center gap-3 cursor-pointer group hover:bg-[#fafafa] p-2 -ml-2 rounded-lg transition-all min-h-[44px]"
+                      >
                         <input
                           type="checkbox"
                           checked={selectedAmenities.includes(amenity.value)}
@@ -473,7 +556,10 @@ export function ListingPageNew() {
 
                   <div className="space-y-3">
                     {["Fatih", "Beyoğlu"].map((neighborhood) => (
-                      <label key={neighborhood} className="flex items-center gap-3 cursor-pointer group hover:bg-[#fafafa] p-2 -ml-2 rounded-lg transition-all min-h-[44px]">
+                      <label
+                        key={neighborhood}
+                        className="flex items-center gap-3 cursor-pointer group hover:bg-[#fafafa] p-2 -ml-2 rounded-lg transition-all min-h-[44px]"
+                      >
                         <input
                           type="checkbox"
                           checked={selectedNeighborhoods.includes(neighborhood)}
@@ -497,7 +583,7 @@ export function ListingPageNew() {
                   Clear All Filters
                 </button>
               </div>
-              
+
               {/* Modal Footer - Sticky */}
               <div className="sticky bottom-0 bg-white border-t border-[#e5e7eb] px-5 py-4">
                 <button
@@ -531,7 +617,7 @@ function HotelCard({ hotel }: { hotel: Hotel }) {
       >
         {/* Image - Top - Full Width */}
         <div className="relative w-full h-[220px] overflow-hidden">
-          <img 
+          <img
             src={hotel.image}
             alt={hotel.name}
             className="w-full h-full object-cover"
@@ -539,8 +625,7 @@ function HotelCard({ hotel }: { hotel: Hotel }) {
           {/* Save Badge */}
           {hotel.badge && (
             <div className="absolute top-3 right-3 bg-[#10b981] text-white px-3 py-1.5 rounded-lg shadow-lg font-['Inter:Bold',sans-serif] text-[12px] flex items-center gap-1">
-              <TrendingDown className="w-4 h-4" />
-              -{savingsPercent}%
+              <TrendingDown className="w-4 h-4" />-{savingsPercent}%
             </div>
           )}
         </div>
@@ -564,12 +649,12 @@ function HotelCard({ hotel }: { hotel: Hotel }) {
           <div className="flex items-center gap-2 mb-3">
             <div className="flex items-center gap-0.5">
               {[...Array(5)].map((_, i) => (
-                <Star 
-                  key={i} 
+                <Star
+                  key={i}
                   className={`w-3.5 h-3.5 ${
-                    i < fullStars 
-                      ? 'fill-[#FFA500] text-[#FFA500]' 
-                      : 'fill-[#e5e7eb] text-[#e5e7eb]'
+                    i < fullStars
+                      ? "fill-[#FFA500] text-[#FFA500]"
+                      : "fill-[#e5e7eb] text-[#e5e7eb]"
                   }`}
                 />
               ))}
@@ -614,7 +699,7 @@ function HotelCard({ hotel }: { hotel: Hotel }) {
                 </span>
               </div>
             </div>
-            
+
             {/* View Button */}
             <div className="bg-[#1abc9c] text-white px-5 py-2.5 rounded-lg font-['Inter:SemiBold',sans-serif] text-[14px] min-h-[44px] flex items-center justify-center">
               View
@@ -630,15 +715,15 @@ function HotelCard({ hotel }: { hotel: Hotel }) {
       >
         {/* Image */}
         <div className="relative h-[200px] overflow-hidden">
-          <img 
+          <img
             src={hotel.image}
             alt={hotel.name}
             className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
           />
-          
+
           {/* Gradient Overlay */}
           <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-          
+
           {/* Save Badge - Top Right */}
           {hotel.badge && (
             <div className="absolute top-3 right-3 bg-[#10b981] text-white px-3 py-1.5 rounded-lg shadow-lg font-['Inter:Bold',sans-serif] text-[12px] flex items-center gap-1">
@@ -667,12 +752,12 @@ function HotelCard({ hotel }: { hotel: Hotel }) {
           <div className="flex items-center gap-2 mb-4">
             <div className="flex items-center gap-0.5">
               {[...Array(5)].map((_, i) => (
-                <Star 
-                  key={i} 
+                <Star
+                  key={i}
                   className={`w-4 h-4 ${
-                    i < fullStars 
-                      ? 'fill-[#FFA500] text-[#FFA500]' 
-                      : 'fill-[#e5e7eb] text-[#e5e7eb]'
+                    i < fullStars
+                      ? "fill-[#FFA500] text-[#FFA500]"
+                      : "fill-[#e5e7eb] text-[#e5e7eb]"
                   }`}
                 />
               ))}

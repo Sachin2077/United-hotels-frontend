@@ -236,7 +236,7 @@ export function SupportPage() {
                 Phone Support
               </h3>
               <p className="font-['Inter:Regular',sans-serif] text-[15px] text-[#6b7280] mb-5 leading-[24px]">
-                Available 9 AM - 10 PM (Istanbul time)
+                Available 9 AM - 10 PM (Turkey time)
               </p>
               <p className="font-['Inter:Bold',sans-serif] text-[18px] text-[#3b3b3b] mb-5">
                 +90 555 123 4567
@@ -389,7 +389,7 @@ export function SupportPage() {
                 Visit Our Office
               </h2>
               <p className="font-['Inter:Regular',sans-serif] text-[17px] text-[#6b7280] leading-[28px] mb-8">
-                While we're a digital-first platform, you're always welcome to visit our Istanbul office for in-person assistance with your booking or travel plans.
+                While we're a digital-first platform, you're always welcome to visit our Turkey office for in-person assistance with your booking or travel plans.
               </p>
 
               <div className="space-y-6">
@@ -403,7 +403,7 @@ export function SupportPage() {
                     </p>
                     <p className="font-['Inter:Regular',sans-serif] text-[15px] text-[#6b7280]">
                       Beyoğlu, İstiklal Caddesi No: 123<br />
-                      34433 Istanbul, Turkey
+                      34433 Turkey
                     </p>
                   </div>
                 </div>

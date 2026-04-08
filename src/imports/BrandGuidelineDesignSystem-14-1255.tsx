@@ -1331,7 +1331,7 @@ function Icon26() {
 function Container104() {
   return (
     <div className="absolute h-[23.991px] left-0 top-0 w-[123.608px]" data-name="Container">
-      <p className="absolute font-['Inter:Medium',sans-serif] font-medium leading-[24px] left-0 not-italic text-[#3b3b3b] text-[16px] top-[-1.18px]">Istanbul, Turkey</p>
+      <p className="absolute font-['Inter:Medium',sans-serif] font-medium leading-[24px] left-0 not-italic text-[#3b3b3b] text-[16px] top-[-1.18px]">Turkey</p>
     </div>
   );
 }

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router';
 import { Navigation } from '../components/Navigation';
 import { Footer } from '../components/Footer';
+import { resolveImage, handleImageError } from '../data/siteConfig';
 import { 
   Calendar, MapPin, X, Clock, Users, Download, 
   Mail, Phone, CheckCircle2, XCircle, History,
@@ -215,9 +216,10 @@ export function GuestPortal() {
                 <div className="grid grid-cols-[320px_1fr] gap-6 p-6">
                   {/* Image */}
                   <div className="relative rounded-xl overflow-hidden group">
-                    <img 
-                      src={booking.image} 
+                    <img
+                      src={resolveImage(booking.image)}
                       alt={booking.hotelName}
+                      onError={handleImageError}
                       className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                     />
                     
@@ -426,7 +428,7 @@ export function GuestPortal() {
               </h3>
               
               <p className="font-['Inter:Regular',sans-serif] text-[16px] text-[#6b7280] mb-8 leading-[26px]">
-                {activeTab === 'upcoming' && "You don't have any upcoming reservations. Start planning your next Istanbul adventure!"}
+                {activeTab === 'upcoming' && "You don't have any upcoming reservations. Start planning your next Turkey adventure!"}
                 {activeTab === 'past' && "You haven't completed any bookings yet. Book your first stay and create amazing memories."}
                 {activeTab === 'cancelled' && "You don't have any cancelled bookings. All your trips are on track!"}
               </p>
@@ -435,7 +437,7 @@ export function GuestPortal() {
                 to="/listing"
                 className="inline-flex items-center gap-2 bg-[#1abc9c] text-white px-8 py-4 rounded-xl hover:bg-[#16a085] transition-all font-['Inter:Bold',sans-serif] text-[16px]"
               >
-                Browse Hotels in Istanbul
+                Browse Hotels in Turkey
                 <ArrowRight className="w-5 h-5" />
               </Link>
             </div>
@@ -505,9 +507,10 @@ export function GuestPortal() {
               {/* Booking Summary */}
               <div className="bg-[#fafafa] rounded-xl p-4 mb-4">
                 <div className="flex items-center gap-3 mb-3">
-                  <img 
-                    src={selectedBooking.image} 
+                  <img
+                    src={resolveImage(selectedBooking.image)}
                     alt={selectedBooking.hotelName}
+                    onError={handleImageError}
                     className="w-16 h-16 rounded-lg object-cover"
                   />
                   <div>

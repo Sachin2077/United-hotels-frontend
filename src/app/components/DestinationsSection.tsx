@@ -168,7 +168,7 @@ export function DestinationsSection() {
     {
       image: imgImageTaksimBeyoglu,
       title: "Taksim & Beyoğlu",
-      description: "Modern Istanbul with nightlife, dining, and shopping",
+      description: "Modern Turkey with nightlife, dining, and shopping",
       hotelCount: 24,
       avgPrice: 120,
       rating: 4.7,
@@ -178,7 +178,7 @@ export function DestinationsSection() {
     {
       image: imgImageKadikoyAsianSide,
       title: "Kadıköy (Asian Side)",
-      description: "Local life, cafes, and authentic Istanbul experience",
+      description: "Local life, cafes, and authentic Turkey experience",
       hotelCount: 12,
       avgPrice: 85,
       rating: 4.9,
@@ -205,7 +205,7 @@ export function DestinationsSection() {
           </div>
           
           <h2 className="font-['Poppins:Bold',sans-serif] text-[32px] md:text-[56px] leading-[40px] md:leading-[68px] text-[#3b3b3b] mb-4 md:mb-6 px-4">
-            Where to Stay in Istanbul
+            Where to Stay in Turkey
           </h2>
           
           <p className="font-['Inter:Regular',sans-serif] text-[16px] md:text-[22px] leading-[26px] md:leading-[34px] text-[#6b7280] max-w-[720px] mx-auto px-4">

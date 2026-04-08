@@ -292,7 +292,7 @@ export function ListingPage() {
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#8c8c8c]" />
               <input
                 type="text"
-                placeholder="Istanbul, Turkey"
+                placeholder="Turkey"
                 className="w-full pl-10 pr-3 py-2.5 md:py-3 border border-[#e5e7eb] rounded-xl font-['Inter:Regular',sans-serif] text-[14px] md:text-[15px] focus:outline-none focus:border-[#1abc9c] transition-colors"
               />
             </div>
@@ -364,7 +364,7 @@ export function ListingPage() {
             <div className="flex items-center justify-between mb-4">
               <div>
                 <h1 className="font-['Poppins:Bold',sans-serif] text-[18px] md:text-[28px] text-[#3b3b3b] mb-1">
-                  Istanbul Hotels
+                  Turkey Hotels
                 </h1>
                 <p className="font-['Inter:Regular',sans-serif] text-[12px] md:text-[14px] text-[#8c8c8c]">
                   {hotels.length} properties

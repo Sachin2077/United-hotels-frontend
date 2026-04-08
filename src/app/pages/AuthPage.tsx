@@ -402,7 +402,7 @@ export function AuthPage() {
 
           <div className="mt-12 pt-8 border-t border-white/20">
             <p className="font-['Inter:Regular',sans-serif] text-[16px] text-white/90 italic">
-              "Creating an account made managing my Istanbul bookings so much easier. Highly recommend!"
+              "Creating an account made managing my Turkey bookings so much easier. Highly recommend!"
             </p>
             <p className="font-['Inter:SemiBold',sans-serif] text-[15px] text-white mt-3">
               — Sarah M., Verified Guest

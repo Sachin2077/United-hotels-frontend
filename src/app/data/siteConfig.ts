@@ -6,3 +6,27 @@ export const featuredImages = [
   "/figma-assets/8f984202fbaeba666218cc18c77f76d76937ac95.png",
 ];
 export const placeholderImage = "/figma-assets/9783e6851bc031fabe001ad50fc466eb1ba42e2e.png";
+
+/**
+ * Resolve a hotel/room image URL, falling back to the shared placeholder if
+ * the source is empty, missing, or otherwise invalid.
+ */
+export function resolveImage(src?: string | null): string {
+  if (!src || typeof src !== "string" || src.trim() === "") {
+    return placeholderImage;
+  }
+  return src;
+}
+
+/**
+ * onError handler for <img> elements — swaps a broken image to the shared
+ * full-width placeholder so the layout never shows an empty/broken state.
+ */
+export function handleImageError(
+  e: React.SyntheticEvent<HTMLImageElement, Event>,
+) {
+  const img = e.currentTarget;
+  if (!img.src.endsWith(placeholderImage)) {
+    img.src = placeholderImage;
+  }
+}

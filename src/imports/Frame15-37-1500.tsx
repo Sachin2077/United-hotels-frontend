@@ -2506,7 +2506,7 @@ function TextInput() {
   return (
     <div className="absolute h-[49px] left-0 rounded-[8px] top-[-1px] w-[1358px]" data-name="Text Input">
       <div className="content-stretch flex items-center overflow-clip pl-[40px] pr-[16px] py-[12px] relative rounded-[inherit] size-full">
-        <p className="font-['Inter:Regular',sans-serif] font-normal leading-[normal] not-italic relative shrink-0 text-[16px] text-[rgba(10,10,10,0.5)] whitespace-nowrap">Istanbul, Turkey</p>
+        <p className="font-['Inter:Regular',sans-serif] font-normal leading-[normal] not-italic relative shrink-0 text-[16px] text-[rgba(10,10,10,0.5)] whitespace-nowrap">Turkey</p>
       </div>
       <div aria-hidden="true" className="absolute border-[#eaeaea] border-[0.727px] border-solid inset-0 pointer-events-none rounded-[8px]" />
     </div>
@@ -2555,7 +2555,7 @@ function Frame10() {
 function Heading() {
   return (
     <div className="h-[42px] relative shrink-0 w-full" data-name="Heading 1">
-      <p className="absolute font-['Poppins:Bold',sans-serif] leading-[42px] left-0 not-italic text-[#3b3b3b] text-[28px] top-[1.45px] whitespace-nowrap">Budget Hotels in Istanbul</p>
+      <p className="absolute font-['Poppins:Bold',sans-serif] leading-[42px] left-0 not-italic text-[#3b3b3b] text-[28px] top-[1.45px] whitespace-nowrap">Budget Hotels in Turkey</p>
     </div>
   );
 }
@@ -3288,7 +3288,7 @@ function Heading13() {
 function Paragraph1() {
   return (
     <div className="h-[76.491px] relative shrink-0 w-full" data-name="Paragraph">
-      <p className="absolute font-['Inter:Regular',sans-serif] font-normal leading-[25.5px] left-0 not-italic text-[15px] text-[rgba(255,255,255,0.7)] top-[-0.36px] w-[270px]">{`Istanbul's budget hotel experts. Direct rates, transparent pricing, local support.`}</p>
+      <p className="absolute font-['Inter:Regular',sans-serif] font-normal leading-[25.5px] left-0 not-italic text-[15px] text-[rgba(255,255,255,0.7)] top-[-0.36px] w-[270px]">{`Turkey's budget hotel experts. Direct rates, transparent pricing, local support.`}</p>
     </div>
   );
 }
@@ -6224,7 +6224,7 @@ function TextInput1() {
   return (
     <div className="absolute h-[49px] left-0 rounded-[8px] top-[-1px] w-[1358px]" data-name="Text Input">
       <div className="content-stretch flex items-center overflow-clip pl-[40px] pr-[16px] py-[12px] relative rounded-[inherit] size-full">
-        <p className="font-['Inter:Regular',sans-serif] font-normal leading-[normal] not-italic relative shrink-0 text-[16px] text-[rgba(10,10,10,0.5)] whitespace-nowrap">Istanbul, Turkey</p>
+        <p className="font-['Inter:Regular',sans-serif] font-normal leading-[normal] not-italic relative shrink-0 text-[16px] text-[rgba(10,10,10,0.5)] whitespace-nowrap">Turkey</p>
       </div>
       <div aria-hidden="true" className="absolute border-[#eaeaea] border-[0.727px] border-solid inset-0 pointer-events-none rounded-[8px]" />
     </div>
@@ -6273,7 +6273,7 @@ function Frame11() {
 function Heading1() {
   return (
     <div className="h-[42px] relative shrink-0 w-full" data-name="Heading 1">
-      <p className="absolute font-['Poppins:Bold',sans-serif] leading-[42px] left-0 not-italic text-[#3b3b3b] text-[28px] top-[1.45px] whitespace-nowrap">Budget Hotels in Istanbul</p>
+      <p className="absolute font-['Poppins:Bold',sans-serif] leading-[42px] left-0 not-italic text-[#3b3b3b] text-[28px] top-[1.45px] whitespace-nowrap">Budget Hotels in Turkey</p>
     </div>
   );
 }
@@ -7006,7 +7006,7 @@ function Heading28() {
 function Paragraph4() {
   return (
     <div className="h-[76.491px] relative shrink-0 w-full" data-name="Paragraph">
-      <p className="absolute font-['Inter:Regular',sans-serif] font-normal leading-[25.5px] left-0 not-italic text-[15px] text-[rgba(255,255,255,0.7)] top-[-0.36px] w-[270px]">{`Istanbul's budget hotel experts. Direct rates, transparent pricing, local support.`}</p>
+      <p className="absolute font-['Inter:Regular',sans-serif] font-normal leading-[25.5px] left-0 not-italic text-[15px] text-[rgba(255,255,255,0.7)] top-[-0.36px] w-[270px]">{`Turkey's budget hotel experts. Direct rates, transparent pricing, local support.`}</p>
     </div>
   );
 }

@@ -13,7 +13,7 @@ function Heading() {
 function Paragraph() {
   return (
     <div className="absolute h-[30px] left-[292px] top-[64.49px] w-[640px]" data-name="Paragraph">
-      <p className="-translate-x-1/2 absolute font-['Inter:Regular',sans-serif] font-normal leading-[30px] left-[319.5px] not-italic text-[#6b7280] text-[20px] text-center top-[-0.27px] whitespace-nowrap">Choose the perfect neighborhood for your Istanbul adventure</p>
+      <p className="-translate-x-1/2 absolute font-['Inter:Regular',sans-serif] font-normal leading-[30px] left-[319.5px] not-italic text-[#6b7280] text-[20px] text-center top-[-0.27px] whitespace-nowrap">Choose the perfect neighborhood for your Turkey adventure</p>
     </div>
   );
 }

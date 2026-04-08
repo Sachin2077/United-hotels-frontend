@@ -19,7 +19,7 @@ export function AddHotelWizard({ isOpen, onClose }: AddHotelWizardProps) {
     
     // Step 2: Location
     address: '',
-    city: 'Istanbul',
+    city: 'Turkey',
     district: '',
     postalCode: '',
     latitude: '',
@@ -234,7 +234,7 @@ export function AddHotelWizard({ isOpen, onClose }: AddHotelWizardProps) {
                     onChange={(e) => setFormData({...formData, city: e.target.value})}
                     className="w-full px-4 py-3 border border-[#EAEAEA] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1ABC9C] focus:border-transparent"
                   >
-                    <option value="Istanbul">Istanbul</option>
+                    <option value="Turkey">Turkey</option>
                     <option value="Ankara">Ankara</option>
                     <option value="Izmir">Izmir</option>
                     <option value="Antalya">Antalya</option>

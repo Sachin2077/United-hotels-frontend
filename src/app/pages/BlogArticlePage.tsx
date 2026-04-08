@@ -87,7 +87,7 @@ export function BlogArticlePage() {
 
           {/* Title */}
           <h1 className="font-['Poppins:Bold',sans-serif] text-[56px] leading-[68px] text-[#3b3b3b] mb-6">
-            Where to Stay in Istanbul: Complete Neighborhood Guide
+            Where to Stay in Turkey: Complete Neighborhood Guide
           </h1>
 
           {/* Meta Information */}
@@ -118,7 +118,7 @@ export function BlogArticlePage() {
           <div className="rounded-2xl overflow-hidden mb-10">
             <img 
               src="https://images.unsplash.com/photo-1719147145383-9cbd4b382525?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxpc3RhbmJ1bCUyMHRyYXZlbCUyMGd1aWRlJTIwYmx1ZSUyMG1vc3F1ZXxlbnwxfHx8fDE3NzI3MDM2MDR8MA&ixlib=rb-4.1.0&q=80&w=1080"
-              alt="Istanbul Blue Mosque"
+              alt="Turkey Blue Mosque"
               className="w-full h-[500px] object-cover"
             />
           </div>
@@ -127,7 +127,7 @@ export function BlogArticlePage() {
           <div className="prose max-w-none">
             {/* Introduction */}
             <p className="font-['Inter:Regular',sans-serif] text-[18px] text-[#3b3b3b] leading-[32px] mb-8">
-              Choosing where to stay in Istanbul can make or break your trip. This ancient city straddles two continents and is divided into distinct neighborhoods, each with its own character, atmosphere, and advantages. Whether you're a first-time visitor or a returning traveler, this guide will help you find the perfect area for your Istanbul stay.
+              Choosing where to stay in Turkey can make or break your trip. This ancient city straddles two continents and is divided into distinct neighborhoods, each with its own character, atmosphere, and advantages. Whether you're a first-time visitor or a returning traveler, this guide will help you find the perfect area for your Turkey stay.
             </p>
 
             {/* Section 1 */}
@@ -138,7 +138,7 @@ export function BlogArticlePage() {
               <strong>Best for:</strong> First-time visitors, history enthusiasts, and those who want to be walking distance from major landmarks.
             </p>
             <p className="font-['Inter:Regular',sans-serif] text-[17px] text-[#4b5563] leading-[30px] mb-6">
-              Sultanahmet is Istanbul's Old City, home to iconic sites like the Blue Mosque, Hagia Sophia, and Topkapi Palace. This area puts you at the center of Byzantine and Ottoman history, with countless restaurants, cafes, and shops catering to tourists.
+              Sultanahmet is Turkey's Old City, home to iconic sites like the Blue Mosque, Hagia Sophia, and Topkapi Palace. This area puts you at the center of Byzantine and Ottoman history, with countless restaurants, cafes, and shops catering to tourists.
             </p>
 
             <div className="bg-[#f0fdf4] border-l-4 border-[#1abc9c] p-6 rounded-r-xl mb-8">
@@ -174,13 +174,13 @@ export function BlogArticlePage() {
 
             {/* Section 2 */}
             <h2 className="font-['Poppins:Bold',sans-serif] text-[36px] leading-[48px] text-[#3b3b3b] mt-12 mb-6">
-              Taksim & Beyoğlu: Modern Istanbul
+              Taksim & Beyoğlu: Modern Turkey
             </h2>
             <p className="font-['Inter:Regular',sans-serif] text-[17px] text-[#4b5563] leading-[30px] mb-6">
               <strong>Best for:</strong> Nightlife seekers, foodies, art lovers, and those who prefer modern city vibes.
             </p>
             <p className="font-['Inter:Regular',sans-serif] text-[17px] text-[#4b5563] leading-[30px] mb-8">
-              Taksim Square and the surrounding Beyoğlu district represent modern Istanbul. This area is known for Istiklal Street, a bustling pedestrian avenue lined with shops, cafes, restaurants, and historic buildings. It's the heart of Istanbul's nightlife and cultural scene.
+              Taksim Square and the surrounding Beyoğlu district represent modern Turkey. This area is known for Istiklal Street, a bustling pedestrian avenue lined with shops, cafes, restaurants, and historic buildings. It's the heart of Turkey's nightlife and cultural scene.
             </p>
 
             <h3 className="font-['Poppins:SemiBold',sans-serif] text-[24px] text-[#3b3b3b] mt-8 mb-4">
@@ -213,7 +213,7 @@ export function BlogArticlePage() {
               <strong>Best for:</strong> Travelers seeking authentic local life, food markets, and a relaxed atmosphere away from tourist crowds.
             </p>
             <p className="font-['Inter:Regular',sans-serif] text-[17px] text-[#4b5563] leading-[30px] mb-8">
-              Located on the Asian side of Istanbul, Kadıköy offers a more laid-back, authentic Istanbul experience. This neighborhood is beloved by locals for its vibrant street markets, indie cafes, and waterfront promenade. While it requires a ferry ride to reach European-side attractions, many travelers find the authentic atmosphere worth it.
+              Located on the Asian side of Turkey, Kadıköy offers a more laid-back, authentic Turkey experience. This neighborhood is beloved by locals for its vibrant street markets, indie cafes, and waterfront promenade. While it requires a ferry ride to reach European-side attractions, many travelers find the authentic atmosphere worth it.
             </p>
 
             {/* Comparison Table */}
@@ -260,7 +260,7 @@ export function BlogArticlePage() {
               For first-time visitors on a short trip (3-5 days), we recommend staying in <strong>Sultanahmet</strong> to maximize sightseeing time. If you're returning or staying longer, consider <strong>Beyoğlu</strong> for a more vibrant local experience, or <strong>Kadıköy</strong> for authentic neighborhood life.
             </p>
             <p className="font-['Inter:Regular',sans-serif] text-[17px] text-[#4b5563] leading-[30px] mb-8">
-              No matter where you choose to stay, Istanbul's excellent public transport system makes it easy to explore all neighborhoods during your visit.
+              No matter where you choose to stay, Turkey's excellent public transport system makes it easy to explore all neighborhoods during your visit.
             </p>
           </div>
         </div>
@@ -276,12 +276,12 @@ export function BlogArticlePage() {
           <div className="grid grid-cols-3 gap-8">
             {[
               {
-                title: "Cheapest Neighborhoods in Istanbul",
+                title: "Cheapest Neighborhoods in Turkey",
                 excerpt: "Save money without sacrificing quality in these budget-friendly areas.",
                 image: "https://images.unsplash.com/photo-1668858865404-1d38f27d4217?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxpc3RhbmJ1bCUyMHN0cmVldCUyMHZpZXd8ZW58MXx8fHwxNzcyNzAzNjA1fDA&ixlib=rb-4.1.0&q=80&w=1080"
               },
               {
-                title: "Best Time to Visit Istanbul",
+                title: "Best Time to Visit Turkey",
                 excerpt: "Plan your trip with our month-by-month weather and events guide.",
                 image: "https://images.unsplash.com/photo-1651468326487-212eda71a61b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxpc3RhbmJ1bCUyMGJvc3Bob3J1cyUyMHN1bnNldHxlbnwxfHx8fDE3NzI2MTc4NDh8MA&ixlib=rb-4.1.0&q=80&w=1080"
               },
@@ -321,7 +321,7 @@ export function BlogArticlePage() {
       <section className="py-20 bg-[#1abc9c]">
         <div className="max-w-[800px] mx-auto px-10 text-center">
           <h2 className="font-['Poppins:Bold',sans-serif] text-[40px] leading-[52px] text-white mb-6">
-            Ready to Book Your Istanbul Hotel?
+            Ready to Book Your Turkey Hotel?
           </h2>
           <p className="font-['Inter:Regular',sans-serif] text-[18px] text-white/95 mb-8">
             Find the perfect hotel in your chosen neighborhood with our direct rates
@@ -331,7 +331,7 @@ export function BlogArticlePage() {
             to="/listing"
             className="inline-block bg-white text-[#1abc9c] px-10 py-4 rounded-xl hover:shadow-2xl transition-all font-['Inter:Bold',sans-serif] text-[16px]"
           >
-            Browse Hotels in Istanbul
+            Browse Hotels in Turkey
           </Link>
         </div>
       </section>

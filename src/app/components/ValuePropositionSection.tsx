@@ -9,13 +9,13 @@ interface ValueCardProps {
 
 function ValueCard({ icon, title, description, delay = 0 }: ValueCardProps) {
   return (
-    <div 
+    <div
       className="group bg-white border border-[#eaeaea] rounded-2xl p-8 hover:shadow-2xl hover:-translate-y-2 transition-all duration-500 relative overflow-hidden"
       style={{ animationDelay: `${delay}ms` }}
     >
       {/* Gradient overlay on hover */}
       <div className="absolute inset-0 bg-gradient-to-br from-[#1abc9c]/10 via-[#1abc9c]/5 to-transparent opacity-50 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none px-[20px] py-[0px]" />
-      
+
       {/* Icon Container */}
       <div className="relative mb-6">
         <div className="bg-[#1abc9c]/10 w-16 h-16 rounded-2xl flex items-center justify-center group-hover:bg-[#1abc9c] group-hover:scale-110 group-hover:rotate-6 transition-all duration-500 shadow-sm group-hover:shadow-lg">
@@ -24,7 +24,7 @@ function ValueCard({ icon, title, description, delay = 0 }: ValueCardProps) {
         {/* Decorative circle */}
         <div className="absolute -top-2 -right-2 w-4 h-4 bg-[#1abc9c]/20 rounded-full group-hover:scale-150 group-hover:bg-[#1abc9c]/40 transition-all duration-500" />
       </div>
-      
+
       {/* Content */}
       <div className="relative">
         <h3 className="font-['Poppins:SemiBold',sans-serif] text-[22px] leading-[30px] text-[#3b3b3b] mb-3 group-hover:text-[#1abc9c] transition-colors duration-300">
@@ -45,60 +45,123 @@ export function ValuePropositionSection() {
   const values = [
     {
       icon: (
-        <svg className="w-7 h-7 stroke-[#1abc9c] group-hover:stroke-white transition-colors duration-300" fill="none" viewBox="0 0 28 28">
-          <path d={svgPaths.p15ff1180} strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.33333" />
-          <path d={svgPaths.p4cb2400} strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.33333" />
+        <svg
+          className="w-7 h-7 stroke-[#1abc9c] group-hover:stroke-white transition-colors duration-300"
+          fill="none"
+          viewBox="0 0 28 28"
+        >
+          <path
+            d={svgPaths.p15ff1180}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth="2.33333"
+          />
+          <path
+            d={svgPaths.p4cb2400}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth="2.33333"
+          />
         </svg>
       ),
       title: "Personally Selected",
-      description: "Each hotel is handpicked by our local team"
+      description: "Each hotel is handpicked by our local team",
     },
     {
       icon: (
-        <svg className="w-7 h-7 stroke-[#1abc9c] group-hover:stroke-white transition-colors duration-300" fill="none" viewBox="0 0 28 28">
-          <path d="M14 2.33333V25.6667" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.33333" />
-          <path d={svgPaths.p2a38c0} strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.33333" />
+        <svg
+          className="w-7 h-7 stroke-[#1abc9c] group-hover:stroke-white transition-colors duration-300"
+          fill="none"
+          viewBox="0 0 28 28"
+        >
+          <path
+            d="M14 2.33333V25.6667"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth="2.33333"
+          />
+          <path
+            d={svgPaths.p2a38c0}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth="2.33333"
+          />
         </svg>
       ),
       title: "Better Direct Rates",
-      description: "Negotiated prices you won't find elsewhere"
+      description: "Negotiated prices you won't find elsewhere",
     },
     {
       icon: (
-        <svg className="w-7 h-7 stroke-[#1abc9c] group-hover:stroke-white transition-colors duration-300" fill="none" viewBox="0 0 28 28">
-          <path d={svgPaths.p390c3680} strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.33333" />
-          <path d={svgPaths.p3c16f780} strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.33333" />
+        <svg
+          className="w-7 h-7 stroke-[#1abc9c] group-hover:stroke-white transition-colors duration-300"
+          fill="none"
+          viewBox="0 0 28 28"
+        >
+          <path
+            d={svgPaths.p390c3680}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth="2.33333"
+          />
+          <path
+            d={svgPaths.p3c16f780}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth="2.33333"
+          />
         </svg>
       ),
       title: "Total Price Upfront",
-      description: "No surprise fees at checkout"
+      description: "No surprise fees at checkout",
     },
     {
       icon: (
-        <svg className="w-7 h-7 stroke-[#1abc9c] group-hover:stroke-white transition-colors duration-300" fill="none" viewBox="0 0 28 28">
-          <path d={svgPaths.p65a0a80} strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.33333" />
+        <svg
+          className="w-7 h-7 stroke-[#1abc9c] group-hover:stroke-white transition-colors duration-300"
+          fill="none"
+          viewBox="0 0 28 28"
+        >
+          <path
+            d={svgPaths.p65a0a80}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth="2.33333"
+          />
         </svg>
       ),
       title: "WhatsApp Support",
-      description: "Real people, instant responses"
+      description: "Real people, instant responses",
     },
     {
       icon: (
-        <svg className="w-7 h-7 stroke-[#1abc9c] group-hover:stroke-white transition-colors duration-300" fill="none" viewBox="0 0 28 28">
-          <path d={svgPaths.p2bb5a00} strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.33333" />
+        <svg
+          className="w-7 h-7 stroke-[#1abc9c] group-hover:stroke-white transition-colors duration-300"
+          fill="none"
+          viewBox="0 0 28 28"
+        >
+          <path
+            d={svgPaths.p2bb5a00}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth="2.33333"
+          />
         </svg>
       ),
       title: "Flexible Cancellation",
-      description: "Most hotels offer free cancellation"
-    }
+      description: "Most hotels offer free cancellation",
+    },
   ];
 
   return (
-    <section id="why-choose-united-hotels" className="bg-white py-12 md:py-24 relative overflow-hidden">
+    <section
+      id="why-choose-united-hotels"
+      className="bg-white py-12 md:py-24 relative overflow-hidden"
+    >
       {/* Background decorative elements */}
       <div className="absolute top-0 left-0 w-96 h-96 bg-[#1abc9c]/5 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2" />
       <div className="absolute bottom-0 right-0 w-96 h-96 bg-[#1abc9c]/5 rounded-full blur-3xl translate-x-1/2 translate-y-1/2" />
-      
+
       <div className="max-w-[1840px] mx-auto px-4 md:px-10 relative">
         {/* Header */}
         <div className="text-center mb-10 md:mb-20 animate-in fade-in slide-in-from-bottom-4 duration-700">
@@ -108,13 +171,14 @@ export function ValuePropositionSection() {
               Why Choose Us
             </span>
           </div>
-          
+
           <h2 className="font-['Poppins:Bold',sans-serif] text-[32px] md:text-[56px] leading-[40px] md:leading-[68px] text-[#3b3b3b] mb-4 md:mb-6 bg-clip-text px-4">
             Not Another OTA.
           </h2>
-          
+
           <p className="font-['Inter:Regular',sans-serif] text-[16px] md:text-[22px] leading-[26px] md:leading-[34px] text-[#6b7280] max-w-[680px] mx-auto px-4">
-            We specialize exclusively stays in Istanbul. Here's how we're different.
+            We specialize exclusively stays in Turkey. Here's how we're
+            different.
           </p>
 
           {/* Decorative underline */}
@@ -173,7 +237,6 @@ export function ValuePropositionSection() {
           <p className="font-['Inter:Regular',sans-serif] text-[14px] md:text-[15px] text-[#8c8c8c] mb-4">
             Trusted by travelers from over 40 countries
           </p>
-          
         </div>
       </div>
     </section>

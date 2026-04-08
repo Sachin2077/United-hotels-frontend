@@ -2,6 +2,7 @@ import { Link } from "react-router";
 import { Navigation } from "../components/Navigation";
 import { Footer } from "../components/Footer";
 import { useBooking } from "../context/BookingContext";
+import { resolveImage, handleImageError } from "../data/siteConfig";
 import imgImageHotel from "figma:asset/126d7e43c8c296ca95f6cc5a2e933adaced67080.png";
 import { 
   Check, Calendar, User, Phone, Mail, MapPin, Download, 
@@ -92,8 +93,9 @@ export function ConfirmationPageNew() {
           {/* Hotel Info */}
           <div className="flex gap-6 mb-8 pb-8 border-b border-[#eaeaea]">
             <img
-              src={bookingData.hotel.image}
+              src={resolveImage(bookingData.hotel.image)}
               alt={bookingData.hotel.name}
+              onError={handleImageError}
               className="w-32 h-32 object-cover rounded-xl"
             />
             <div className="flex-1">

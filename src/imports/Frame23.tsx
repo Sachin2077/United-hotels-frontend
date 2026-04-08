@@ -18,7 +18,7 @@ function Heading2() {
 function Paragraph() {
   return (
     <div className="h-[76.491px] relative shrink-0 w-full" data-name="Paragraph">
-      <p className="absolute font-['Inter:Regular',sans-serif] font-normal leading-[25.5px] left-0 not-italic text-[15px] text-[rgba(255,255,255,0.7)] top-[-0.36px] w-[270px]">{`Istanbul's budget hotel experts. Direct rates, transparent pricing, local support.`}</p>
+      <p className="absolute font-['Inter:Regular',sans-serif] font-normal leading-[25.5px] left-0 not-italic text-[15px] text-[rgba(255,255,255,0.7)] top-[-0.36px] w-[270px]">{`Turkey's budget hotel experts. Direct rates, transparent pricing, local support.`}</p>
     </div>
   );
 }
@@ -704,7 +704,7 @@ function Container20() {
 function Paragraph2() {
   return (
     <div className="absolute h-[54.375px] left-0 top-[99.97px] w-[1298.75px]" data-name="Paragraph">
-      <p className="absolute font-['Inter:Regular',sans-serif] font-normal leading-[27.2px] left-0 not-italic text-[#3b3b3b] text-[16px] top-[0.03px] w-[1386px]">Located in the heart of historic Istanbul, just steps from Hagia Sophia and Blue Mosque. Our boutique hotel offers comfortable rooms with modern amenities in a traditional setting.</p>
+      <p className="absolute font-['Inter:Regular',sans-serif] font-normal leading-[27.2px] left-0 not-italic text-[#3b3b3b] text-[16px] top-[0.03px] w-[1386px]">Located in the heart of historic Turkey, just steps from Hagia Sophia and Blue Mosque. Our boutique hotel offers comfortable rooms with modern amenities in a traditional setting.</p>
     </div>
   );
 }

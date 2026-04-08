@@ -44,11 +44,11 @@ export const hotels: Hotel[] = [
   {
     id: "royan-hotel",
     name: "Royan Hotel",
-    location: "Sultanahmet, Istanbul",
+    location: "Sultanahmet, Turkey",
     district: "Fatih",
     address: "Cankurtaran, Yeni Saraçhane Sk. No:18, 34122 Fatih/İstanbul",
     description:
-      "Nestled in the historic Cankurtaran neighborhood, Royan Hotel is a charming 29-room boutique property just steps from the Blue Mosque and Hagia Sophia. The hotel blends Ottoman-era character with modern comforts, offering guests an intimate base for exploring Istanbul's most iconic landmarks. Wake up to views of the Sea of Marmara and enjoy the warm hospitality that defines this beloved neighborhood gem.",
+      "Nestled in the historic Cankurtaran neighborhood, Royan Hotel is a charming 29-room boutique property just steps from the Blue Mosque and Hagia Sophia. The hotel blends Ottoman-era character with modern comforts, offering guests an intimate base for exploring Turkey's most iconic landmarks. Wake up to views of the Sea of Marmara and enjoy the warm hospitality that defines this beloved neighborhood gem.",
     rating: 4,
     reviewCount: 312,
     image: `${IMAGEKIT_BASE}/royan-hotel/picture-1.png`,
@@ -137,11 +137,11 @@ export const hotels: Hotel[] = [
   {
     id: "amiral-palace",
     name: "Amiral Palace",
-    location: "Sultanahmet, Istanbul",
+    location: "Sultanahmet, Turkey",
     district: "Fatih",
     address: "Cankurtaran, Bayram Fırını Sk. No:3, 34122 Fatih/İstanbul",
     description:
-      "Amiral Palace is a stylish 51-room hotel situated in the heart of Sultanahmet, offering easy access to the Topkapi Palace, Basilica Cistern, and the Grand Bazaar. With its elegant interiors, rooftop terrace overlooking the Old City, and attentive service, the hotel delivers a refined Istanbul experience. Ideal for travelers who want history at their doorstep without compromising on comfort.",
+      "Amiral Palace is a stylish 51-room hotel situated in the heart of Sultanahmet, offering easy access to the Topkapi Palace, Basilica Cistern, and the Grand Bazaar. With its elegant interiors, rooftop terrace overlooking the Old City, and attentive service, the hotel delivers a refined Turkey experience. Ideal for travelers who want history at their doorstep without compromising on comfort.",
     rating: 4,
     reviewCount: 487,
     image: `${IMAGEKIT_BASE}/amiral-palace/picture-1.png`,
@@ -229,7 +229,7 @@ export const hotels: Hotel[] = [
         id: "amiral-family",
         name: "Family Suite",
         description:
-          "Generous suite with separate living area, perfect for families exploring Istanbul together.",
+          "Generous suite with separate living area, perfect for families exploring Turkey together.",
         directPrice: 180,
         otaPrice: 220,
         maxGuests: 4,
@@ -256,7 +256,7 @@ export const hotels: Hotel[] = [
   {
     id: "best-point-hotel",
     name: "Best Point Hotel",
-    location: "Sultanahmet, Istanbul",
+    location: "Sultanahmet, Turkey",
     district: "Fatih",
     address: "Sultan Ahmet, Akbıyık Cd. No:71, 34122 Fatih/İstanbul",
     description:
@@ -341,12 +341,12 @@ export const hotels: Hotel[] = [
   {
     id: "agan-hotel",
     name: "Ağan Hotel",
-    location: "Sirkeci, Istanbul",
+    location: "Sirkeci, Turkey",
     district: "Fatih",
     address:
       "Hocapaşa Mah. Safveti Sok, Sirkeci - Harem No:4, 34110 Fatih/İstanbul",
     description:
-      "Ağan Hotel is a welcoming 37-room property in the historic Sirkeci district, just a short walk from the legendary Sirkeci Train Station and the bustling Spice Bazaar. The hotel offers a blend of traditional Turkish hospitality and contemporary design, making it an excellent base for exploring the Eminönü waterfront, the Golden Horn, and the heart of old Istanbul.",
+      "Ağan Hotel is a welcoming 37-room property in the historic Sirkeci district, just a short walk from the legendary Sirkeci Train Station and the bustling Spice Bazaar. The hotel offers a blend of traditional Turkish hospitality and contemporary design, making it an excellent base for exploring the Eminönü waterfront, the Golden Horn, and the heart of old Turkey.",
     rating: 4,
     reviewCount: 295,
     image: `${IMAGEKIT_BASE}/agan-hotel/picture-1.png`,
@@ -432,11 +432,11 @@ export const hotels: Hotel[] = [
   {
     id: "sirkeci-golden-horn",
     name: "Sirkeci Golden Horn",
-    location: "Sirkeci, Istanbul",
+    location: "Sirkeci, Turkey",
     district: "Fatih",
     address: "Hoca Paşa, Ebussuud Cd. No:26, 34110 Fatih/İstanbul",
     description:
-      "Sirkeci Golden Horn is a 70-room hotel offering sweeping views of the Golden Horn from its prime position on Ebussuud Caddesi. The hotel features a rooftop restaurant, modern spa facilities, and elegantly designed rooms that honor Istanbul's rich heritage. With the Gülhane Tram stop just moments away, the entire city is within easy reach.",
+      "Sirkeci Golden Horn is a 70-room hotel offering sweeping views of the Golden Horn from its prime position on Ebussuud Caddesi. The hotel features a rooftop restaurant, modern spa facilities, and elegantly designed rooms that honor Turkey's rich heritage. With the Gülhane Tram stop just moments away, the entire city is within easy reach.",
     rating: 4,
     reviewCount: 621,
     image: `${IMAGEKIT_BASE}/sirkeci-golden-horn/picture-1.png`,
@@ -555,7 +555,7 @@ export const hotels: Hotel[] = [
   {
     id: "erboy-hotel",
     name: "Erboy Hotel",
-    location: "Sirkeci, Istanbul",
+    location: "Sirkeci, Turkey",
     district: "Fatih",
     address: "Hoca Paşa, Ebussuud Cd. No:18, 34110 Fatih/İstanbul",
     description:
@@ -645,7 +645,7 @@ export const hotels: Hotel[] = [
         id: "erboy-family",
         name: "Family Room",
         description:
-          "Generous room with extra beds, ideal for families visiting Istanbul.",
+          "Generous room with extra beds, ideal for families visiting Turkey.",
         directPrice: 160,
         otaPrice: 200,
         maxGuests: 4,
@@ -670,11 +670,11 @@ export const hotels: Hotel[] = [
   {
     id: "sirkeci-park-hotel",
     name: "Sirkeci Park Hotel",
-    location: "Sirkeci, Istanbul",
+    location: "Sirkeci, Turkey",
     district: "Fatih",
     address: "Hoca Paşa, Ebussuud Cd. No:24, 34110 Fatih/İstanbul",
     description:
-      "Sirkeci Park Hotel is an intimate 23-room boutique retreat on the famous Ebussuud Caddesi. The hotel offers a personal touch that larger properties simply can't match, with individually decorated rooms and a warm, family-run atmosphere. Its compact size ensures quiet comfort while its location guarantees you're never far from Istanbul's top attractions.",
+      "Sirkeci Park Hotel is an intimate 23-room boutique retreat on the famous Ebussuud Caddesi. The hotel offers a personal touch that larger properties simply can't match, with individually decorated rooms and a warm, family-run atmosphere. Its compact size ensures quiet comfort while its location guarantees you're never far from Turkey's top attractions.",
     rating: 4,
     reviewCount: 198,
     image: `${IMAGEKIT_BASE}/sirkeci-park-hotel/picture-1.png`,
@@ -739,12 +739,12 @@ export const hotels: Hotel[] = [
   {
     id: "triton-hotel",
     name: "Triton Hotel",
-    location: "Sultanahmet, Istanbul",
+    location: "Sultanahmet, Turkey",
     district: "Fatih",
     address:
       "Sultanahmet, Cankurtaran, Amiral Taftil Sok. No:7, 34400 Fatih/İstanbul",
     description:
-      "Triton Hotel is a charming 40-room property tucked away on a quiet side street in Cankurtaran, offering a peaceful escape while remaining steps from Sultanahmet's iconic sights. The hotel features tastefully decorated rooms, a welcoming breakfast terrace, and a team dedicated to making every guest feel at home in Istanbul.",
+      "Triton Hotel is a charming 40-room property tucked away on a quiet side street in Cankurtaran, offering a peaceful escape while remaining steps from Sultanahmet's iconic sights. The hotel features tastefully decorated rooms, a welcoming breakfast terrace, and a team dedicated to making every guest feel at home in Turkey.",
     rating: 4,
     reviewCount: 382,
     image: `${IMAGEKIT_BASE}/triton-hotel/picture-1.png`,
@@ -832,7 +832,7 @@ export const hotels: Hotel[] = [
   {
     id: "hotel-romantic",
     name: "Hotel Romantic",
-    location: "Sultanahmet, Istanbul",
+    location: "Sultanahmet, Turkey",
     district: "Fatih",
     address:
       "Mimar Mehmet Ağa Cad, Cankurtaran, Amiral Taftil Sok. No:17, 34122 Fatih/İstanbul",
@@ -904,7 +904,7 @@ export const hotels: Hotel[] = [
   {
     id: "avicenna-hotel",
     name: "Avicenna Hotel",
-    location: "Sultanahmet, Istanbul",
+    location: "Sultanahmet, Turkey",
     district: "Fatih",
     address:
       "Cankurtaran Mahallesi, Sultan Ahmet, Mehmet Ağa Cd. No:19, 34122 Fatih/İstanbul",
@@ -1001,12 +1001,12 @@ export const hotels: Hotel[] = [
   {
     id: "sumengen-hotel",
     name: "Sumengen Hotel",
-    location: "Sultanahmet, Istanbul",
+    location: "Sultanahmet, Turkey",
     district: "Fatih",
     address:
       "Sultan Ahmet Mahallesi Mimar Mehmet Ağa Caddesi, Amiral Taftil Sok. No:9, 34122 Fatih",
     description:
-      "Sumengen Hotel is a cozy 25-room boutique hotel in the heart of Sultanahmet, offering warm hospitality and comfortable accommodations just steps from Istanbul's most treasured historical sites. The hotel's terraced garden and welcoming common areas create a relaxed atmosphere, while its location ensures you're perfectly positioned to discover the Old City's wonders.",
+      "Sumengen Hotel is a cozy 25-room boutique hotel in the heart of Sultanahmet, offering warm hospitality and comfortable accommodations just steps from Turkey's most treasured historical sites. The hotel's terraced garden and welcoming common areas create a relaxed atmosphere, while its location ensures you're perfectly positioned to discover the Old City's wonders.",
     rating: 4,
     reviewCount: 243,
     image: `${IMAGEKIT_BASE}/sumengen-hotel/picture-1.png`,
@@ -1071,7 +1071,7 @@ export const hotels: Hotel[] = [
   {
     id: "evsen-hotel",
     name: "Evsen Hotel",
-    location: "Sirkeci, Istanbul",
+    location: "Sirkeci, Turkey",
     district: "Fatih",
     address: "Hoca Paşa, İbn-i Kemal Cd. No:9, 34110 Fatih/İstanbul",
     description:
@@ -1139,11 +1139,11 @@ export const hotels: Hotel[] = [
   {
     id: "ramada-tryp-beyoglu",
     name: "Ramada Tryp Beyoğlu",
-    location: "Beyoğlu, Istanbul",
+    location: "Beyoğlu, Turkey",
     district: "Beyoğlu",
     address: "Yenişehir, Irmak Cd. No:11, 34435 Beyoğlu/İstanbul",
     description:
-      "Ramada Tryp Beyoğlu is a modern 82-room hotel in the vibrant Beyoğlu district, just minutes from Taksim Square and İstiklal Avenue. The hotel features contemporary design, excellent meeting facilities, and a rooftop bar with panoramic city views. A trusted international brand delivering consistent quality in one of Istanbul's most energetic neighborhoods.",
+      "Ramada Tryp Beyoğlu is a modern 82-room hotel in the vibrant Beyoğlu district, just minutes from Taksim Square and İstiklal Avenue. The hotel features contemporary design, excellent meeting facilities, and a rooftop bar with panoramic city views. A trusted international brand delivering consistent quality in one of Turkey's most energetic neighborhoods.",
     rating: 4,
     reviewCount: 892,
     image: `${IMAGEKIT_BASE}/ramada-tryp-beyoglu/picture-1.png`,
@@ -1238,11 +1238,11 @@ export const hotels: Hotel[] = [
   {
     id: "city-centre-beyoglu",
     name: "City Centre Beyoğlu",
-    location: "Beyoğlu, Istanbul",
+    location: "Beyoğlu, Turkey",
     district: "Beyoğlu",
     address: "Yenişehir, Irmak Cd. No:11, 34435 Beyoğlu/İstanbul",
     description:
-      "City Centre Beyoğlu is a well-equipped 90-room hotel that lives up to its name with a prime location near Taksim Square. The hotel caters to both business and leisure travelers, featuring spacious rooms, a full-service restaurant, and easy access to Istanbul's nightlife, shopping, and cultural attractions along İstiklal Avenue.",
+      "City Centre Beyoğlu is a well-equipped 90-room hotel that lives up to its name with a prime location near Taksim Square. The hotel caters to both business and leisure travelers, featuring spacious rooms, a full-service restaurant, and easy access to Turkey's nightlife, shopping, and cultural attractions along İstiklal Avenue.",
     rating: 4,
     reviewCount: 756,
     image: `${IMAGEKIT_BASE}/city-centre-beyoglu/picture-1.png`,
@@ -1360,11 +1360,11 @@ export const hotels: Hotel[] = [
   {
     id: "trip-bosphorus-hotel",
     name: "Trip Bosphorus Hotel",
-    location: "Cihangir, Istanbul",
+    location: "Cihangir, Turkey",
     district: "Beyoğlu",
     address: "Cihangir, Kazancı Yokuşu Sok. No:8-12, 34433 Beyoğlu/İstanbul",
     description:
-      "Trip Bosphorus Hotel is a stylish 54-room property in the bohemian Cihangir neighborhood, beloved by artists, creatives, and seasoned travelers. The hotel offers stunning Bosphorus views from its upper floors, a chic rooftop lounge, and easy access to the trendy cafés and galleries of Cihangir. This is Istanbul for those who prefer culture over crowds.",
+      "Trip Bosphorus Hotel is a stylish 54-room property in the bohemian Cihangir neighborhood, beloved by artists, creatives, and seasoned travelers. The hotel offers stunning Bosphorus views from its upper floors, a chic rooftop lounge, and easy access to the trendy cafés and galleries of Cihangir. This is Turkey for those who prefer culture over crowds.",
     rating: 4,
     reviewCount: 445,
     image: `${IMAGEKIT_BASE}/trip-bosphorus-hotel/picture-1.png`,
@@ -1456,11 +1456,11 @@ export const hotels: Hotel[] = [
   {
     id: "abel-hotel",
     name: "Abel Hotel",
-    location: "Fatih, Istanbul",
+    location: "Fatih, Turkey",
     district: "Fatih",
     address: "Katip Kasım, Langa Hisarı Cd. No: 41, 34096 Fatih/İstanbul",
     description:
-      "Abel Hotel is a neighborhood hotel in the Fatih district, offering an authentic local Istanbul experience away from the main tourist trail. The hotel is well-connected by public transport, with the historic Yenikapı coast and the Theodosian Walls nearby. Ideal for independent travelers who appreciate discovering the city's lesser-known gems.",
+      "Abel Hotel is a neighborhood hotel in the Fatih district, offering an authentic local Turkey experience away from the main tourist trail. The hotel is well-connected by public transport, with the historic Yenikapı coast and the Theodosian Walls nearby. Ideal for independent travelers who appreciate discovering the city's lesser-known gems.",
     rating: 3,
     reviewCount: 124,
     image: `${IMAGEKIT_BASE}/abel-hotel/picture-1.png`,
@@ -1516,7 +1516,7 @@ export const hotels: Hotel[] = [
   {
     id: "tria-hotel",
     name: "Tria Hotel",
-    location: "Sultanahmet, Istanbul",
+    location: "Sultanahmet, Turkey",
     district: "Fatih",
     address: "Cankurtaran, Terbıyık Sk. No:7, 34122 Fatih/İstanbul",
     description:
@@ -1586,11 +1586,11 @@ export const hotels: Hotel[] = [
   {
     id: "armada-hotel",
     name: "Armada Hotel",
-    location: "Sultanahmet, Istanbul",
+    location: "Sultanahmet, Turkey",
     district: "Fatih",
     address: "Cankurtaran, Ahırkapı Cd No:10, 34122 Fatih/İstanbul",
     description:
-      "Armada Hotel is one of Sultanahmet's most established properties, offering 106 well-appointed rooms in a prime waterfront location at Ahırkapı. The hotel features multiple dining venues including the acclaimed Armada Terrace restaurant, a full-service spa, and conference facilities. With direct views of the Sea of Marmara and the Asian shore, Armada delivers a premium Istanbul experience with a legacy of over two decades of hospitality excellence.",
+      "Armada Hotel is one of Sultanahmet's most established properties, offering 106 well-appointed rooms in a prime waterfront location at Ahırkapı. The hotel features multiple dining venues including the acclaimed Armada Terrace restaurant, a full-service spa, and conference facilities. With direct views of the Sea of Marmara and the Asian shore, Armada delivers a premium Turkey experience with a legacy of over two decades of hospitality excellence.",
     rating: 5,
     reviewCount: 1247,
     image: `${IMAGEKIT_BASE}/armada-hotel/picture-1.png`,
@@ -1715,12 +1715,12 @@ export const hotels: Hotel[] = [
   {
     id: "wings-hotel-karakoy",
     name: "Wings Hotel Karaköy",
-    location: "Karaköy, Istanbul",
+    location: "Karaköy, Turkey",
     district: "Beyoğlu",
     address:
       "Kemankeş Karamustafa Paşa, Gümrük Sk. No:26, 34425 Beyoğlu/İstanbul",
     description:
-      "Wings Hotel Karaköy is a design-forward 20-room boutique hotel in the heart of Istanbul's trendiest waterfront district. The hotel combines industrial-chic aesthetics with warm, modern comfort, perfectly capturing the creative energy of Karaköy. Steps from galleries, artisan coffee shops, and the Bosphorus ferry terminals, it's the ideal launchpad for a contemporary Istanbul experience.",
+      "Wings Hotel Karaköy is a design-forward 20-room boutique hotel in the heart of Turkey's trendiest waterfront district. The hotel combines industrial-chic aesthetics with warm, modern comfort, perfectly capturing the creative energy of Karaköy. Steps from galleries, artisan coffee shops, and the Bosphorus ferry terminals, it's the ideal launchpad for a contemporary Turkey experience.",
     rating: 4,
     reviewCount: 278,
     image: `${IMAGEKIT_BASE}/wings-hotel-karakoy/picture-1.png`,
@@ -1787,11 +1787,11 @@ export const hotels: Hotel[] = [
   {
     id: "wings-hotel-pera",
     name: "Wings Hotel Pera",
-    location: "Pera, Istanbul",
+    location: "Pera, Turkey",
     district: "Beyoğlu",
     address: "Asmalı Mescit, Meşrutiyet Cd. No:35, 34430 Beyoğlu/İstanbul",
     description:
-      "Wings Hotel Pera is a sophisticated 54-room hotel on the prestigious Meşrutiyet Caddesi in the historic Pera quarter. Surrounded by art galleries, consulates, and fin-de-siècle architecture, the hotel channels the cosmopolitan spirit of 19th-century Istanbul. The rooftop bar and restaurant offer spectacular Golden Horn views, making every evening a memorable affair.",
+      "Wings Hotel Pera is a sophisticated 54-room hotel on the prestigious Meşrutiyet Caddesi in the historic Pera quarter. Surrounded by art galleries, consulates, and fin-de-siècle architecture, the hotel channels the cosmopolitan spirit of 19th-century Turkey. The rooftop bar and restaurant offer spectacular Golden Horn views, making every evening a memorable affair.",
     rating: 4,
     reviewCount: 512,
     image: `${IMAGEKIT_BASE}/wings-hotel-pera/picture-1.png`,
@@ -1887,11 +1887,11 @@ export const hotels: Hotel[] = [
   {
     id: "wings-hotel-collection",
     name: "Wings Hotel Collection",
-    location: "Beyoğlu, Istanbul",
+    location: "Beyoğlu, Turkey",
     district: "Beyoğlu",
     address: "Kuloğlu Mahallesi, Sadri Alışık Sokak No:33, Beyoğlu/İstanbul",
     description:
-      "Wings Hotel Collection is a curated 47-room lifestyle hotel in the lively Kuloğlu neighborhood. Each floor showcases a different design theme, reflecting Istanbul's multicultural heritage. Steps from İstiklal Avenue and surrounded by independent boutiques, vinyl shops, and rooftop bars, this hotel speaks to guests who want their accommodation to be part of the experience.",
+      "Wings Hotel Collection is a curated 47-room lifestyle hotel in the lively Kuloğlu neighborhood. Each floor showcases a different design theme, reflecting Turkey's multicultural heritage. Steps from İstiklal Avenue and surrounded by independent boutiques, vinyl shops, and rooftop bars, this hotel speaks to guests who want their accommodation to be part of the experience.",
     rating: 4,
     reviewCount: 389,
     image: `${IMAGEKIT_BASE}/wings-hotel-collection/picture-1.png`,
@@ -1983,11 +1983,11 @@ export const hotels: Hotel[] = [
   {
     id: "root-hotel-karakoy",
     name: "Root Hotel Karaköy",
-    location: "Karaköy, Istanbul",
+    location: "Karaköy, Turkey",
     district: "Beyoğlu",
     address: "Hacımimi, Necatibey Cd. No:95, 34425 Beyoğlu/İstanbul",
     description:
-      "Root Hotel Karaköy is a contemporary 74-room hotel on Necatibey Caddesi, blending modern design with the maritime heritage of Istanbul's historic port district. The hotel features a lobby lounge, co-working spaces, and a terrace with views over the Karaköy rooftops. With the Galata Bridge and ferry terminals nearby, it's perfectly positioned for exploring both sides of the city.",
+      "Root Hotel Karaköy is a contemporary 74-room hotel on Necatibey Caddesi, blending modern design with the maritime heritage of Turkey's historic port district. The hotel features a lobby lounge, co-working spaces, and a terrace with views over the Karaköy rooftops. With the Galata Bridge and ferry terminals nearby, it's perfectly positioned for exploring both sides of the city.",
     rating: 4,
     reviewCount: 634,
     image: `${IMAGEKIT_BASE}/root-hotel-karakoy/picture-1.png`,
@@ -2083,11 +2083,11 @@ export const hotels: Hotel[] = [
   {
     id: "sub-hotel-karakoy",
     name: "Sub Hotel Karaköy",
-    location: "Karaköy, Istanbul",
+    location: "Karaköy, Turkey",
     district: "Beyoğlu",
     address: "Hacımimi, Necatibey Cd. No:95, 34425 Beyoğlu/İstanbul",
     description:
-      "Sub Hotel Karaköy is a compact 20-room design hotel that brings a fresh, minimalist energy to the Karaköy waterfront. Part of the Root Hotel Group, Sub caters to design-savvy travelers who appreciate clean aesthetics, smart technology, and a curated experience. Every room is a thoughtfully crafted urban retreat in one of Istanbul's most dynamic neighborhoods.",
+      "Sub Hotel Karaköy is a compact 20-room design hotel that brings a fresh, minimalist energy to the Karaköy waterfront. Part of the Root Hotel Group, Sub caters to design-savvy travelers who appreciate clean aesthetics, smart technology, and a curated experience. Every room is a thoughtfully crafted urban retreat in one of Turkey's most dynamic neighborhoods.",
     rating: 4,
     reviewCount: 198,
     image: `${IMAGEKIT_BASE}/sub-hotel-karakoy/picture-1.png`,
@@ -2153,12 +2153,12 @@ export const hotels: Hotel[] = [
   // ───────────── 24. WEINGART ISTANBUL ─────────────
   {
     id: "weingart-istanbul",
-    name: "Weingart Istanbul",
-    location: "Karaköy, Istanbul",
+    name: "Weingart Turkey",
+    location: "Karaköy, Turkey",
     district: "Beyoğlu",
     address: "Hacımimi, Necatibey Cd. No:69, 34425 Beyoğlu/İstanbul",
     description:
-      "Weingart Istanbul is a polished 50-room hotel that brings European-inspired elegance to Karaköy's vibrant streets. The hotel features refined interiors with Art Deco touches, a wine bar celebrating Turkish and international vintages, and a terrace overlooking the neighborhood. A sophisticated choice for travelers who appreciate the finer details of hotel life.",
+      "Weingart Turkey is a polished 50-room hotel that brings European-inspired elegance to Karaköy's vibrant streets. The hotel features refined interiors with Art Deco touches, a wine bar celebrating Turkish and international vintages, and a terrace overlooking the neighborhood. A sophisticated choice for travelers who appreciate the finer details of hotel life.",
     rating: 4,
     reviewCount: 467,
     image: `${IMAGEKIT_BASE}/weingart-istanbul/picture-1.png`,
@@ -2251,7 +2251,7 @@ export const hotels: Hotel[] = [
   {
     id: "weingart-suite",
     name: "Weingart Suite",
-    location: "Karaköy, Istanbul",
+    location: "Karaköy, Turkey",
     district: "Beyoğlu",
     address: "Hacımimi, Necatibey Cd. No:69, 34425 Beyoğlu/İstanbul",
     description:
@@ -2329,12 +2329,12 @@ export const hotels: Hotel[] = [
   {
     id: "weingart-seaside",
     name: "Weingart Seaside",
-    location: "Karaköy, Istanbul",
+    location: "Karaköy, Turkey",
     district: "Beyoğlu",
     address:
       "Kemankeş Karamustafa Mah, Kemankeş Cd. No:14, 34425 Beyoğlu/İstanbul",
     description:
-      "Weingart Seaside is an intimate 15-room waterfront hotel on Kemankeş Caddesi, offering a front-row seat to the Bosphorus and the bustling Karaköy port. This boutique gem combines maritime charm with contemporary design, featuring rooms that capture the light and energy of Istanbul's most storied waterway. A rare find for travelers seeking a true waterfront experience.",
+      "Weingart Seaside is an intimate 15-room waterfront hotel on Kemankeş Caddesi, offering a front-row seat to the Bosphorus and the bustling Karaköy port. This boutique gem combines maritime charm with contemporary design, featuring rooms that capture the light and energy of Turkey's most storied waterway. A rare find for travelers seeking a true waterfront experience.",
     rating: 4,
     reviewCount: 156,
     image: `${IMAGEKIT_BASE}/weingart-seaside/picture-1.png`,
@@ -2401,11 +2401,11 @@ export const hotels: Hotel[] = [
   {
     id: "union-hotel",
     name: "Union Hotel",
-    location: "Karaköy, Istanbul",
+    location: "Karaköy, Turkey",
     district: "Beyoğlu",
     address: "Arap Cami, Tersane Cd. No:70, 34420 Beyoğlu/İstanbul",
     description:
-      "Union Hotel is a smart 20-room property on the historic Tersane Caddesi in Karaköy. The hotel offers clean, modern rooms at excellent value, with easy access to the Galata Bridge, Karaköy's lively food scene, and public transport connections. A practical and friendly base for exploring Istanbul on any budget.",
+      "Union Hotel is a smart 20-room property on the historic Tersane Caddesi in Karaköy. The hotel offers clean, modern rooms at excellent value, with easy access to the Galata Bridge, Karaköy's lively food scene, and public transport connections. A practical and friendly base for exploring Turkey on any budget.",
     rating: 3,
     reviewCount: 178,
     image: `${IMAGEKIT_BASE}/union-hotel/picture-1.png`,
@@ -2461,11 +2461,11 @@ export const hotels: Hotel[] = [
   {
     id: "khai-hotel-karakoy",
     name: "Khai Hotel Karaköy",
-    location: "Karaköy, Istanbul",
+    location: "Karaköy, Turkey",
     district: "Beyoğlu",
     address: "Bereketzade, Bankalar Cd. 2/1, 34420 Beyoğlu/İstanbul",
     description:
-      "Khai Hotel Karaköy is a design-conscious 31-room hotel on the prestigious Bankalar Caddesi — Istanbul's historic banking street. The hotel occupies a beautifully restored heritage building, blending period architectural details with modern luxury. With the Galata Tower just around the corner and the Karaköy food scene at your feet, every stay feels curated and memorable.",
+      "Khai Hotel Karaköy is a design-conscious 31-room hotel on the prestigious Bankalar Caddesi — Turkey's historic banking street. The hotel occupies a beautifully restored heritage building, blending period architectural details with modern luxury. With the Galata Tower just around the corner and the Karaköy food scene at your feet, every stay feels curated and memorable.",
     rating: 4,
     reviewCount: 342,
     image: `${IMAGEKIT_BASE}/khai-hotel-karakoy/picture-1.png`,
@@ -2557,7 +2557,7 @@ export const hotels: Hotel[] = [
   {
     id: "bankerhan-hotel",
     name: "Bankerhan Hotel",
-    location: "Karaköy, Istanbul",
+    location: "Karaköy, Turkey",
     district: "Beyoğlu",
     address: "Bereketzade, Banker Sk. No:2, 34421 Beyoğlu/İstanbul",
     description:
@@ -2654,12 +2654,12 @@ export const hotels: Hotel[] = [
   // ───────────── 30. THE GALATA ISTANBUL HOTEL ─────────────
   {
     id: "the-galata-istanbul-hotel",
-    name: "The Galata Istanbul Hotel",
-    location: "Galata, Istanbul",
+    name: "The Galata Turkey Hotel",
+    location: "Galata, Turkey",
     district: "Beyoğlu",
     address: "Arap Cami, Bankalar Cd. No:21, 34421 Beyoğlu/İstanbul",
     description:
-      "The Galata Istanbul Hotel is a landmark 83-room property managed by Accor, bringing international hospitality standards to the heart of Istanbul's historic Galata quarter. Located on the iconic Bankalar Caddesi, the hotel occupies a magnificent heritage building and offers premium dining, a wellness center, and impeccable service. A sophisticated gateway to Galata's rich cultural tapestry.",
+      "The Galata Turkey Hotel is a landmark 83-room property managed by Accor, bringing international hospitality standards to the heart of Turkey's historic Galata quarter. Located on the iconic Bankalar Caddesi, the hotel occupies a magnificent heritage building and offers premium dining, a wellness center, and impeccable service. A sophisticated gateway to Galata's rich cultural tapestry.",
     rating: 5,
     reviewCount: 934,
     image: `${IMAGEKIT_BASE}/the-galata-istanbul-hotel/picture-1.png`,
@@ -2756,7 +2756,7 @@ export const hotels: Hotel[] = [
         id: "galataist-suite",
         name: "Galata Suite",
         description:
-          "Magnificent suite with separate living area and panoramic Istanbul views.",
+          "Magnificent suite with separate living area and panoramic Turkey views.",
         directPrice: 320,
         otaPrice: 400,
         maxGuests: 2,
@@ -2786,7 +2786,7 @@ export const hotels: Hotel[] = [
   {
     id: "galatas-hotel",
     name: "Galatas Hotel",
-    location: "Karaköy, Istanbul",
+    location: "Karaköy, Turkey",
     district: "Beyoğlu",
     address:
       "Kemankeş Karamustafa Paşa, Mumhane Cd. No:23, 34425 Beyoğlu/İstanbul",
@@ -2883,11 +2883,11 @@ export const hotels: Hotel[] = [
   {
     id: "the-house-hotel",
     name: "The House Hotel",
-    location: "Karaköy, Istanbul",
+    location: "Karaköy, Turkey",
     district: "Beyoğlu",
     address: "Arap Cami, Bankalar Cd. No:5 Karaköy, 34421 Beyoğlu/İstanbul",
     description:
-      "The House Hotel Karaköy is a prestigious 66-room luxury boutique hotel occupying a grand 19th-century building on Bankalar Caddesi. Known for its award-winning design, the hotel seamlessly marries original architectural splendor — soaring ceilings, period detailing, exposed brick — with cutting-edge contemporary style. The ground-floor restaurant and bar are destination venues in their own right, drawing both hotel guests and Istanbul's creative elite.",
+      "The House Hotel Karaköy is a prestigious 66-room luxury boutique hotel occupying a grand 19th-century building on Bankalar Caddesi. Known for its award-winning design, the hotel seamlessly marries original architectural splendor — soaring ceilings, period detailing, exposed brick — with cutting-edge contemporary style. The ground-floor restaurant and bar are destination venues in their own right, drawing both hotel guests and Turkey's creative elite.",
     rating: 5,
     reviewCount: 1089,
     image: `${IMAGEKIT_BASE}/the-house-hotel/picture-1.png`,
@@ -2988,7 +2988,7 @@ export const hotels: Hotel[] = [
   {
     id: "orientbank-hotel",
     name: "OrientBank Hotel",
-    location: "Sirkeci, Istanbul",
+    location: "Sirkeci, Turkey",
     district: "Fatih",
     address: "Hobyar, Fındıkçı Remzi Sk. No: 7, 34112 Sirkeci/İstanbul",
     description:
@@ -3083,11 +3083,11 @@ export const hotels: Hotel[] = [
   {
     id: "orient-occident-hotel",
     name: "Orient Occident Hotel",
-    location: "Sirkeci, Istanbul",
+    location: "Sirkeci, Turkey",
     district: "Fatih",
     address: "Hobyar, Aşirefendi Cd. No: 11, 34112 Fatih/İstanbul",
     description:
-      "Orient Occident Hotel is a thoughtfully designed 40-room property in the heart of Sirkeci, embodying the meeting point of Eastern and Western cultures that has defined Istanbul for millennia. The hotel offers contemporary comfort in a historically rich setting, with a rooftop terrace and easy access to the Grand Bazaar, Sultanahmet, and the Galata Bridge.",
+      "Orient Occident Hotel is a thoughtfully designed 40-room property in the heart of Sirkeci, embodying the meeting point of Eastern and Western cultures that has defined Turkey for millennia. The hotel offers contemporary comfort in a historically rich setting, with a rooftop terrace and easy access to the Grand Bazaar, Sultanahmet, and the Galata Bridge.",
     rating: 4,
     reviewCount: 356,
     image: `${IMAGEKIT_BASE}/orient-occident-hotel/picture-1.png`,
@@ -3179,11 +3179,11 @@ export const hotels: Hotel[] = [
   {
     id: "nordstern-hotel-galata",
     name: "Nordstern Hotel Galata",
-    location: "Galata, Istanbul",
+    location: "Galata, Turkey",
     district: "Beyoğlu",
     address: "Arap Cami, Tersane Cd. No: 5, 34421 Beyoğlu/İstanbul",
     description:
-      'Nordstern Hotel Galata is a distinctive 21-room boutique hotel that draws its name and character from the "North Star" — a guiding light for Istanbul\'s maritime heritage. Situated on Tersane Caddesi near the historic shipyards, the hotel features nautical-inspired design elements, a warm lounge bar, and rooms that balance character with contemporary comfort.',
+      'Nordstern Hotel Galata is a distinctive 21-room boutique hotel that draws its name and character from the "North Star" — a guiding light for Turkey\'s maritime heritage. Situated on Tersane Caddesi near the historic shipyards, the hotel features nautical-inspired design elements, a warm lounge bar, and rooms that balance character with contemporary comfort.',
     rating: 4,
     reviewCount: 234,
     image: `${IMAGEKIT_BASE}/nordstern-hotel-galata/picture-1.png`,
@@ -3251,12 +3251,12 @@ export const hotels: Hotel[] = [
   {
     id: "the-haze-karakoy",
     name: "The Haze Karaköy",
-    location: "Karaköy, Istanbul",
+    location: "Karaköy, Turkey",
     district: "Beyoğlu",
     address:
       "Kemankeş Karamustafa Paşa, Necatibey Cd. No:36, 34425 Beyoğlu/İstanbul",
     description:
-      "The Haze Karaköy is a trend-setting 42-room hotel on Necatibey Caddesi that has become a landmark in Istanbul's boutique hotel scene. The hotel's moody, atmospheric interiors — think exposed concrete, dramatic lighting, and curated art — create a space that feels more like a design gallery than a traditional hotel. A magnet for creatives, photographers, and style-conscious travelers.",
+      "The Haze Karaköy is a trend-setting 42-room hotel on Necatibey Caddesi that has become a landmark in Turkey's boutique hotel scene. The hotel's moody, atmospheric interiors — think exposed concrete, dramatic lighting, and curated art — create a space that feels more like a design gallery than a traditional hotel. A magnet for creatives, photographers, and style-conscious travelers.",
     rating: 4,
     reviewCount: 523,
     image: `${IMAGEKIT_BASE}/the-haze-karakoy/picture-1.png`,
@@ -3351,7 +3351,7 @@ export const hotels: Hotel[] = [
   {
     id: "anemon-galata-hotel",
     name: "Anemon Galata Hotel",
-    location: "Galata, Istanbul",
+    location: "Galata, Turkey",
     district: "Beyoğlu",
     address: "Bereketzade, Büyük Hendek Cd. No:5, 34421 Beyoğlu/İstanbul",
     description:
@@ -3447,11 +3447,11 @@ export const hotels: Hotel[] = [
   {
     id: "hotel-momento-golden-horn",
     name: "Hotel Momento Golden Horn",
-    location: "Karaköy, Istanbul",
+    location: "Karaköy, Turkey",
     district: "Beyoğlu",
     address: "Arap Cami, Tersane Cd. No:24, 34420 Beyoğlu/İstanbul",
     description:
-      "Hotel Momento Golden Horn is a contemporary 35-room hotel on Tersane Caddesi that captures the spirit of Istanbul's Golden Horn waterway. The hotel features a striking modern design, a rooftop terrace with Golden Horn views, and rooms that prioritize comfort and clean aesthetics. Conveniently located between Karaköy and Galata, it's a versatile base for exploring both the historic and modern sides of Istanbul.",
+      "Hotel Momento Golden Horn is a contemporary 35-room hotel on Tersane Caddesi that captures the spirit of Turkey's Golden Horn waterway. The hotel features a striking modern design, a rooftop terrace with Golden Horn views, and rooms that prioritize comfort and clean aesthetics. Conveniently located between Karaköy and Galata, it's a versatile base for exploring both the historic and modern sides of Turkey.",
     rating: 4,
     reviewCount: 312,
     image: `${IMAGEKIT_BASE}/hotel-momento-golden-horn/picture-1.png`,
@@ -3542,12 +3542,12 @@ export const hotels: Hotel[] = [
   {
     id: "walton-hotels-galata",
     name: "Walton Hotels Galata",
-    location: "Galata, Istanbul",
+    location: "Galata, Turkey",
     district: "Beyoğlu",
     address:
       "Bereketzade Mahallesi Bankalar Caddesi, Şair Eşref Paşa Sk. No:4, 34420 Beyoğlu/İstanbul",
     description:
-      "Walton Hotels Galata is a refined 27-room boutique hotel tucked behind Bankalar Caddesi on the atmospheric Şair Eşref Paşa Sokak. The hotel blends Galata's rich literary and artistic heritage with modern comfort, offering individually styled rooms, a cozy library lounge, and a rooftop terrace with Golden Horn views. An ideal retreat for those who appreciate the quieter, more poetic side of Istanbul.",
+      "Walton Hotels Galata is a refined 27-room boutique hotel tucked behind Bankalar Caddesi on the atmospheric Şair Eşref Paşa Sokak. The hotel blends Galata's rich literary and artistic heritage with modern comfort, offering individually styled rooms, a cozy library lounge, and a rooftop terrace with Golden Horn views. An ideal retreat for those who appreciate the quieter, more poetic side of Turkey.",
     rating: 4,
     reviewCount: 256,
     image: `${IMAGEKIT_BASE}/walton-hotels-galata/picture-1.png`,

@@ -13,7 +13,7 @@ export function Footer() {
               United Hotels
             </h3>
             <p className="font-['Inter:Regular',sans-serif] text-[14px] md:text-[15px] text-white/70 leading-[24px] md:leading-[25px] mb-4 md:mb-5">
-              Istanbul's hotel experts. Direct rates, transparent pricing, local support.
+              Turkey's hotel experts. Direct rates, transparent pricing, local support.
             </p>
             <p className="font-['Inter:SemiBold',sans-serif] text-[14px] md:text-[15px] text-white/90">
               Stay Smart. Stay United.
