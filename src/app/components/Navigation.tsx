@@ -43,72 +43,36 @@ export function Navigation() {
 
           {/* Desktop Navigation */}
           <div className="hidden lg:flex items-center gap-8">
-            <div className="relative">
-              <button
-                onMouseEnter={() => setIsDestinationsOpen(true)}
-                onMouseLeave={() => setIsDestinationsOpen(false)}
-                className="flex items-center gap-1 text-[#3b3b3b] hover:text-[#1abc9c] transition-colors font-['Inter:Medium',sans-serif] text-[15px] min-h-[44px]"
-                aria-expanded={isDestinationsOpen}
-                aria-haspopup="true"
-              >
-                Destinations
-                <ChevronDown className="w-4 h-4" />
-              </button>
-              {isDestinationsOpen && (
-                <div
-                  onMouseEnter={() => setIsDestinationsOpen(true)}
-                  onMouseLeave={() => setIsDestinationsOpen(false)}
-                  className="absolute top-full left-0 mt-2 bg-white rounded-lg shadow-lg border border-gray-100 py-2 w-48 animate-in fade-in slide-in-from-top-2 duration-200"
-                  role="menu"
-                >
-                  <Link
-                    to="/listing"
-                    className="block px-4 py-2 text-[#3b3b3b] hover:bg-gray-50 text-[14px] min-h-[44px] flex items-center"
-                    role="menuitem"
-                  >
-                    Istanbul
-                  </Link>
-                  <Link
-                    to="/listing"
-                    className="block px-4 py-2 text-[#3b3b3b] hover:bg-gray-50 text-[14px] min-h-[44px] flex items-center"
-                    role="menuitem"
-                  >
-                    Antalya
-                  </Link>
-                  <Link
-                    to="/listing"
-                    className="block px-4 py-2 text-[#3b3b3b] hover:bg-gray-50 text-[14px] min-h-[44px] flex items-center"
-                    role="menuitem"
-                  >
-                    Cappadocia
-                  </Link>
-                </div>
-              )}
-            </div>
-            <Link
-              to="/listing"
+            <a
+              href="/#home"
               className="text-[#3b3b3b] hover:text-[#1abc9c] transition-colors font-['Inter:Medium',sans-serif] text-[15px] min-h-[44px] flex items-center"
             >
-              Hotels
-            </Link>
-            <Link
-              to="/"
+              Home
+            </a>
+            <a
+              href="/#why-choose-united-hotels"
               className="text-[#3b3b3b] hover:text-[#1abc9c] transition-colors font-['Inter:Medium',sans-serif] text-[15px] min-h-[44px] flex items-center"
             >
-              Neighborhoods
-            </Link>
-            <Link
-              to="/blog"
+              Why Choose United Hotels
+            </a>
+            <a
+              href="/#featured-hotels"
               className="text-[#3b3b3b] hover:text-[#1abc9c] transition-colors font-['Inter:Medium',sans-serif] text-[15px] min-h-[44px] flex items-center"
             >
-              Travel Guide
-            </Link>
-            <Link
-              to="/portal"
+              Featured Hotels
+            </a>
+            <a
+              href="/#quality"
               className="text-[#3b3b3b] hover:text-[#1abc9c] transition-colors font-['Inter:Medium',sans-serif] text-[15px] min-h-[44px] flex items-center"
             >
-              My Bookings
-            </Link>
+              Quality
+            </a>
+            <a
+              href="/#faqs"
+              className="text-[#3b3b3b] hover:text-[#1abc9c] transition-colors font-['Inter:Medium',sans-serif] text-[15px] min-h-[44px] flex items-center"
+            >
+              FAQ
+            </a>
           </div>
 
           {/* Desktop Right Actions */}

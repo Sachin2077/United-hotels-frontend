@@ -366,7 +366,7 @@ function FAQSection() {
   ];
 
   return (
-    <section className="py-24 bg-[#fafafa]">
+    <section id="faqs" className="py-24 bg-[#fafafa]">
       <div className="max-w-[744px] mx-auto px-10">
         {/* Header */}
         <div className="text-center mb-16">
