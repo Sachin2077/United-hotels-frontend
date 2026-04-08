@@ -278,9 +278,7 @@ export function BookingStep1() {
         </div>
       </div>
 
-      <      git add src/app/components/Navigation.tsx src/app/components/FeaturedHotelsSection.tsx src/app/components/QualityAssuranceSection.tsx src/app/components/ValuePropositionSection.tsx src/app/pages/*.tsx
-      git commit -m "Update header nav to home page anchors"
-      git push origin mainmain className="max-w-[1840px] mx-auto px-4 md:px-10 py-4 md:py-10 pb-32 md:pb-10 overflow-x-hidden">
+      <div className="max-w-[1840px] mx-auto px-4 md:px-10 py-4 md:py-10 pb-32 md:pb-10 overflow-x-hidden">
         {/* Back Button */}
         <Link 
           to={`/hotel/${booking.hotel.id}`}
@@ -817,7 +815,7 @@ export function BookingStep1() {
             </div>
           </div>
         </div>
-      </>
+      </div>
 
       {/* Mobile Sticky Bottom Bar */}
       <div className="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t-2 border-[#eaeaea] shadow-2xl z-50">
