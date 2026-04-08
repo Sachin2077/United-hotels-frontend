@@ -156,35 +156,35 @@ export function DestinationsSection() {
   const destinations: Destination[] = [
     {
       image: imgImageSultanahmetFatih,
-      title: "Sultanahmet & Fatih",
-      description: "Walk to Blue Mosque, Hagia Sophia, and Topkapi Palace",
-      hotelCount: 18,
-      avgPrice: 95,
+      title: "Istanbul",
+      description: "Historic city blending ancient wonders with modern life",
+      hotelCount: 54,
+      avgPrice: 100,
       rating: 4.8,
-      highlights: ["Historical Center", "Museums", "Walking Distance"],
+      highlights: ["Historical Sites", "Bosphorus", "Cultural Hub"],
       badge: "Most Popular",
       distanceFromAirport: "25 min to IST"
     },
     {
       image: imgImageTaksimBeyoglu,
-      title: "Taksim & Beyoğlu",
-      description: "Modern Turkey with nightlife, dining, and shopping",
-      hotelCount: 24,
-      avgPrice: 120,
+      title: "Antalya",
+      description: "Mediterranean paradise with stunning beaches and resorts",
+      hotelCount: 32,
+      avgPrice: 85,
       rating: 4.7,
-      highlights: ["Nightlife Hub", "Restaurants", "Shopping"],
-      distanceFromAirport: "30 min to IST"
+      highlights: ["Beach Resorts", "Ancient Ruins", "Water Sports"],
+      distanceFromAirport: "15 min to AYT"
     },
     {
       image: imgImageKadikoyAsianSide,
-      title: "Kadıköy (Asian Side)",
-      description: "Local life, cafes, and authentic Turkey experience",
-      hotelCount: 12,
-      avgPrice: 85,
+      title: "Cappadocia",
+      description: "Fairy chimneys, hot air balloons, and cave hotels",
+      hotelCount: 18,
+      avgPrice: 120,
       rating: 4.9,
-      highlights: ["Local Culture", "Cafes", "Budget Friendly"],
-      badge: "Hidden Gem",
-      distanceFromAirport: "40 min to IST"
+      highlights: ["Hot Air Balloons", "Cave Hotels", "UNESCO Site"],
+      badge: "Unique Experience",
+      distanceFromAirport: "45 min to ASR"
     }
   ];
 

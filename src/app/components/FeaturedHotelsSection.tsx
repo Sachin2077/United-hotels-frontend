@@ -217,7 +217,7 @@ export function FeaturedHotelsSection() {
     {
       id: 1,
       name: "Grand Palace Hotel",
-      location: "Sultanahmet",
+      location: "Istanbul",
       image: imgImageHotel,
       rating: 4.8,
       reviews: 324,
@@ -230,8 +230,8 @@ export function FeaturedHotelsSection() {
     },
     {
       id: 2,
-      name: "Bosphorus View Hotel",
-      location: "Beşiktaş",
+      name: "Mediterranean Resort",
+      location: "Antalya",
       image: imgImageHotel1,
       rating: 4.7,
       reviews: 218,
@@ -244,8 +244,8 @@ export function FeaturedHotelsSection() {
     },
     {
       id: 3,
-      name: "Sultanahmet Inn",
-      location: "Old City",
+      name: "Cave Hotel Cappadocia",
+      location: "Göreme",
       image: imgImageHotel2,
       rating: 4.9,
       reviews: 412,

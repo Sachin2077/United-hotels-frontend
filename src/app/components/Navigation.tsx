@@ -66,21 +66,21 @@ export function Navigation() {
                     className="block px-4 py-2 text-[#3b3b3b] hover:bg-gray-50 text-[14px] min-h-[44px] flex items-center"
                     role="menuitem"
                   >
-                    Sultanahmet
+                    Istanbul
                   </Link>
                   <Link
                     to="/listing"
                     className="block px-4 py-2 text-[#3b3b3b] hover:bg-gray-50 text-[14px] min-h-[44px] flex items-center"
                     role="menuitem"
                   >
-                    Taksim & Beyoğlu
+                    Antalya
                   </Link>
                   <Link
                     to="/listing"
                     className="block px-4 py-2 text-[#3b3b3b] hover:bg-gray-50 text-[14px] min-h-[44px] flex items-center"
                     role="menuitem"
                   >
-                    Kadıköy
+                    Cappadocia
                   </Link>
                 </div>
               )}
@@ -217,21 +217,21 @@ export function Navigation() {
                     className="block px-4 py-3 text-[#8c8c8c] hover:bg-gray-50 rounded-lg text-[14px]"
                     onClick={() => setIsMobileMenuOpen(false)}
                   >
-                    Sultanahmet
+                    Istanbul
                   </Link>
                   <Link
                     to="/listing"
                     className="block px-4 py-3 text-[#8c8c8c] hover:bg-gray-50 rounded-lg text-[14px]"
                     onClick={() => setIsMobileMenuOpen(false)}
                   >
-                    Taksim & Beyoğlu
+                    Antalya
                   </Link>
                   <Link
                     to="/listing"
                     className="block px-4 py-3 text-[#8c8c8c] hover:bg-gray-50 rounded-lg text-[14px]"
                     onClick={() => setIsMobileMenuOpen(false)}
                   >
-                    Kadıköy
+                    Cappadocia
                   </Link>
                 </div>
               )}
