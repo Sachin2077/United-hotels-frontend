@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install:*)",
+      "Bash(npx tsc:*)",
+      "Bash(npx -p typescript tsc --noEmit)",
+      "Bash(./node_modules/.bin/tsc --noEmit)",
+      "Bash(ls node_modules/.bin/tsc*)",
+      "Bash(ls *.json *.ts *.js)",
+      "Bash(npx vite:*)",
+      "Bash(grep -r Istanbul '/c/Users/sachi/OneDrive/Desktop/United Hotel Os - Code/.claude/worktrees/fervent-hodgkin/src/app' --include=*.tsx --include=*.ts)",
+      "Bash(grep -r Destination '/c/Users/sachi/OneDrive/Desktop/United Hotel Os - Code/.claude/worktrees/fervent-hodgkin/src/app' --include=*.tsx --include=*.ts)"
+    ]
+  }
+}
